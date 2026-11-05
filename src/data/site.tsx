@@ -21,7 +21,7 @@ export const SKILLS: Skill[] = [
     { name: "Quartus", note: "FPGA synthesis and pin planning on the DE10-Standard", icon: logo("kdncIVVGNukbvOUa8IfrVK7c.png", "Quartus logo") },
     { name: "Linux", note: "Command line, SSH and setup on Raspberry Pi and Jetson", icon: logo("q4AqU0bKH4jaWDkJkWjCJZb1x2M.png", "Linux logo", 24, 28) },
     { name: "SolidWorks", note: "Mechanical CAD: parts and assemblies", icon: logo("3UrKiDkBtJ2HIdUevT1MXskdNr0.svg", "SolidWorks logo") },
-    { name: "Embedded Hardware", note: "STM32, CAN bus and servo control", icon: <Cpu size={28} color="#fff" strokeWidth={2} aria-hidden="true" /> },
+    { name: "Embedded Hardware", note: "STM32, I2C sensors and servo control", icon: <Cpu size={28} color="#fff" strokeWidth={2} aria-hidden="true" /> },
     { name: "Git & GitHub", note: "Version control and team repos for group and hackathon projects", icon: <GitHubIcon size={28} color="#fff" /> },
 ]
 
@@ -38,9 +38,9 @@ export const TOOLKIT: ReactNode[] = [
 ]
 
 export const CURRENT = {
-    title: "Vision-Based Rear Monitor",
-    text: "a bike-mounted camera that spots cars approaching from behind. A Raspberry Pi 5 sends threat levels over CAN bus to an STM32 alert unit that warns the rider with a light and buzzer.",
-    specs: "VISION: Raspberry Pi 5 + OpenCV (Python) · ALERTS: STM32 (Embedded C) · LINK: CAN bus · TYPE: Independent",
+    title: "On-Device Fall Detection Wearable",
+    text: "a wearable that detects falls automatically, so a senior living alone gets help even if they can't press a button. A small neural network on an STM32 reads an MPU6050 motion sensor, and if the wearer doesn't hold \"I'm OK\", a Raspberry Pi 5 hub alerts their caregiver's phone.",
+    specs: "ML: TensorFlow · MODEL: 1D CNN · ON-DEVICE: TinyML · MCU: STM32 · LANGUAGE: Embedded C · SENSOR: MPU6050 (I2C)",
 }
 
 export type Experience = { slug: string; role: string; org: string; description: string; logo: string; points?: string[]; awards?: string }

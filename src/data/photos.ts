@@ -25,7 +25,7 @@ export const PROJECT_PHOTOS: Record<string, Photo[]> = {
 // projects whose photos are phone screenshots (shown tall, under "Screenshots")
 export const SCREENSHOT_PROJECTS = new Set(["split"])
 
-// photos for "Currently working on" (the rear monitor build)
+// photos for "Currently working on" (the fall detection wearable build)
 export const CURRENT_PHOTOS: Photo[] = []
 
 // About section photo
