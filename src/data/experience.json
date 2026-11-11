@@ -1,12 +1,12 @@
 [
   {
     "slug": "sfu-racerbot",
-    "role": "Tech Team Member",
+    "role": "Technical Engineer",
     "org": "SFU Racerbot · Simon Fraser University",
     "description": "Part of the tech team behind an autonomous race car.",
     "points": [
       "Set up and maintain the onboard computer: Ubuntu, NVIDIA Jetson, JetPack",
-      "Keep remote access and the physical components running",
+      "Developing an Intel RealSense + YOLO perception pipeline that detects and tracks opponent cars in ROS 2",
       "Help design and test hardware improvements"
     ],
     "logo": "/photos/f/2m9PbduL2JXZ2QjZkhmtLX3Dw4A.png"

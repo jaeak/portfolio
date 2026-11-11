@@ -9,8 +9,8 @@ import { copyEmail } from "../lib/email"
 
 const SECTIONS = [
     ["Projects", "projects"],
-    ["About", "about"],
     ["Experience", "experience"],
+    ["About", "about"],
     ["Skills", "skills"],
     ["Contact", "contact"],
 ]
@@ -104,6 +104,10 @@ export default function Nav() {
                         </GlideLink>
                     ))}
                 </div>
+                <a className="btn small" href={RESUME} target="_blank" rel="noopener noreferrer" aria-label="Resume (PDF)">
+                    <FileText size={15} strokeWidth={2} aria-hidden="true" />
+                    Resume
+                </a>
                 <button ref={menuBtn} type="button" className="menu-btn" aria-label="Open menu" aria-expanded={open} onClick={openMenu}>
                     <Menu size={22} strokeWidth={2} aria-hidden="true" />
                 </button>
@@ -130,7 +134,7 @@ export default function Nav() {
                         <div className="menu-extra">
                             <a className="btn" href={RESUME} target="_blank" rel="noopener noreferrer">
                                 <FileText size={20} strokeWidth={2} aria-hidden="true" />
-                                Resume
+                                Resume (PDF)
                             </a>
                             <a className="btn icon" href={GITHUB} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                                 <GitHubIcon color="#fff" />

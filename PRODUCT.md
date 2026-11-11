@@ -40,7 +40,7 @@ What sets him apart is that each project write-up shows real specs, real results
 ## Brand Commitments
 
 - **Voice (binding):** plain and factual. Use concrete specs, measured results and lessons learned, with no marketing hype or inflated claims.
-- **Beyond page (binding):** the personal-life albums (Hikes, Recent Art, Sports, Cars, Events) stay. The site presents a person, not only a resume.
+- **Beyond page (binding):** the personal-life albums (Hikes, Sports, Cars, Events) stay. The site presents a person, not only a resume.
 - **Not binding:** the current look (yellow R34 hero, touge night-city background, car-culture personality, Inter + Pixelify Sans) is the incumbent world, not a commitment, and a redesign may replace it.
 - **Name and links:** Jack Luk, with links to GitHub `jaeak` and LinkedIn `jack-luk`.
 

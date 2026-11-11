@@ -40,7 +40,14 @@ export default function Project() {
     return (
         <article className="section page project">
             {p.cover && <div className="project-banner" aria-hidden="true" style={{ backgroundImage: `url(${thumb(p.cover, 1600)})`, backgroundPosition: p.coverPosition }} />}
-            <BackButton />
+            <div className="project-top">
+                <BackButton />
+                {/* wraps round to the first project, so every page has a Next */}
+                <GlideLink to={`/projects/${projects[(i + 1) % projects.length].slug}`} back={false} className="back-link next" aria-label={`Next project: ${projects[(i + 1) % projects.length].title}`}>
+                    Next
+                    <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
+                </GlideLink>
+            </div>
             <header className="page-head">
                 <p className="eyebrow">{p.category}</p>
                 <h1 className="page-title">{p.title}</h1>

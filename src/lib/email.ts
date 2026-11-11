@@ -12,7 +12,7 @@ export function toast(message: string) {
     window.setTimeout(() => {
         el.classList.remove("on")
         window.setTimeout(() => el.remove(), 300)
-    }, 1800)
+    }, 4000)
 }
 
 // copies the address and confirms; if copying is blocked, opens the visitor's mail app instead

@@ -1,82 +1,70 @@
 import { useEffect, useState } from "react"
 
-// A small terminal window that "runs" commands one after another: each command types out, its
-// result appears, then the next one runs. Loops forever; cheap (a few state updates a second).
+// A small terminal window listing recent interests: each line types out once, then stays.
 
-const STEPS = [
-    { cmd: "idea --sketch", out: "concept ready ✓" },
-    { cmd: "make firmware", out: "build passed ✓" },
-    { cmd: "make flash", out: "uploading to board... ✓" },
-    { cmd: "./run", out: "system online ✓" },
+const ITEMS: { text: string; href?: string }[] = [
+    { text: "The Alignment Problem - Brian Christian", href: "https://en.wikipedia.org/wiki/The_Alignment_Problem" },
+    { text: "ZD8 (BRZ) Platform" },
+    { text: "Agent Orchestration - Hanako", href: "https://x.com/hanakoxbt/status/2077387678241141070" },
 ]
 
-type Line = { kind: "cmd" | "out"; text: string }
+const TOTAL = ITEMS.reduce((n, item) => n + item.text.length, 0)
 
 export default function MiniTerminal() {
-    const [lines, setLines] = useState<Line[]>([])
-    const [typing, setTyping] = useState("")
+    // how many characters have been typed so far, counted across all the lines
+    const [typed, setTyped] = useState(0)
 
     useEffect(() => {
-        let alive = true
-        const timers: number[] = []
-        const wait = (ms: number) => new Promise<void>((r) => timers.push(window.setTimeout(r, ms)))
-        const run = async () => {
-            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-                setLines(STEPS.flatMap((s): Line[] => [{ kind: "cmd", text: s.cmd }, { kind: "out", text: s.out }]))
-                return
-            }
-            while (alive) {
-                setLines([])
-                for (const s of STEPS) {
-                    for (let i = 1; i <= s.cmd.length && alive; i++) {
-                        setTyping(s.cmd.slice(0, i))
-                        await wait(38 + Math.random() * 30)
-                    }
-                    await wait(350)
-                    if (!alive) return
-                    setTyping("")
-                    setLines((l) => [...l, { kind: "cmd", text: s.cmd }])
-                    await wait(500)
-                    setLines((l) => [...l, { kind: "out", text: s.out }])
-                    await wait(1100)
-                }
-                await wait(1800)
-            }
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return setTyped(TOTAL)
+        let timer = 0
+        let count = 0
+        let lineEnd = ITEMS[0].text.length
+        let line = 0
+        const tick = () => {
+            count++
+            setTyped(count)
+            if (count >= TOTAL) return
+            // a short pause at the end of each line before the next one starts
+            const pause = count === lineEnd
+            if (pause) lineEnd += ITEMS[++line].text.length
+            timer = window.setTimeout(tick, pause ? 450 : 38 + Math.random() * 30)
         }
-        run()
-        return () => {
-            alive = false
-            timers.forEach((t) => clearTimeout(t))
-        }
+        timer = window.setTimeout(tick, 600)
+        return () => clearTimeout(timer)
     }, [])
 
+    let left = typed
     return (
-        <div className="term" role="img" aria-label={"Terminal running: " + STEPS.map((s) => s.cmd).join(", ")}>
-            <div className="term-bar">
+        <div className="term">
+            <div className="term-bar" aria-hidden="true">
                 <i />
                 <i />
                 <i />
-                <span>jack@sfu: ~/projects</span>
+                <span>jack@sfu: ~/interests</span>
             </div>
             <div className="term-body">
-                {/* only the most recent lines; older ones scroll off the top */}
-                {lines.slice(-3).map((l, i) =>
-                    l.kind === "cmd" ? (
-                        <div key={i} className="term-line term-cmd">
-                            <b>$</b>
-                            {l.text}
-                        </div>
-                    ) : (
-                        <div key={i} className="term-line term-out">
-                            {l.text}
-                        </div>
-                    )
-                )}
-                <div className="term-line term-cmd">
-                    <b>$</b>
-                    {typing}
-                    <span className="term-caret" />
-                </div>
+                <p className="term-line term-out">Recent Interests...</p>
+                {/* the full list is always there for screen readers; the typing is only visual */}
+                <ul className="term-list" aria-label="Recent interests">
+                    {ITEMS.map((item, i) => {
+                        const shown = item.text.slice(0, Math.max(0, left))
+                        const active = typed < TOTAL && (typed === 0 ? i === 0 : left > 0 && left <= item.text.length)
+                        left -= item.text.length
+                        return (
+                            <li key={item.text} className="term-line term-cmd" aria-label={item.text}>
+                                {(shown || active) && <b aria-hidden="true">$</b>}
+                                {item.href ? (
+                                    <a href={item.href} target="_blank" rel="noopener noreferrer" aria-label={item.text} tabIndex={shown ? 0 : -1}>
+                                        {shown}
+                                    </a>
+                                ) : (
+                                    shown
+                                )}
+                                {(active || (typed >= TOTAL && i === ITEMS.length - 1)) && <span className="term-caret" aria-hidden="true" />}
+                            </li>
+                        )
+                    })}
+                </ul>
             </div>
         </div>
     )

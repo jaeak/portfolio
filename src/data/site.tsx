@@ -11,36 +11,24 @@ export const RESUME = "/Jack_Luk_Resume.pdf"
 export const GITHUB = "https://github.com/jaeak"
 export const LINKEDIN = "https://www.linkedin.com/in/jack-luk/"
 
-export type Skill = { name: string; note: string; icon: ReactNode }
+export type Skill = { name: string; note: string; icon: ReactNode; group: "Hardware" | "Software" | "Tools" }
 
 // kept short on purpose: only the tools used in the projects on this site
 export const SKILLS: Skill[] = [
-    { name: "C++", note: "Systems programming and Arduino microcontrollers", icon: <CppIcon size={28} /> },
-    { name: "Python", note: "OpenCV, MediaPipe and scikit-learn for computer vision", icon: logo("ahdsj0NFrPnSFtBAwBTnE7r7r4.webp", "Python logo", 26, 28) },
-    { name: "VHDL", note: "Digital logic for FPGAs: state machines and counters", icon: logo("Ve40b0SuFKPtugQiPzsqWsmouRs.svg", "VHDL logo") },
-    { name: "Quartus", note: "FPGA synthesis and pin planning on the DE10-Standard", icon: logo("kdncIVVGNukbvOUa8IfrVK7c.png", "Quartus logo") },
-    { name: "Linux", note: "Command line, SSH and setup on Raspberry Pi and Jetson", icon: logo("q4AqU0bKH4jaWDkJkWjCJZb1x2M.png", "Linux logo", 24, 28) },
-    { name: "SolidWorks", note: "Mechanical CAD: parts and assemblies", icon: logo("3UrKiDkBtJ2HIdUevT1MXskdNr0.svg", "SolidWorks logo") },
-    { name: "Embedded Hardware", note: "STM32, I2C sensors and servo control", icon: <Cpu size={28} color="#fff" strokeWidth={2} aria-hidden="true" /> },
-    { name: "Git & GitHub", note: "Version control and team repos for group and hackathon projects", icon: <GitHubIcon size={28} color="#fff" /> },
-]
-
-// the slow-moving logo strip in About: the same tools, larger
-export const TOOLKIT: ReactNode[] = [
-    <CppIcon size={40} />,
-    logo("ahdsj0NFrPnSFtBAwBTnE7r7r4.webp", "Python", 37, 40),
-    logo("Ve40b0SuFKPtugQiPzsqWsmouRs.svg", "VHDL", 40, 40),
-    logo("kdncIVVGNukbvOUa8IfrVK7c.png", "Quartus", 40, 40),
-    logo("q4AqU0bKH4jaWDkJkWjCJZb1x2M.png", "Linux", 34, 40),
-    logo("3UrKiDkBtJ2HIdUevT1MXskdNr0.svg", "SolidWorks", 40, 40),
-    <Cpu size={40} color="#fff" strokeWidth={2} aria-hidden="true" />,
-    <GitHubIcon size={40} color="#fff" />,
+    { name: "C++", group: "Software", note: "Systems programming and Arduino microcontrollers", icon: <CppIcon size={28} /> },
+    { name: "Python", group: "Software", note: "OpenCV, MediaPipe and scikit-learn for computer vision", icon: logo("ahdsj0NFrPnSFtBAwBTnE7r7r4.webp", "Python logo", 26, 28) },
+    { name: "Embedded Hardware", group: "Hardware", note: "STM32, I2C sensors and servo control", icon: <Cpu size={28} color="#fff" strokeWidth={2} aria-hidden="true" /> },
+    { name: "Linux", group: "Tools", note: "Command line, SSH and setup on Raspberry Pi and Jetson", icon: logo("q4AqU0bKH4jaWDkJkWjCJZb1x2M.png", "Linux logo", 24, 28) },
+    { name: "Quartus", group: "Tools", note: "FPGA synthesis and pin planning on the DE10-Standard", icon: logo("kdncIVVGNukbvOUa8IfrVK7c.png", "Quartus logo") },
+    { name: "SolidWorks", group: "Tools", note: "Mechanical CAD: parts and assemblies", icon: logo("3UrKiDkBtJ2HIdUevT1MXskdNr0.svg", "SolidWorks logo") },
+    { name: "VHDL", group: "Hardware", note: "Digital logic for FPGAs: state machines and counters", icon: logo("Ve40b0SuFKPtugQiPzsqWsmouRs.svg", "VHDL logo") },
+    { name: "Git & GitHub", group: "Tools", note: "Version control and team repos for group and hackathon projects", icon: <GitHubIcon size={28} color="#fff" /> },
 ]
 
 export const CURRENT = {
     title: "On-Device Fall Detection Wearable",
-    text: "a wearable that detects falls automatically, so a senior living alone gets help even if they can't press a button. A small neural network on an STM32 reads an MPU6050 motion sensor, and if the wearer doesn't hold \"I'm OK\", a Raspberry Pi 5 hub alerts their caregiver's phone.",
-    specs: "ML: TensorFlow · MODEL: 1D CNN · ON-DEVICE: TinyML · MCU: STM32 · LANGUAGE: Embedded C · SENSOR: MPU6050 (I2C)",
+    text: "a wearable that detects falls with a small neural network on an STM32, so a senior living alone gets help even if they can't press a button.",
+    specs: "ON-DEVICE: TinyML · MCU: STM32 · LANGUAGE: Embedded C · MODEL: 1D CNN · ML: TensorFlow · SENSOR: MPU6050 (I2C)",
 }
 
 export type Experience = { slug: string; role: string; org: string; description: string; logo: string; points?: string[]; awards?: string }
@@ -87,16 +75,6 @@ export const ALBUMS: Album[] = [
         photos: [
             { src: "/photos/life/event-group-photo.webp", alt: "Group photo at a formal event", caption: "iBeyond conference, hosted by me and 11 others" },
             { src: "/photos/life/event-presentation.webp", alt: "Audience at a presentation on cashflow basics", caption: "Prosper case competition" },
-        ],
-    },
-    {
-        title: "Recent Art",
-        text: "Recent pieces this year.",
-        flip: false,
-        photos: [
-            p("6jCaEpAOc2nsNpFjp6FAie0mRjk.webp", "Ink drawing of a girl on a rooftop in a sketchbook", "Asa Mitaka drawing in progress"),
-            p("pE57X2dHeIBXEbxopVp0AR9SM.webp", "Bold ink crosshatch drawing of a face", "Himiko Toga artwork"),
-            p("47OZAK54Z7svvqB50BW6SRGYV8.webp", "Digital sketch of a character with a black scarf", "Satoru Gojo sketch"),
         ],
     },
     {

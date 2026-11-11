@@ -49,7 +49,6 @@ export const EXPERIENCE_PHOTOS: Record<string, Photo[]> = {
 // extra life photos, added to the end of each album on the Beyond page
 export const MORE_LIFE_PHOTOS: Record<string, Photo[]> = {
     Hikes: [],
-    "Recent Art": [],
     Sports: [],
     Cars: [],
     Events: [],

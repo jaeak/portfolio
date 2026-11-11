@@ -4,8 +4,9 @@
 .hero {
     position: relative;
     width: 100vw;
-    min-height: 100vh;
-    min-height: 100svh;
+    /* shorter than the screen, so the projects below peek in */
+    min-height: 75vh;
+    min-height: 75svh;
     margin-top: calc(-1 * var(--nav-h));
     display: flex;
     align-items: center;
@@ -92,6 +93,12 @@
     color: rgba(230, 235, 243, 0.82);
 }
 
+.hero-tagline {
+    max-width: 520px;
+    font: italic 400 18px/1.5 var(--sans);
+    color: #fff;
+}
+
 .hero-copy strong {
     color: #fff;
     font-weight: 600;
@@ -107,27 +114,6 @@
 /* line break before the icon buttons, phones only */
 .hero-break {
     display: none;
-}
-
-.scroll-cue {
-    position: absolute;
-    left: 50%;
-    bottom: 28px;
-    width: 40px;
-    height: 40px;
-    margin-left: -20px;
-    display: grid;
-    place-items: center;
-    border-radius: 999px;
-    border: 1px solid var(--border-strong);
-    color: var(--muted);
-    animation: cue 2.4s ease-in-out 3;
-}
-
-@keyframes cue {
-    50% {
-        transform: translateY(6px);
-    }
 }
 
 /* ---------- sections ---------- */
@@ -178,48 +164,15 @@
     color: var(--text);
 }
 
-.goal {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding-left: 18px;
-    border-left: 1px solid var(--border-strong);
-}
-
 .see-more {
     align-self: flex-start;
-}
-
-.about-photo {
-    min-height: 420px;
-}
-
-.about-photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 40%;
-}
-
-.toolkit {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    gap: 24px;
-    padding: 18px 0;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-}
-
-.toolkit .eyebrow {
-    flex: none;
 }
 
 /* ---------- terminal ---------- */
 
 .term {
     width: 100%;
-    height: 128px;
+    min-height: 172px;
     border-radius: 14px;
     overflow: hidden;
     display: flex;
@@ -254,20 +207,25 @@
 
 .term-body {
     flex: 1;
-    padding: 10px 14px;
+    padding: 14px 16px 16px;
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
-    gap: 3px;
-    overflow: hidden;
-    font: 500 12.5px/1.45 var(--mono);
+    gap: 6px;
+    font: 500 13px/1.5 var(--mono);
 }
 
+.term-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* long lines wrap on a phone instead of being cut off */
 .term-line {
-    flex-shrink: 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    min-height: 1.5em;
+    overflow-wrap: anywhere;
 }
 
 .term-cmd {
@@ -280,9 +238,19 @@
     margin-right: 8px;
 }
 
+.term-cmd a {
+    text-decoration: underline;
+    text-decoration-color: var(--border-strong);
+    text-underline-offset: 3px;
+    transition: text-decoration-color 0.2s var(--ease);
+}
+
+.term-cmd a:hover {
+    text-decoration-color: currentColor;
+}
+
 .term-out {
     color: var(--live);
-    padding-left: 18px;
 }
 
 .term-caret {
@@ -301,53 +269,15 @@
     }
 }
 
-/* ---------- ticker ---------- */
-
-.ticker {
-    flex: 1;
-    min-width: 0;
-    height: 48px;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+.about-photo {
+    min-height: 420px;
 }
 
-.ticker-track {
-    display: flex;
-    width: max-content;
-    animation: ticker 45s linear infinite;
-}
-
-.ticker-set {
-    display: flex;
-    align-items: center;
-    gap: 36px;
-    padding-right: 36px;
-}
-
-.ticker-item {
-    flex: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-}
-
-.ticker-item img,
-.ticker-item svg {
-    max-width: 32px;
-    max-height: 32px;
-    width: auto;
-    height: auto;
-}
-
-@keyframes ticker {
-    to {
-        transform: translateX(-50%);
-    }
+.about-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 40%;
 }
 
 /* ---------- tags ---------- */
@@ -515,6 +445,13 @@
     text-transform: uppercase;
     color: var(--dim);
     margin-bottom: 8px;
+}
+
+.skill-groups {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
 }
 
 .skills {
@@ -818,6 +755,25 @@
     color: var(--dim);
 }
 
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+}
+
+/* padded so each link is 32px tall to tap; the underline stays close to the text */
+.footer-links .label {
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.footer-links .label::after {
+    bottom: 4px;
+}
+
 /* ---------- inner pages ---------- */
 
 .page {
@@ -854,6 +810,17 @@
     color: var(--text);
     border-color: var(--border-strong);
     background: var(--surface);
+}
+
+/* Back on the left, Next on the right edge of the page content */
+.project-top {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+}
+
+.back-link.next {
+    padding: 0 12px 0 16px;
 }
 
 .chips {
@@ -947,7 +914,7 @@
     height: 520px;
     transform: translateX(-50%);
     background: center / cover no-repeat;
-    opacity: 0.16;
+    opacity: 0.28;
     mask-image: linear-gradient(#000 30%, transparent);
     pointer-events: none;
 }
@@ -1467,7 +1434,7 @@
     }
 
     .hero-inner {
-        padding-bottom: 96px;
+        padding-bottom: 56px;
         gap: 18px;
     }
 
@@ -1475,7 +1442,8 @@
         font-size: 48px;
     }
 
-    .hero-copy {
+    .hero-copy,
+    .hero-tagline {
         font-size: 16px;
     }
 
@@ -1490,16 +1458,6 @@
 
     .about-lead {
         font-size: 30px;
-    }
-
-    .toolkit {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 10px;
-    }
-
-    .ticker {
-        width: 100%;
     }
 
     .current.has-media {
@@ -1559,6 +1517,11 @@
 
     .collage-3 {
         height: auto;
+    }
+
+    /* phones show only the large photo; tapping it still opens all of them */
+    .collage > :not(:first-child) {
+        display: none;
     }
 
     .exp-compact {

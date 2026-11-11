@@ -1,6 +1,8 @@
 import { lazy, Suspense } from "react"
 import { Outlet, ScrollRestoration } from "react-router-dom"
 import Nav from "./Nav"
+import { GITHUB, LINKEDIN, RESUME } from "../data/site"
+import { copyEmail } from "../lib/email"
 
 // Agentation (click anything on the page to leave a note for Claude) - local preview only, never
 // loaded on the live site
@@ -26,6 +28,20 @@ export default function Layout() {
                     <Outlet />
                     <footer className="section footer">
                         <p className="label">© {new Date().getFullYear()} Jack Luk</p>
+                        <nav className="footer-links" aria-label="Contact">
+                            <button type="button" className="text-link label" onClick={copyEmail} title="Copy email address">
+                                Email
+                            </button>
+                            <a className="text-link label" href={LINKEDIN} target="_blank" rel="noopener noreferrer">
+                                LinkedIn
+                            </a>
+                            <a className="text-link label" href={GITHUB} target="_blank" rel="noopener noreferrer">
+                                GitHub
+                            </a>
+                            <a className="text-link label" href={RESUME} target="_blank" rel="noopener noreferrer">
+                                Resume (PDF)
+                            </a>
+                        </nav>
                     </footer>
                 </div>
             </div>

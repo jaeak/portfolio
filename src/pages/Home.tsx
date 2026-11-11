@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react"
-import { ArrowDown, ArrowRight, FileText, Mail } from "lucide-react"
+import { ArrowRight, FileText, Mail } from "lucide-react"
 import { GlideLink } from "../components/GlideLink"
 import Gallery, { Collage, thumb } from "../components/Gallery"
 import { GitHubIcon, LinkedInIcon } from "../components/Icons"
@@ -7,14 +7,15 @@ import MiniTerminal from "../components/MiniTerminal"
 import ProjectCard from "../components/ProjectCard"
 import SectionHead from "../components/SectionHead"
 import Tags from "../components/Tags"
-import Ticker from "../components/Ticker"
 import TypeIn from "../components/TypeIn"
 import WaveMesh from "../components/WaveMesh"
-import { CURRENT, EXPERIENCE, GITHUB, LINKEDIN, MORE_EXPERIENCE, RESUME, SKILLS, TOOLKIT, type Experience } from "../data/site"
+import { CURRENT, EXPERIENCE, GITHUB, LINKEDIN, MORE_EXPERIENCE, RESUME, SKILLS, type Experience } from "../data/site"
 import { ABOUT_PHOTO, CURRENT_PHOTOS, EXPERIENCE_PHOTOS } from "../data/photos"
 import projects from "../data/projects.json"
 import { copyEmail, EMAIL } from "../lib/email"
 import { useReveal } from "../lib/useReveal"
+
+const SKILL_GROUPS = ["Hardware", "Software", "Tools"] as const
 
 // background, dots, crest accent: the site's near-black and silver
 const WAVE_COLORS: [string, string, string] = ["#08090c", "#c9d6ea", "#f0b37a"]
@@ -50,12 +51,13 @@ function Hero() {
             </div>
             <div className="hero-shade" aria-hidden="true" />
             <div className="hero-inner">
-                <TypeIn text="Hi, I’m Jack" />
+                <h1 className="hero-title">Jack Luk</h1>
                 <p className="hero-copy">
                     <strong>Systems Engineering</strong> @ Simon Fraser University
                     <br />
                     Embedded Systems & Edge AI
                 </p>
+                <TypeIn text="I build embedded systems and the machine learning that runs on them." className="hero-tagline" />
                 <div className="hero-actions">
                     <GlideLink to="/#projects" className="btn solid">
                         View projects
@@ -76,9 +78,6 @@ function Hero() {
                     </button>
                 </div>
             </div>
-            <GlideLink to="/#projects" className="scroll-cue" aria-label="Scroll to Projects">
-                <ArrowDown size={16} strokeWidth={2} aria-hidden="true" />
-            </GlideLink>
         </section>
     )
 }
@@ -157,33 +156,6 @@ export default function Home() {
                 </div>
             </section>
 
-            {/* ---------- about ---------- */}
-            <section id="about" className="section block reveal">
-                <SectionHead title="A little about me" />
-                <div className="about-grid">
-                    <div className="about-text">
-                        <p className="about-lead">Turning ideas into working systems</p>
-                        <div className="goal">
-                            <p className="eyebrow">My goal</p>
-                            <h3 className="card-heading">Build things that matter</h3>
-                            <p className="body">Focused on embedded systems and edge AI: reliable, practical tech that solves real problems for people.</p>
-                        </div>
-                        <MiniTerminal />
-                        <GlideLink to="/beyond" className="btn see-more" aria-label="Outside of work: Beyond the screen">
-                            Outside of work <ArrowRight size={15} strokeWidth={2} aria-hidden="true" />
-                        </GlideLink>
-                    </div>
-                    <figure className="card about-photo">
-                        <img src={thumb(ABOUT_PHOTO.src, 1200)} alt={ABOUT_PHOTO.alt} loading="lazy" />
-                    </figure>
-                </div>
-
-                <div className="toolkit">
-                    <p className="eyebrow">Tools I work with</p>
-                    <Ticker items={TOOLKIT} label={"Tools: " + SKILLS.map((s) => s.name).join(", ")} />
-                </div>
-            </section>
-
             {/* ---------- experience ---------- */}
             <section id="experience" className="section block reveal">
                 <SectionHead title="Experience & Community" />
@@ -220,26 +192,55 @@ export default function Home() {
                 </div>
             </section>
 
+            {/* ---------- about ---------- */}
+            <section id="about" className="section block reveal">
+                <SectionHead title="A little about me" />
+                <div className="about-grid">
+                    <div className="about-text">
+                        <p className="about-lead">Turning ideas into working systems</p>
+                        <p className="body">I’m a second-year Systems Engineering student at Simon Fraser University. I build embedded systems and the machine learning that runs on them.</p>
+                        <MiniTerminal />
+                        <GlideLink to="/beyond" className="btn see-more" aria-label="Outside of work: Beyond the screen">
+                            Outside of work <ArrowRight size={15} strokeWidth={2} aria-hidden="true" />
+                        </GlideLink>
+                    </div>
+                    <figure className="card about-photo">
+                        <img src={thumb(ABOUT_PHOTO.src, 1200)} alt={ABOUT_PHOTO.alt} loading="lazy" />
+                    </figure>
+                </div>
+            </section>
+
             {/* ---------- skills ---------- */}
             <section id="skills" className="section block reveal">
-                <SectionHead title="Skills & tools" />
-                <ul className="skills">
-                    {SKILLS.map((s) => (
-                        <li key={s.name} className="skill">
-                            <span className="skill-icon">{s.icon}</span>
-                            <span>
-                                <span className="skill-name">{s.name}</span>
-                                <span className="label">{s.note}</span>
-                            </span>
-                        </li>
+                <SectionHead title="Skills & Tools" />
+                <div className="skill-groups">
+                    {SKILL_GROUPS.map((group) => (
+                        <div key={group}>
+                            <h3 className="group-heading">{group}</h3>
+                            <ul className="skills">
+                                {SKILLS.filter((s) => s.group === group).map((s) => (
+                                    <li key={s.name} className="skill">
+                                        <span className="skill-icon">{s.icon}</span>
+                                        <span>
+                                            <span className="skill-name">{s.name}</span>
+                                            <span className="label">{s.note}</span>
+                                        </span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
                     ))}
-                </ul>
+                </div>
             </section>
 
             {/* ---------- contact ---------- */}
             <section id="contact" className="section block contact reveal">
                 <SectionHead title="Let’s keep in touch." />
-                <p className="body contact-copy">Looking for co-op opportunities in embedded systems and edge AI. Email me or connect on LinkedIn.</p>
+                <p className="body contact-copy">
+                    Second-year Systems Engineering student at SFU
+                    <br />
+                    Looking for co‑op/internship opportunities
+                </p>
                 <div className="contact-actions">
                     <button type="button" className="btn solid" onClick={copyEmail} title="Copy email address">
                         <Mail size={16} strokeWidth={2} aria-hidden="true" />
@@ -247,7 +248,7 @@ export default function Home() {
                     </button>
                     <a className="btn" href={RESUME} target="_blank" rel="noopener noreferrer">
                         <FileText size={16} strokeWidth={2} aria-hidden="true" />
-                        Resume
+                        Resume (PDF)
                     </a>
                     <a className="btn" href={LINKEDIN} target="_blank" rel="noopener noreferrer">
                         <LinkedInIcon size={16} color="currentColor" />

@@ -310,7 +310,7 @@ button {
 }
 
 .nav-brand {
-    flex: 1;
+    margin-right: auto;
     display: inline-flex;
     align-items: center;
     gap: 10px;
@@ -335,9 +335,15 @@ button {
     gap: 26px;
 }
 
+/* padded so the link is 32px tall to click; the underline stays close to the text */
 .nav-link {
+    padding: 9px 0;
     font: 500 14px/1 var(--sans);
     color: var(--muted);
+}
+
+.nav-link::after {
+    bottom: 6px;
 }
 
 .nav-link.active {
