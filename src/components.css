@@ -430,9 +430,71 @@
     line-height: 1.6;
 }
 
-.pc-more {
+/* Read more: a white pill. With a repo, it shares a dark glass pill with the GitHub button. */
+.pc-actions {
     margin-top: auto;
-    padding-top: 6px;
+    padding-top: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.pc-actions.with-github {
+    margin-top: auto;
+    padding: 5px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border);
+}
+
+.pc-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 16px;
+    border-radius: 999px;
+    background: #eef1f5;
+    color: #0b0c10;
+    font: 600 13.5px/1 var(--sans);
+    transition: background 0.2s var(--ease);
+}
+
+/* the whole card is the link's click area */
+.pc-more::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+}
+
+.pc-more svg {
+    transition: transform 0.25s var(--ease);
+}
+
+.project-card:hover .pc-more svg {
+    transform: translateX(3px);
+}
+
+.pc-more:hover {
+    background: #fff;
+}
+
+.pc-github {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    color: var(--text);
+    transition: background 0.2s var(--ease);
+}
+
+.pc-github:hover,
+.pc-github:focus-visible {
+    background: rgba(255, 255, 255, 0.1);
 }
 
 /* ---------- skills ---------- */
@@ -832,44 +894,6 @@
 
 .back-link.next {
     padding: 0 12px 0 16px;
-}
-
-.chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.chip {
-    height: 36px;
-    padding: 0 16px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background: transparent;
-    font: 400 11.5px/1 var(--display);
-    letter-spacing: 0.02em;
-    color: var(--muted);
-    cursor: pointer;
-    transition: all 0.2s var(--ease);
-}
-
-.chip:hover {
-    color: var(--text);
-    border-color: var(--border-strong);
-}
-
-.chip.active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #0b0c10;
-}
-
-.empty {
-    grid-column: 1 / -1;
-    padding: 32px;
-    border-radius: 18px;
-    border: 1px dashed var(--border-strong);
-    text-align: center;
 }
 
 /* ---------- project page ---------- */

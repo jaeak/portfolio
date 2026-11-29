@@ -21,7 +21,7 @@ Jack Luk's personal portfolio. It shows what he has built and how he works, so t
 Builds across hardware and software, and both halves are real:
 
 - **Hardware and embedded:** FPGA/VHDL, an STM32 running a neural network on motion-sensor data, a Raspberry Pi hub, sensors and servos, soldering and lab equipment.
-- **Software:** the software side leans AI and machine learning. Examples are the posture-detection classifiers (MediaPipe + scikit-learn), Gemini-powered menu and receipt reading in Split, the Gemini + ElevenLabs companion in Sakura Assistant, and on-device ML in the fall detection wearable.
+- **Software:** the software side leans AI and machine learning. Examples are the posture-detection classifiers (MediaPipe + scikit-learn), and on-device ML in the fall detection wearable.
 
 What sets him apart is that each project write-up shows real specs, real results and honest lessons, not just claims.
 
@@ -46,7 +46,7 @@ What sets him apart is that each project write-up shows real specs, real results
 
 ## Evidence on Hand
 
-- **Projects:** FPGA Digital Alarm Clock (ENSC 252, team of 2), AI Posture Detection System (Greater Vancouver Regional Science Fair finalist), Automatic Blueberry Sorter (ENSC 100W, project manager for a team of 8), Split (ProtoHacks, team of 4), Animu, and Sakura Assistant (StormHacks 2026, team of 4). Write-ups, diagrams and covers are in `src/data/projects.json`.
+- **Projects:** FPGA Digital Alarm Clock (ENSC 252, team of 2), AI Posture Detection System (Greater Vancouver Regional Science Fair finalist), Automatic Blueberry Sorter (ENSC 100W, project manager for a team of 8), and Animu. Write-ups, diagrams and covers are in `src/data/projects.json`.
 - **Current work:** the On-Device Fall Detection Wearable (MPU6050 + a neural network on an STM32, Raspberry Pi 5 hub), described in `src/data/site.tsx`.
 - **Experience:**
   - SFU Racerbot (onboard Jetson computer).

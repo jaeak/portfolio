@@ -6,7 +6,7 @@ const PAIR_WIDTHS = [1836, 2836]
 const PAIR_GAP = 36
 
 // diagrams get a frosted glass panel behind them
-const DIAGRAMS = ["xiiJH7MXlJTiup0dpLkjjSum4", "usvDAUsvmjjFH5CWH2qWwb3Oo", "6ks5hIGXVx57eZxp1myK91Ddg", "gq1afewtnicEl8Id8LECddE3Tc"]
+const DIAGRAMS = ["xiiJH7MXlJTiup0dpLkjjSum4", "usvDAUsvmjjFH5CWH2qWwb3Oo", "6ks5hIGXVx57eZxp1myK91Ddg"]
 
 // Full-screen viewer for one image. Click anywhere, press Esc or use the close button to dismiss.
 function openLightbox(img: HTMLImageElement, clickX: number) {

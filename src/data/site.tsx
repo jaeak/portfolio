@@ -27,7 +27,7 @@ export const SKILLS: Skill[] = [
 
 export const CURRENT = {
     title: "Anti-Spoof Face Lock",
-    text: "a face unlock lockbox that runs offline on a Raspberry Pi 5, with a liveness model designed to reject photos, screens and replayed videos.",
+    text: "a face unlock lockbox that runs offline on a Raspberry Pi 5, with a liveness model that rejects photos, screens and replays.",
     specs: "MODEL: CNN Transfer Learning · FRAMEWORK: PyTorch / ONNX · MCU: STM32 · VISION: OpenCV · ML: Liveness Detection · ON-DEVICE: Edge AI · LANGUAGE: Python · HARDWARE: Raspberry Pi 5",
 }
 
