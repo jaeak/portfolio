@@ -36,7 +36,7 @@ const ROW_GAP = 0.034 // distance between rows, measured along the profile (~5px
 const DOT_GAP = 0.0145 // distance between dots along a row (~2px): tight dots, clear gaps between rows
 const CELL = 0.01 // side-profile grid for the row field
 const RAYS = 24 // visibility rays per hemisphere
-const OCCLUDER_TRIS = 60_000
+const OCCLUDER_TRIS = 30_000 // hidden mesh that blocks the far side; never seen, only needs the shape
 const SEED = 20221
 
 // Shader classes. Keep in sync with CarCloud.tsx.

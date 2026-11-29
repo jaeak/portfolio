@@ -3,9 +3,10 @@ import { useEffect, useRef } from "react"
 /**
  * Car Cloud
  * The hero's Subaru BRZ, drawn as a point cloud baked from the real model
- * (see src/lib/carCloud.ts and scripts/bake-brz.mjs). Three.js and the point
- * data load after the page is idle, so they never hold up the text. Without
- * WebGL 2 the hero just stays dark.
+ * (see src/lib/carCloud.ts and scripts/bake-brz.mjs). Three.js loads as its own
+ * chunk right after the first paint (the point data is already downloading via a
+ * preload in index.html), so the text is never held up. Without WebGL 2 the hero
+ * just stays dark.
  */
 export default function CarCloud({ className = "" }: { className?: string }) {
     const host = useRef<HTMLDivElement>(null)
@@ -21,12 +22,20 @@ export default function CarCloud({ className = "" }: { className?: string }) {
                 if (!cancelled) dispose = m.mount(el)
             })
         }
-        const idle = "requestIdleCallback" in window
-        const id = idle ? requestIdleCallback(start, { timeout: 1200 }) : window.setTimeout(start, 300)
+        // right after the first paint, so the text shows first; the timer covers tabs opened
+        // in the background, which get no animation frames until they are shown
+        let started = false
+        const go = () => {
+            if (started) return
+            started = true
+            start()
+        }
+        const frame = requestAnimationFrame(() => setTimeout(go, 0))
+        const timer = window.setTimeout(go, 150)
         return () => {
             cancelled = true
-            if (idle) cancelIdleCallback(id)
-            else clearTimeout(id)
+            cancelAnimationFrame(frame)
+            clearTimeout(timer)
             dispose?.()
         }
     }, [])

@@ -247,7 +247,7 @@ export function mount(host: HTMLElement, { centreX = 0.72, centreY = 0.54, width
 
     const canvas = document.createElement("canvas")
     canvas.setAttribute("aria-hidden", "true")
-    canvas.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.4s ease"
+    canvas.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 0.6s ease"
     host.prepend(canvas)
 
     let renderer: WebGLRenderer
@@ -443,7 +443,8 @@ export function mount(host: HTMLElement, { centreX = 0.72, centreY = 0.54, width
     /* ---------- loading ---------- */
 
     async function load() {
-        const res = await fetch(CORE, { signal: abort.signal })
+        // same request as the <link rel="preload"> in index.html, so it reuses that download
+        const res = await fetch(CORE, { signal: abort.signal, credentials: "same-origin" })
         if (!res.ok) throw new Error(`core ${res.status}`)
         const { header: h, get } = parse(await res.arrayBuffer())
         header = h
@@ -571,6 +572,22 @@ export function mount(host: HTMLElement, { centreX = 0.72, centreY = 0.54, width
         return Math.hypot(a.x - b.x, a.y - b.y) || 1
     }
 
+    // A touch that starts on the car belongs to the car: cancelling the touchstart keeps the
+    // page from scrolling, so the same drag can turn and tilt. Anywhere else, the page scrolls.
+    let touchOnCar = false
+    function onTouchStart(e: TouchEvent) {
+        if (!ready || skip(e.target)) return
+        if (e.touches.length === 1) {
+            const t = e.touches[0]
+            const [x, y] = toNdc(t.clientX, t.clientY, host.getBoundingClientRect())
+            touchOnCar = !!pick(x, y)
+        }
+        if (touchOnCar && e.cancelable) e.preventDefault()
+    }
+    function onTouchEnd(e: TouchEvent) {
+        if (e.touches.length === 0) touchOnCar = false
+    }
+
     function onDown(e: PointerEvent) {
         if (!ready || skip(e.target)) return
         if (e.pointerType === "touch") {
@@ -629,10 +646,10 @@ export function mount(host: HTMLElement, { centreX = 0.72, centreY = 0.54, width
         lastMoveT = now
         lastInput = now
         // closer in, the same drag turns the car less
-        const k = 3 / Math.max(600, W) / Math.sqrt(zoom)
+        const k = 2.5 / Math.max(600, W) / Math.sqrt(zoom)
         const dYaw = dx * k * Math.PI
-        // touch only turns; vertical swipes belong to the page
-        const dPitch = e.pointerType === "touch" ? 0 : dy * k * Math.PI * 0.7
+        // touch tilts too when the finger started on the car; elsewhere vertical swipes scroll
+        const dPitch = e.pointerType === "touch" && !touchOnCar ? 0 : dy * k * Math.PI * 0.7
         yaw += dYaw
         pitch = Math.min(PITCH_MAX, Math.max(PITCH_MIN, pitch + dPitch))
         vYaw = vYaw * 0.6 + (dYaw / dt) * 0.4
@@ -726,7 +743,7 @@ export function mount(host: HTMLElement, { centreX = 0.72, centreY = 0.54, width
         if (ready) {
             // intro
             if (reveal < 1) {
-                reveal = Math.min(1, reveal + dt / 2.2)
+                reveal = Math.min(1, reveal + dt / 1.4)
                 active = true
             }
 
@@ -839,6 +856,9 @@ export function mount(host: HTMLElement, { centreX = 0.72, centreY = 0.54, width
     }
 
     surface.addEventListener("pointerdown", onDown)
+    surface.addEventListener("touchstart", onTouchStart, { passive: false })
+    surface.addEventListener("touchend", onTouchEnd)
+    surface.addEventListener("touchcancel", onTouchEnd)
     surface.addEventListener("wheel", onWheel, { passive: false })
     surface.addEventListener("dblclick", onDouble)
     window.addEventListener("pointermove", onMove, { passive: true })
@@ -870,7 +890,7 @@ export function mount(host: HTMLElement, { centreX = 0.72, centreY = 0.54, width
                 }
                 return +((performance.now() - t) / n).toFixed(2)
             },
-            info: () => ({ dpr, drawn: pointGeo?.drawRange.count, total: header?.total, tier, zoom }),
+            info: () => ({ dpr, drawn: pointGeo?.drawRange.count, total: header?.total, tier, zoom, yaw, pitch }),
             set: (y: number, p: number, z = zoom) => {
                 yaw = y
                 pitch = p
@@ -917,6 +937,9 @@ export function mount(host: HTMLElement, { centreX = 0.72, centreY = 0.54, width
         ro.disconnect()
         io.disconnect()
         surface.removeEventListener("pointerdown", onDown)
+        surface.removeEventListener("touchstart", onTouchStart)
+        surface.removeEventListener("touchend", onTouchEnd)
+        surface.removeEventListener("touchcancel", onTouchEnd)
         surface.removeEventListener("wheel", onWheel)
         surface.removeEventListener("dblclick", onDouble)
         window.removeEventListener("pointermove", onMove)
