@@ -12,7 +12,7 @@
     --accent: #dfe5ee;
     --live: #46d483;
     --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
-    --pixel: "Pixelify Sans", ui-monospace, monospace;
+    --display: "Michroma", "Inter", sans-serif;
     --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
     --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     --gutter: 40px;
@@ -125,14 +125,14 @@ button {
 }
 
 .title {
-    font: 700 36px/1.1 var(--pixel);
+    font: 400 36px/1.1 var(--display);
     letter-spacing: 0;
     color: var(--text);
     white-space: nowrap;
 }
 
 .page-title {
-    font: 700 52px/1.05 var(--pixel);
+    font: 400 52px/1.05 var(--display);
     letter-spacing: 0;
     color: var(--text);
 }
@@ -191,7 +191,7 @@ button {
     background: rgba(255, 255, 255, 0.05);
     -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
-    font: 700 16px/1 var(--pixel);
+    font: 400 12.5px/1 var(--display); /* Michroma is wide: same button widths as before */
     letter-spacing: 0.02em;
     color: var(--text);
     white-space: nowrap;
@@ -320,7 +320,7 @@ button {
 }
 
 .nav-mark {
-    font: 700 13px/1 var(--pixel);
+    font: 400 13px/1 var(--display);
     width: 28px;
     height: 28px;
     display: grid;
@@ -417,7 +417,7 @@ html.menu-open body {
     align-items: baseline;
     gap: 14px;
     padding: 10px 0;
-    font: 700 36px/1.1 var(--pixel);
+    font: 400 36px/1.1 var(--display);
     color: var(--muted);
     opacity: 0;
     transform: translateY(14px);
@@ -528,8 +528,9 @@ html.menu-open body {
         --nav-h: 58px;
     }
 
+    /* Michroma is wide: small enough that "My Projects" sits beside its button */
     .title {
-        font-size: 30px;
+        font-size: 23px;
         white-space: normal;
     }
 

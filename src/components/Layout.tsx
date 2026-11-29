@@ -27,7 +27,12 @@ export default function Layout() {
                 <div className="shell" id="content" tabIndex={-1}>
                     <Outlet />
                     <footer className="section footer">
-                        <p className="label">© {new Date().getFullYear()} Jack Luk</p>
+                        <p className="label">
+                            © {new Date().getFullYear()} Jack Luk ·{" "}
+                            <a className="footer-credit" href="https://sketchfab.com/3d-models/subaru-brz-zd8-2e8aca0407ae44d2802bc34761054a69" target="_blank" rel="noopener noreferrer">
+                                Base BRZ 3D model by GT Cars: Hyperspeed, CC BY 4.0
+                            </a>
+                        </p>
                         <nav className="footer-links" aria-label="Contact">
                             <button type="button" className="text-link label" onClick={copyEmail} title="Copy email address">
                                 Email

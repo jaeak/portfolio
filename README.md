@@ -20,7 +20,8 @@ Then open http://localhost:5173.
 - `src/data/experience.json` — experience and community entries
 - `src/data/site.tsx` — skills, toolkit logos, "Currently working on", photo albums, links
 - `src/data/photos.ts` — which photos go with each experience and project
-- `src/components/WaveMesh.tsx` — the moving dot-wave hero (follows the cursor, or phone tilt on mobile)
+- `src/components/CarCloud.tsx` + `src/lib/carCloud.ts` — the hero: a Subaru BRZ drawn in rows of dots like the old wave field (drag to turn, scroll or pinch to zoom, the cursor lifts nearby dots, a click sends a ripple)
+- `scripts/bake-brz.mjs` — bakes `public/models/brz-*.bin` from the source model. The source model, `assets/models/subaru_brz_zd8.glb` (40 MB, not deployed), is in the repo; run `npm run bake:brz` after changing the bake
 - `src/lib/glide.ts` — the sideways slide between pages
 - `public/` — photos (`public/photos/`), the resume PDF and the link preview image (`og.jpg`)
 - `index.html` — page title and link preview tags

@@ -5,63 +5,67 @@
     position: relative;
     width: 100vw;
     /* shorter than the screen, so the projects below peek in */
-    min-height: 75vh;
-    min-height: 75svh;
+    min-height: 50vh;
+    min-height: 50svh;
     margin-top: calc(-1 * var(--nav-h));
     display: flex;
     align-items: center;
-    overflow: hidden;
+    /* the car may hang below the hero, into the space above the next heading; sideways it is
+       clipped so the 100vw canvas never adds a horizontal scrollbar */
+    --hero-bleed: 94px;
+    overflow: visible;
+    overflow-x: clip;
     isolation: isolate;
 }
 
 .hero-media {
     position: absolute;
-    inset: 0;
+    inset: 0 0 calc(-1 * var(--hero-bleed));
     z-index: -2;
-    will-change: transform;
 }
 
-/* the moving dot field (WaveMesh) fills the banner and eases in */
-.wave-mesh {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-}
-
-.wave-mesh-content {
-    position: relative;
-    z-index: 1;
-    height: 100%;
-}
-
-.hero-wave {
+/* the BRZ point cloud (CarCloud) fills the banner on the plain page colour; its canvas
+   fades itself in */
+.hero-car {
     position: absolute;
     inset: 0;
-    animation: hero-in 1.8s var(--ease) both;
 }
 
-@keyframes hero-in {
-    from {
-        transform: scale(1.08);
-        filter: brightness(0.4);
-    }
+/* once the car is live, the empty part of the hero turns it */
+.hero.has-car {
+    cursor: grab;
+    touch-action: pan-y;
 }
 
-/* dark on the left for the text, fading to the page colour at the bottom */
-.hero-shade {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background:
-        linear-gradient(90deg, rgba(8, 9, 12, 0.8) 0%, rgba(8, 9, 12, 0.4) 35%, transparent 65%),
-        linear-gradient(transparent 78%, var(--bg));
+.hero.has-car.is-dragging {
+    cursor: grabbing;
+    user-select: none;
+}
+
+.hero.has-car .hero-inner > * {
+    cursor: auto;
+}
+
+/* sits under the hero buttons, in line with the rest of the text */
+.hero-hint {
+    margin-top: 4px;
+    font: italic 400 13px/1.4 var(--sans);
+    letter-spacing: 0.02em;
+    color: rgba(230, 235, 243, 0.5);
+    opacity: 0;
+    transition: opacity 1.2s 1.6s;
+    pointer-events: none;
+}
+
+.hero.has-car .hero-hint {
+    opacity: 1;
 }
 
 .hero-inner {
     width: 100%;
     max-width: calc(var(--max) + 2 * var(--gutter));
     margin: 0 auto;
-    padding: calc(var(--nav-h) + 40px) var(--gutter) 80px;
+    padding: calc(var(--nav-h) + 72px) var(--gutter) 48px;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -69,7 +73,7 @@
 }
 
 .hero-title {
-    font: 700 78px/1.02 var(--pixel);
+    font: 400 78px/1.02 var(--display);
     letter-spacing: 0.01em;
     color: #fff;
     text-shadow: 0 0 24px rgba(0, 0, 0, 0.55);
@@ -91,12 +95,6 @@
     max-width: 520px;
     font: 400 18px/1.65 var(--sans);
     color: rgba(230, 235, 243, 0.82);
-}
-
-.hero-tagline {
-    max-width: 520px;
-    font: italic 400 18px/1.5 var(--sans);
-    color: #fff;
 }
 
 .hero-copy strong {
@@ -755,6 +753,19 @@
     color: var(--dim);
 }
 
+/* the hero car's model credit (its CC BY licence asks for one) */
+.footer-credit {
+    color: inherit;
+    font-style: italic;
+    text-decoration: none;
+}
+
+.footer-credit:hover,
+.footer-credit:focus-visible {
+    color: var(--muted);
+    text-decoration: underline;
+}
+
 .footer-links {
     display: flex;
     flex-wrap: wrap;
@@ -798,7 +809,7 @@
     border-radius: 10px;
     border: 1px solid var(--border);
     background: transparent;
-    font: 700 15px/1 var(--pixel);
+    font: 400 11.5px/1 var(--display);
     letter-spacing: 0.02em;
     color: var(--muted);
     cursor: pointer;
@@ -835,7 +846,7 @@
     border-radius: 10px;
     border: 1px solid var(--border);
     background: transparent;
-    font: 700 15px/1 var(--pixel);
+    font: 400 11.5px/1 var(--display);
     letter-spacing: 0.02em;
     color: var(--muted);
     cursor: pointer;
@@ -1418,8 +1429,12 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
+    /* phones: the car sits in the open space above the text, so the hero stays tall */
     .hero {
+        --hero-bleed: 40px;
         align-items: flex-end;
+        min-height: 84vh;
+        min-height: 84svh;
     }
 
     /* icons start their own row */
@@ -1429,21 +1444,21 @@
         height: 0;
     }
 
-    .hero-shade {
-        background: linear-gradient(transparent 45%, rgba(8, 9, 12, 0.5) 65%, var(--bg) 96%);
+    .hero-inner {
+        padding-bottom: 20px;
+        gap: 18px;
     }
 
-    .hero-inner {
-        padding-bottom: 56px;
-        gap: 18px;
+    /* the projects follow the hero closely; the canvas bleed above stays clear of the heading */
+    #projects.block {
+        padding-top: 56px;
     }
 
     .hero-title {
         font-size: 48px;
     }
 
-    .hero-copy,
-    .hero-tagline {
+    .hero-copy {
         font-size: 16px;
     }
 

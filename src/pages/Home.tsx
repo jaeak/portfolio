@@ -1,4 +1,3 @@
-import { useEffect, useRef } from "react"
 import { ArrowRight, FileText, Mail } from "lucide-react"
 import { GlideLink } from "../components/GlideLink"
 import Gallery, { Collage, thumb } from "../components/Gallery"
@@ -7,8 +6,7 @@ import MiniTerminal from "../components/MiniTerminal"
 import ProjectCard from "../components/ProjectCard"
 import SectionHead from "../components/SectionHead"
 import Tags from "../components/Tags"
-import TypeIn from "../components/TypeIn"
-import WaveMesh from "../components/WaveMesh"
+import CarCloud from "../components/CarCloud"
 import { CURRENT, EXPERIENCE, GITHUB, LINKEDIN, MORE_EXPERIENCE, RESUME, SKILLS, type Experience } from "../data/site"
 import { ABOUT_PHOTO, CURRENT_PHOTOS, EXPERIENCE_PHOTOS } from "../data/photos"
 import projects from "../data/projects.json"
@@ -17,39 +15,13 @@ import { useReveal } from "../lib/useReveal"
 
 const SKILL_GROUPS = ["Hardware", "Software", "Tools"] as const
 
-// background, dots, crest accent: the site's near-black and silver
-const WAVE_COLORS: [string, string, string] = ["#08090c", "#c9d6ea", "#f0b37a"]
-
 function Hero() {
-    const media = useRef<HTMLDivElement>(null)
-
-    // the photo drifts down slower than the page and eases in a touch, like driving toward it
-    useEffect(() => {
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
-        let frame = 0
-        const update = () => {
-            frame = 0
-            const el = media.current
-            const y = window.scrollY
-            if (!el || y > window.innerHeight * 1.2) return
-            el.style.transform = `translate3d(0, ${(y * 0.35).toFixed(1)}px, 0) scale(${(1 + (y / window.innerHeight) * 0.06).toFixed(4)})`
-        }
-        const onScroll = () => {
-            if (!frame) frame = requestAnimationFrame(update)
-        }
-        window.addEventListener("scroll", onScroll, { passive: true })
-        return () => {
-            cancelAnimationFrame(frame)
-            window.removeEventListener("scroll", onScroll)
-        }
-    }, [])
 
     return (
         <section className="hero" aria-label="Introduction">
-            <div className="hero-media" ref={media}>
-                <WaveMesh colors={WAVE_COLORS} className="hero-wave" />
+            <div className="hero-media">
+                <CarCloud className="hero-car" />
             </div>
-            <div className="hero-shade" aria-hidden="true" />
             <div className="hero-inner">
                 <h1 className="hero-title">Jack Luk</h1>
                 <p className="hero-copy">
@@ -57,7 +29,6 @@ function Hero() {
                     <br />
                     Embedded Systems & Edge AI
                 </p>
-                <TypeIn text="I build embedded systems and the machine learning that runs on them." className="hero-tagline" />
                 <div className="hero-actions">
                     <GlideLink to="/#projects" className="btn solid">
                         View projects
@@ -77,6 +48,9 @@ function Hero() {
                         <Mail size={18} strokeWidth={2} aria-hidden="true" />
                     </button>
                 </div>
+                <p className="hero-hint" aria-hidden="true">
+                    Try clicking, dragging, or zooming into my car
+                </p>
             </div>
         </section>
     )
