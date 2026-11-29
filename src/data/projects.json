@@ -2,7 +2,7 @@
   {
     "slug": "digital-alarm-clock",
     "title": "FPGA Digital Alarm Clock",
-    "summary": "A 24-hour alarm clock built in VHDL from a custom D flip-flop up, where every button press counts exactly once.",
+    "summary": "A 24-hour alarm clock in pure hardware logic with no processor. Built from 11 VHDL modules with state machines and reusable counters, then tested in ModelSim and on a Cyclone V FPGA.",
     "category": "VHDL · CYCLONE V FPGA (DE10-STANDARD)",
     "type": "Hardware",
     "tags": [
