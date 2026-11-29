@@ -26,9 +26,9 @@ export const SKILLS: Skill[] = [
 ]
 
 export const CURRENT = {
-    title: "On-Device Fall Detection Wearable",
-    text: "a wearable that detects falls with a small neural network on an STM32, so a senior living alone gets help even if they can't press a button.",
-    specs: "ON-DEVICE: TinyML · MCU: STM32 · LANGUAGE: Embedded C · MODEL: 1D CNN · ML: TensorFlow · SENSOR: MPU6050 (I2C)",
+    title: "Anti-Spoof Face Lock",
+    text: "a face unlock lockbox that runs offline on a Raspberry Pi 5, with a liveness model designed to reject photos, screens and replayed videos.",
+    specs: "MODEL: CNN Transfer Learning · FRAMEWORK: PyTorch / ONNX · MCU: STM32 · VISION: OpenCV · ML: Liveness Detection · ON-DEVICE: Edge AI · LANGUAGE: Python · HARDWARE: Raspberry Pi 5",
 }
 
 export type Experience = { slug: string; role: string; org: string; description: string; logo: string; points?: string[]; awards?: string }
