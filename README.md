@@ -24,6 +24,7 @@ Then open http://localhost:5173.
 - `scripts/bake-brz.mjs` — bakes `public/models/brz-*.bin` from the source model. The source model, `assets/models/subaru_brz_zd8.glb` (40 MB, not deployed), is in the repo; run `npm run bake:brz` after changing the bake
 - `src/lib/glide.ts` — the sideways slide between pages
 - `public/` — photos (`public/photos/`), the resume PDF and the link preview image (`og.jpg`)
+- `scripts/og/` — the link-preview banner page; `npm run og` renders it to `public/og.jpg` (2400x1260) with the real car. Bump `?v=` on `og:image` in `index.html` after changing it, so LinkedIn and others refetch
 - `index.html` — page title and link preview tags
 - `reference/` — old experiments and save points (not part of the site)
 

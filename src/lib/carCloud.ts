@@ -229,13 +229,20 @@ void main() {
 
 /* ---------- mount ---------- */
 
-export function mount(host: HTMLElement): () => void {
+/**
+ * Where the car sits on wide screens (its centre and the share of the width it spans), and
+ * `full` to force every dot at full resolution even where the device looks like a phone
+ * (used when rendering the link-preview banner headlessly).
+ */
+export type Framing = { centreX?: number; centreY?: number; widthShare?: number; full?: boolean }
+
+export function mount(host: HTMLElement, { centreX = 0.72, centreY = 0.54, widthShare = 0.5, full = false }: Framing = {}): () => void {
     // dev only: ?motion previews the full-motion path on a reduced-motion machine
     const forceMotion = import.meta.env.DEV && new URLSearchParams(location.search).has("motion")
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches && !forceMotion
     const fine = matchMedia("(hover: hover) and (pointer: fine)").matches
     const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
-    const light = !fine || Math.min(screen.width, screen.height) < 700 || !!conn?.saveData
+    const light = !full && (!fine || Math.min(screen.width, screen.height) < 700 || !!conn?.saveData)
     const surface = (host.closest("section") as HTMLElement | null) ?? host
 
     const canvas = document.createElement("canvas")
@@ -360,13 +367,13 @@ export function mount(host: HTMLElement): () => void {
         const wide = aspect > 1.15
         // how much of the frame the car's footprint takes
         const span = 4.5
-        const byWidth = span / (2 * tan * aspect * (wide ? 0.5 : 0.92))
+        const byWidth = span / (2 * tan * aspect * (wide ? widthShare : 0.92))
         if (wide) {
             // the car stands ~2.6 units tall on screen at most (turned, tilted); keep that inside 90%
             baseDist = Math.max(byWidth, 2.6 / (2 * tan * 0.9))
             // to the right of the text; zoomed in, the canvas bottom is the limit
-            offX = -W * 0.22
-            offY = -FH * 0.04
+            offX = -W * (centreX - 0.5)
+            offY = -FH * (centreY - 0.5)
             lowLimit = H - 6
         } else {
             // phones: the car sits in the open band between the nav bar and the name, and

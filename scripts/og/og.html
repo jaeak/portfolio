@@ -1,0 +1,89 @@
+<!doctype html>
+<!--
+    The link-preview banner (public/og.jpg): 1200x630, rendered at 2x by `npm run og`.
+    The car is the real hero renderer, so the banner always matches the site.
+-->
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <title>Jack Luk — banner</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=Michroma&display=block" />
+        <style>
+            * {
+                margin: 0;
+                box-sizing: border-box;
+            }
+            html,
+            body {
+                width: 1200px;
+                height: 630px;
+                background: #08090c;
+                overflow: hidden;
+            }
+            .og {
+                position: relative;
+                width: 1200px;
+                height: 630px;
+                isolation: isolate;
+            }
+            .car {
+                position: absolute;
+                inset: 0;
+                z-index: -1;
+            }
+            .text {
+                position: absolute;
+                left: 75px;
+                top: 0;
+                bottom: 0;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                gap: 0;
+            }
+            h1 {
+                font: 400 80px/1 "Michroma", sans-serif;
+                color: #fff;
+                letter-spacing: 0.005em;
+            }
+            .rule {
+                width: 75px;
+                height: 4px;
+                margin: 34px 0 30px;
+                background: #e6ebf3;
+                border-radius: 2px;
+            }
+            .role {
+                font: 600 34px/1.25 "Inter", sans-serif;
+                color: #f2f4f8;
+            }
+            .focus {
+                margin-top: 10px;
+                font: 500 28px/1.25 "Inter", sans-serif;
+                color: rgba(230, 235, 243, 0.62);
+            }
+            .url {
+                position: absolute;
+                left: 75px;
+                bottom: 66px;
+                font: 600 24px/1 "Inter", sans-serif;
+                color: #f2f4f8;
+            }
+        </style>
+    </head>
+    <body>
+        <section class="og">
+            <div class="car" id="car"></div>
+            <div class="text">
+                <h1>Jack Luk</h1>
+                <div class="rule"></div>
+                <p class="role">Systems Engineering @ SFU</p>
+                <p class="focus">Embedded Systems &amp; Edge AI</p>
+            </div>
+            <p class="url">jackluk.com</p>
+        </section>
+        <script type="module" src="./og.ts"></script>
+    </body>
+</html>
