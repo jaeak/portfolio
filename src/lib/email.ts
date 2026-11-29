@@ -1,4 +1,4 @@
-export const EMAIL = "jackluk518@gmail.com"
+export const EMAIL = "jgl16@sfu.ca"
 
 // small pill message that slides up from the bottom of the screen, then fades away
 export function toast(message: string) {
