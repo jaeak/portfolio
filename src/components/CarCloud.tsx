@@ -2,11 +2,11 @@ import { useEffect, useRef } from "react"
 
 /**
  * Car Cloud
- * The hero's Subaru BRZ, drawn as a point cloud baked from the real model
- * (see src/lib/carCloud.ts and scripts/bake-brz.mjs). Three.js loads as its own
- * chunk right after the first paint (the point data is already downloading via a
- * preload in index.html), so the text is never held up. Without WebGL 2 the hero
- * just stays dark.
+ * A Subaru BRZ, drawn as a point cloud baked from the real model (see
+ * src/lib/carCloud.ts and scripts/bake-brz.mjs). It was the home hero; no page uses
+ * it right now. Three.js loads as its own chunk right after the first paint, so the
+ * text is never held up (preload /models/brz-core.bin in index.html to start it
+ * sooner). Without WebGL 2 the box just stays dark.
  */
 export default function CarCloud({ className = "" }: { className?: string }) {
     const host = useRef<HTMLDivElement>(null)

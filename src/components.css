@@ -114,6 +114,50 @@
     display: none;
 }
 
+/* the night skyline (Skyline). The car hero's rules above stay for when CarCloud is reused */
+.hero.hero-night {
+    align-items: flex-start;
+    /* grows on very wide screens, so the painting never rises over the buttons */
+    min-height: max(100vh, calc(310px + 22vw));
+    min-height: max(100svh, calc(310px + 22vw));
+}
+
+.hero-sky {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    -webkit-mask-image: linear-gradient(#000 90%, transparent);
+    mask-image: linear-gradient(#000 90%, transparent);
+}
+
+.hero-night .hero-inner {
+    position: relative;
+    isolation: isolate;
+    align-items: center;
+    text-align: center;
+    padding-top: calc(var(--nav-h) + 60px);
+    padding-bottom: 20px;
+    gap: 14px;
+}
+
+/* soft shade so the text stays readable over the sky */
+.hero-night .hero-inner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse 440px 230px at 50% 62%, rgba(8, 9, 12, 0.92) 58%, rgba(8, 9, 12, 0));
+}
+
+.hero-night .hero-copy {
+    max-width: 720px;
+}
+
+.hero-night .hero-actions {
+    justify-content: center;
+}
+
 /* ---------- sections ---------- */
 
 .block {
@@ -815,19 +859,6 @@
     color: var(--dim);
 }
 
-/* the hero car's model credit (its CC BY licence asks for one) */
-.footer-credit {
-    color: inherit;
-    font-style: italic;
-    text-decoration: none;
-}
-
-.footer-credit:hover,
-.footer-credit:focus-visible {
-    color: var(--muted);
-    text-decoration: underline;
-}
-
 .footer-links {
     display: flex;
     flex-wrap: wrap;
@@ -1484,6 +1515,18 @@
 
     .hero-copy {
         font-size: 16px;
+    }
+
+    .hero.hero-night {
+        min-height: 660px;
+    }
+
+    .hero-night .hero-inner {
+        padding-top: calc(var(--nav-h) + 46px);
+    }
+
+    .hero-night .hero-inner::before {
+        background: radial-gradient(ellipse 58% 46% at 50% 54%, rgba(8, 9, 12, 0.9) 70%, rgba(8, 9, 12, 0));
     }
 
     .block {

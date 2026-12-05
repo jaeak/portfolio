@@ -1,0 +1,6 @@
+brz-core.bin and brz-detail.bin (and assets/models/subaru_brz_zd8.glb in the source repository)
+are based on the "Subaru BRZ ZD8" 3D model by GT Cars: Hyperspeed, licensed CC BY 4.0.
+Changed here: converted into point data.
+
+Model:   https://sketchfab.com/3d-models/subaru-brz-zd8-2e8aca0407ae44d2802bc34761054a69
+Licence: https://creativecommons.org/licenses/by/4.0/

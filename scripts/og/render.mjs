@@ -4,7 +4,7 @@
  *   npm run og
  *
  * Starts its own Vite dev server, opens scripts/og/og.html in headless Chrome (using the
- * real GPU so the car looks as it does in a browser) at 2x, and saves a high-quality JPEG.
+ * real GPU so the skyline looks as it does in a browser) at 2x, and saves a high-quality JPEG.
  * Chrome is found at the usual install path; set CHROME_PATH to use another.
  */
 import fs from "node:fs"
@@ -36,10 +36,10 @@ const browser = await puppeteer.launch({
 })
 try {
     const page = await browser.newPage()
-    // still car at its resting angle (no intro, no idle turn)
+    // the still frame: same stars and no shooting star every time
     await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }])
     await page.goto(url, { waitUntil: "networkidle0" })
-    await page.waitForSelector(".og.has-car", { timeout: 30000 })
+    await page.waitForFunction(() => document.querySelector("#sky canvas")?.style.opacity === "1", { timeout: 30000 })
     await page.evaluate(() => document.fonts.ready)
     await new Promise(r => setTimeout(r, 2000)) // canvas fade-in
     const out = path.resolve("public/og.jpg")

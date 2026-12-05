@@ -6,7 +6,7 @@ import MiniTerminal from "../components/MiniTerminal"
 import ProjectCard from "../components/ProjectCard"
 import SectionHead from "../components/SectionHead"
 import Tags from "../components/Tags"
-import CarCloud from "../components/CarCloud"
+import Skyline from "../components/Skyline"
 import { CURRENT, EXPERIENCE, GITHUB, LINKEDIN, MORE_EXPERIENCE, RESUME, SKILLS, type Experience } from "../data/site"
 import { ABOUT_PHOTO, CURRENT_PHOTOS, EXPERIENCE_PHOTOS } from "../data/photos"
 import projects from "../data/projects.json"
@@ -16,12 +16,9 @@ import { useReveal } from "../lib/useReveal"
 const SKILL_GROUPS = ["Hardware", "Software", "Tools"] as const
 
 function Hero() {
-
     return (
-        <section className="hero" aria-label="Introduction">
-            <div className="hero-media">
-                <CarCloud className="hero-car" />
-            </div>
+        <section className="hero hero-night" aria-label="Introduction">
+            <Skyline />
             <div className="hero-inner">
                 <h1 className="hero-title">Jack Luk</h1>
                 <p className="hero-copy">
@@ -48,9 +45,6 @@ function Hero() {
                         <Mail size={18} strokeWidth={2} aria-hidden="true" />
                     </button>
                 </div>
-                <p className="hero-hint" aria-hidden="true">
-                    Try clicking, dragging, or zooming into my car
-                </p>
             </div>
         </section>
     )
