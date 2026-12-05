@@ -1,5 +1,6 @@
 /**
- * Render the link-preview banner to public/og.jpg (2400x1260, LinkedIn/Twitter/etc.).
+ * Render the link-preview banner to public/og.jpg (2400x1260, LinkedIn/Twitter/etc.), and the home
+ * banner's still pictures to public/skyline (run it again after changing the skyline's art or shader).
  *
  *   npm run og
  *
@@ -45,6 +46,23 @@ try {
     const out = path.resolve("public/og.jpg")
     await page.screenshot({ path: out, type: "jpeg", quality: 92 })
     console.log(`wrote ${out} (${(fs.statSync(out).size / 1024).toFixed(0)} KB, 2400x1260)`)
+
+    // the home banner before its layers arrive: the same still frame at one pixel per artwork pixel
+    // (2000x1428 is the shape lib/skyline shows uncropped), with the wide and the phone sky
+    for (const [name, viewport] of [["still-wide", 1200], ["still", 800]]) {
+        await page.setViewport({ width: viewport, height: 630, deviceScaleFactor: 1.25 })
+        await page.goto(url, { waitUntil: "networkidle0" })
+        await page.evaluate(async () => {
+            document.body.innerHTML = '<div id="still" style="position:absolute;left:0;top:0;width:2000px;height:1428px"></div>'
+            const { mount } = await import("/src/lib/skyline.ts")
+            mount(document.getElementById("still"))
+        })
+        await page.waitForFunction(() => document.querySelector("#still canvas")?.style.opacity === "1", { timeout: 30000 })
+        await new Promise(r => setTimeout(r, 800)) // canvas fade-in
+        const file = path.resolve(`public/skyline/${name}.webp`)
+        await page.screenshot({ path: file, type: "webp", quality: 82, clip: { x: 0, y: 0, width: 2000, height: 1428 } })
+        console.log(`wrote ${file} (${(fs.statSync(file).size / 1024).toFixed(0)} KB)`)
+    }
 } finally {
     await browser.close()
     await server.close()

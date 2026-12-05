@@ -128,6 +128,19 @@
     z-index: -1;
     -webkit-mask-image: linear-gradient(#000 90%, transparent);
     mask-image: linear-gradient(#000 90%, transparent);
+    overflow: hidden;
+    container-type: size;
+}
+
+/* the still picture, framed exactly as lib/skyline frames the live one: 1050 to 2000 artwork pixels
+   wide by the hero's shape, shifted left by 14% of what is cropped, sitting on the bottom edge */
+.hero-sky img {
+    --w: clamp(100cqw, 140cqh, 190.476cqw);
+    position: absolute;
+    bottom: 0;
+    left: calc(0.14 * (100cqw - var(--w)));
+    width: var(--w);
+    max-width: none;
 }
 
 .hero-night .hero-inner {

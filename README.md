@@ -20,7 +20,7 @@ Then open http://localhost:5173.
 - `src/data/experience.json` — experience and community entries
 - `src/data/site.tsx` — skills, toolkit logos, "Currently working on", photo albums, links
 - `src/data/photos.ts` — which photos go with each experience and project
-- `src/components/Skyline.tsx` + `src/lib/skyline.ts` — the hero: a living pixel-art night skyline (drifting clouds, twinkling stars, reflective water, a click sends a ripple). Its layers are in `public/skyline/`; the `-wide` ones are the calmer sky for screens 810px and up
+- `src/components/Skyline.tsx` + `src/lib/skyline.ts` — the hero: a living pixel-art night skyline (drifting clouds, twinkling stars, reflective water, a click sends a ripple). Its layers are in `public/skyline/`; the `-wide` ones are the calmer sky for screens 810px and up. `still*.webp` there is the frame shown while they load (`npm run og` remakes it)
 - `src/components/CarCloud.tsx` + `src/lib/carCloud.ts` — a Subaru BRZ drawn in rows of dots (drag to turn, scroll or pinch to zoom, the cursor lifts nearby dots, a click sends a ripple). Not on any page right now, kept for reuse
 - `scripts/bake-brz.mjs` — bakes `public/models/brz-*.bin` from the source model. The source model, `assets/models/subaru_brz_zd8.glb` (40 MB, not deployed), is in the repo; run `npm run bake:brz` after changing the bake
 - `src/lib/glide.ts` — the sideways slide between pages

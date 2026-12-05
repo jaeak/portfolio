@@ -11,7 +11,12 @@ const LAYERS = ["base.webp", "clouds.webp", "high.webp", "wisps.webp", "occ.png"
 const STAR_MAP = 5
 const BOTTOM = 668 // artwork row that sits on the bottom edge of the hero
 const MAX_PIXELS = 5.5e6
-const STILL_TIME = 9 // the moment shown with reduced motion (no shooting star mid-flight)
+// the moment shown with reduced motion, in the still picture and when the animation takes over from it
+// (no shooting star mid-flight)
+const STILL_TIME = 9
+
+/** A ready-made frame of the banner, shown while the layers load (made by `npm run og`). */
+export const stillPicture = () => `/skyline/still${matchMedia("(min-width: 810px)").matches ? "-wide" : ""}.webp`
 
 const VERT = "attribute vec2 a; void main() { gl_Position = vec4(a, 0.0, 1.0); }"
 
@@ -123,7 +128,7 @@ function half(img: HTMLImageElement) {
 
 export function mount(host: HTMLElement): () => void {
     const canvas = document.createElement("canvas")
-    canvas.style.cssText = "display:block;width:100%;height:100%;opacity:0;transition:opacity 0.8s ease"
+    canvas.style.cssText = "display:block;position:relative;width:100%;height:100%;opacity:0;transition:opacity 0.4s ease"
     host.appendChild(canvas)
     const gl = canvas.getContext("webgl", { alpha: false, antialias: false, depth: false, stencil: false })
     if (!gl) {
@@ -146,6 +151,8 @@ export function mount(host: HTMLElement): () => void {
     let offX = 0
     let offY = 0
     let draw: ((time: number) => void) | null = null
+    let born = 0
+    const clock = (now = performance.now()) => STILL_TIME + Math.max(0, now - born) / 1000
 
     function frame(now: number) {
         raf = 0
@@ -161,7 +168,7 @@ export function mount(host: HTMLElement): () => void {
                 }
             }
             last = now
-            draw(now / 1000)
+            draw(clock(now))
         }
         raf = requestAnimationFrame(frame)
     }
@@ -234,8 +241,10 @@ export function mount(host: HTMLElement): () => void {
             gl.uniform3fv(uRip, ripples)
             gl.drawArrays(gl.TRIANGLES, 0, 3)
         }
-        kick()
+        born = performance.now()
+        draw(STILL_TIME) // the same frame as the still picture underneath
         canvas.style.opacity = "1"
+        kick()
     }
 
     // a click or tap on the sky or water sends a ripple; drags, scrolls and buttons don't
@@ -248,7 +257,7 @@ export function mount(host: HTMLElement): () => void {
         if ((e.target as Element).closest("a,button")) return
         const r = canvas.getBoundingClientRect()
         const d = canvas.width / r.width
-        ripples.set([((e.clientX - r.left) * d) / scale + offX, ((e.clientY - r.top) * d) / scale + offY, performance.now() / 1000], nextRipple * 3)
+        ripples.set([((e.clientX - r.left) * d) / scale + offX, ((e.clientY - r.top) * d) / scale + offY, clock()], nextRipple * 3)
         nextRipple = (nextRipple + 1) % 4
     }
     surface.addEventListener("pointerdown", onDown)
