@@ -161,7 +161,7 @@ export function mountPSP(room, { menu, getSel, choose, open, onFail, data, nav }
         g.strokeStyle = C[3]; g.lineWidth = 4; g.strokeRect(bx, by, bw, rh * menu.length + 20)
         g.fillStyle = "rgba(2,4,14,.6)"; g.fillRect(0, TH - 58, TW, 58)
         g.textAlign = "left"; g.textBaseline = "alphabetic"; g.font = `400 28px ${PIX}`; g.fillStyle = "#fff"
-        g.fillText("▶", bx + 22 + (Math.floor(now / 300) % 2) * 4, by + 10 + getSel() * rh + 35)
+        g.fillText("▶\uFE0E", bx + 22 + (Math.floor(now / 300) % 2) * 4, by + 10 + getSel() * rh + 35)
         tex.needsUpdate = true
     }
     function drawText(now) {
@@ -173,7 +173,7 @@ export function mountPSP(room, { menu, getSel, choose, open, onFail, data, nav }
             txtKey = k; ui.draw(gt, showHint ? msg : ""); txtTex.needsUpdate = true
             return
         }
-        const sel = getSel(), footer = showHint && msg ? msg : "✕ / START  OPEN      ◀ ▶  CHOOSE"
+        const sel = getSel(), footer = showHint && msg ? msg : "✕ / START  OPEN      ◀\uFE0E ▶\uFE0E  CHOOSE"
         const k = `home|${sel}|${showHint}|${footer}`
         if (k === txtKey) return
         txtKey = k

@@ -81,7 +81,7 @@ const SUN = `<svg viewBox="0 0 13 13" width="26" height="26" shape-rendering="cr
 const header = (key) => `
 <header class="lcd-top">
     <a class="power" href="#/"><i></i> Jack Luk</a>
-    <nav aria-label="Sections">${MENU.map(([k, l]) => `<a href="#/${k}" ${k === key ? 'aria-current="page"' : ""}>${k === key ? "▶ " : ""}${l}</a>`).join("")}<button type="button" class="theme" data-theme-toggle aria-label="Light mode" aria-pressed="${theme.theme === "light"}">${SUN}</button><a class="esc" href="#/" aria-label="Back to the PSP"><b>○</b> Back <kbd>Esc</kbd></a></nav>
+    <nav aria-label="Sections">${MENU.map(([k, l]) => `<a href="#/${k}" ${k === key ? 'aria-current="page"' : ""}>${k === key ? "▶\uFE0E " : ""}${l}</a>`).join("")}<button type="button" class="theme" data-theme-toggle aria-label="Light mode" aria-pressed="${theme.theme === "light"}">${SUN}</button><a class="esc" href="#/" aria-label="Back to the PSP"><b>○</b> Back <kbd>Esc</kbd></a></nav>
 </header>`
 const screenTitle = (t, sub) => `<div class="screen-title"><h1>${t}</h1>${sub ? `<p>${sub}</p>` : ""}</div>`
 const lcdImg = (p, cls = "") => `<figure class="lcd-img ${cls}"><img src="${p.src}" alt="${p.alt}" style="object-position:${p.position ?? "50% 50%"}" data-zoom="${p.src}" data-alt="${p.alt}" loading="lazy">${p.caption ? `<figcaption>${p.caption}</figcaption>` : ""}</figure>`
@@ -280,7 +280,7 @@ function booklet(p) {
     const i = projects.indexOf(p)
     return `${header("projects")}
 <main class="lcd booklet">
-    <a class="back" href="#/projects">◀ Back to cartridges</a>
+    <a class="back" href="#/projects">◀\uFE0E Back to cartridges</a>
     <header class="book-cover">
         ${lcdImg({ src: p.cover, alt: p.title, position: p.coverPosition }, "book-img")}
         <div>

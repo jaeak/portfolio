@@ -24,7 +24,7 @@
 .screen-menu { margin-top: 14px; padding: 8px 12px; display: grid; gap: 2px; background: rgba(15, 26, 77, 0.82); border: 2px solid var(--c3); box-shadow: 0 0 0 2px var(--c0); text-align: left; }
 .screen-menu a { display: block; padding: 2px 4px 2px 16px; font: 400 11px/1.4 var(--pix); color: var(--c2); position: relative; }
 .screen-menu a.on { color: #fff; }
-.screen-menu a.on::before { content: "▶"; position: absolute; left: 2px; animation: nudge 0.6s steps(2) infinite; }
+.screen-menu a.on::before { content: "▶\FE0E"; position: absolute; left: 2px; animation: nudge 0.6s steps(2) infinite; }
 @keyframes nudge { 50% { transform: translateX(2px); } }
 .brand { margin: 12px 0 0 4px; font: italic 700 18px/1 var(--sans); letter-spacing: -0.01em; color: #2a3478; }
 .brand b { font-weight: 800; color: var(--c1); }

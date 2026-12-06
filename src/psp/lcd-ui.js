@@ -164,7 +164,7 @@ export function lcdPages({ data, nav, onChange, say }) {
             const t = lines(c.title.toUpperCase(), lw - 70)[0]
             g.fillText(t, lx + 40, ty)
             if (fun(c)) { const tx = lx + 40 + g.measureText(t).width + 20; font(11, PIX); g.fillStyle = on ? "#fff" : C[2]; g.fillText("● FOR FUN", tx, ty + 3) }
-            if (on) { font(18, PIX); g.fillText("▶", lx + 12, y + 18); font(11, PIX); g.textAlign = "right"; g.fillText("OPEN ›", lx + lw - 12, y + 7); g.textAlign = "left" }
+            if (on) { font(18, PIX); g.fillText("▶\uFE0E", lx + 12, y + 18); font(11, PIX); g.textAlign = "right"; g.fillText("OPEN ›", lx + lw - 12, y + 7); g.textAlign = "left" }
             hit(lx, y, lw, rowH - 8, () => (i === st.sel ? select() : (st.sel = i, st.ver++)))
         })
         // the preview: cover, title, then the two buttons right under it so they're the first thing you see
@@ -347,7 +347,7 @@ export function lcdPages({ data, nav, onChange, say }) {
             const list = st.page === "projects" && !st.slug, pick = list || st.page === "contact"
             const gh = st.page === "projects" && (st.slug ? cart() : carts[st.sel])?.github
             const items = [["L R", C[3], "TABS"]]
-            if (st.slug) items.push(["◀▶", C[3], "PROJECT"])
+            if (st.slug) items.push(["◀\uFE0E▶\uFE0E", C[3], "PROJECT"])
             items.push(["▲▼", C[3], pick ? "CHOOSE" : "SCROLL"])
             if (pick) items.push(["✕", CROSS, st.page === "contact" ? (st.csel ? "OPEN" : "COPY") : "VIEW MORE"])
             if (gh) items.push(["△", TRIANGLE, "GITHUB"])
