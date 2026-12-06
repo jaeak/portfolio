@@ -4,29 +4,33 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Jack Luk — Portfolio</title>
-    <meta name="description" content="Systems Engineering student at Simon Fraser University building embedded systems and firmware projects." />
-    <meta name="theme-color" content="#08090c" />
+    <meta name="description" content="Systems Engineering student at Simon Fraser University building embedded systems and edge AI projects." />
+    <meta name="theme-color" content="#070b22" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Jack Luk — Portfolio" />
-    <meta property="og:description" content="Systems Engineering student at Simon Fraser University building embedded systems and firmware projects." />
+    <meta property="og:description" content="Systems Engineering student at Simon Fraser University building embedded systems and edge AI projects." />
     <meta property="og:url" content="https://jackluk.com/" />
-    <meta property="og:image" content="https://jackluk.com/og.jpg?v=4" />
+    <meta property="og:image" content="https://jackluk.com/og.jpg?v=5" />
     <meta property="og:image:width" content="2400" />
     <meta property="og:image:height" content="1260" />
-    <meta property="og:image:alt" content="Jack Luk — Systems Engineering @ Simon Fraser University, Embedded Systems &amp; Edge AI" />
+    <meta property="og:image:alt" content="A 3D PSP whose screen reads Jack Luk — Systems Engineering @ SFU, Embedded Systems &amp; Edge AI" />
     <link rel="canonical" href="https://jackluk.com/" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Michroma&display=swap" />
-    <!-- the home banner's still picture: start downloading it with the page, not after the script -->
-    <link rel="preload" as="image" href="/skyline/still-wide.webp" media="(min-width: 810px)" />
-    <link rel="preload" as="image" href="/skyline/still.webp" media="(max-width: 809.98px)" />
-    <style>html,body{background:#08090c;}</style>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Michroma&family=Silkscreen&display=swap" />
+    <link rel="stylesheet" href="/src/psp/shared/base.css" />
+    <link rel="stylesheet" href="/src/psp/style.css" />
+    <!-- start the 3D PSP downloads with the HTML instead of after the scripts ask for them -->
+    <link rel="preload" href="/psp/psp.glb" as="fetch" crossorigin />
+    <link rel="preload" href="/draco/draco_decoder.wasm" as="fetch" crossorigin />
+    <link rel="preload" href="/draco/draco_wasm_wrapper.js" as="fetch" crossorigin />
+    <style>html,body{background:#070b22;}</style>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <div id="app"></div>
+    <div class="rotate" role="alert"><i></i><p><b>[ROTATE DEVICE]</b> PLEASE OPEN IN BROWSER AND ROTATE TO OPEN THE PORTFOLIO</p></div>
+    <script type="module" src="/src/psp/app.js"></script>
   </body>
 </html>

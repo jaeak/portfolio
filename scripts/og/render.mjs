@@ -36,16 +36,26 @@ const browser = await puppeteer.launch({
     defaultViewport: { width: 1200, height: 630, deviceScaleFactor: 2 },
 })
 try {
-    const page = await browser.newPage()
-    // the still frame: same stars and no shooting star every time
-    await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }])
-    await page.goto(url, { waitUntil: "networkidle0" })
-    await page.waitForFunction(() => document.querySelector("#sky canvas")?.style.opacity === "1", { timeout: 30000 })
-    await page.evaluate(() => document.fonts.ready)
-    await new Promise(r => setTimeout(r, 2000)) // canvas fade-in
+    // the banner is the home page itself: the 3D PSP, its LCD showing the name and the night skyline
+    const psp = await browser.newPage()
+    await psp.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]) // still sky, no bob
+    // the phone shot (closed console filling the frame, no cartridge space above it), without phone touch input
+    await psp.evaluateOnNewDocument(() => {
+        const mm = window.matchMedia.bind(window)
+        window.matchMedia = (q) => mm(q.includes("max-height: 499.98px") ? "all" : q)
+    })
+    await psp.goto(`http://localhost:${server.config.server.port}/`, { waitUntil: "networkidle0" })
+    await psp.addStyleTag({ content: ".room.is3d{padding:0;gap:0}.room.is3d .contact{display:none}.room.is3d .psp-slot{width:86%;height:100vh}" })
+    await psp.waitForFunction(() => !document.querySelector(".room")?.classList.contains("psp-loading") && document.querySelector(".psp-sky canvas")?.style.opacity === "1", { timeout: 30000 })
+    await psp.evaluate(() => document.fonts.ready)
+    await new Promise(r => setTimeout(r, 2500)) // fade-ins, and the LCD picking up the sky and the pixel font
     const out = path.resolve("public/og.jpg")
-    await page.screenshot({ path: out, type: "jpeg", quality: 92 })
+    await psp.screenshot({ path: out, type: "jpeg", quality: 92 })
     console.log(`wrote ${out} (${(fs.statSync(out).size / 1024).toFixed(0)} KB, 2400x1260)`)
+    await psp.close()
+
+    const page = await browser.newPage()
+    await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }])
 
     // the home banner before its layers arrive: the same still frame at one pixel per artwork pixel
     // (2000x1428 is the shape lib/skyline shows uncropped), with the wide and the phone sky
