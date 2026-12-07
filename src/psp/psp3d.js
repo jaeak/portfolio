@@ -66,8 +66,10 @@ function studio() {
 
 const KEYS = {
     ArrowUp: "Btn_Up", ArrowDown: "Btn_Down", ArrowLeft: "Btn_Left", ArrowRight: "Btn_Right",
-    Enter: "Btn_Cross", x: "Btn_Cross", Escape: "Btn_Circle", Backspace: "Btn_Circle", o: "Btn_Circle", q: "Btn_L", e: "Btn_R", t: "Btn_Triangle",
+    Enter: "Btn_Cross", x: "Btn_Cross", Escape: "Btn_Circle", Backspace: "Btn_Circle", o: "Btn_Circle", c: "Btn_Circle", w: "Btn_Up", a: "Btn_Left", s: "Btn_Down", d: "Btn_Right", q: "Btn_L", e: "Btn_R", t: "Btn_Triangle", Tab: "Btn_Home", " ": "Btn_Cross",
 }
+// held I/J/K/L turn the console like dragging it (x: up/down, y: left/right); let go and it eases back
+const LOOK = { i: [-1, 0], k: [1, 0], j: [0, -1], l: [0, 1] }
 
 // Returns { show, unmount }, or null without WebGL. show(page, slug) puts a sub-page (or the menu, page "") on the
 // LCD. onFail runs if the model can't load (the 2D console and full pages take over).
@@ -208,6 +210,34 @@ export function mountPSP(room, { menu, getSel, choose, open, onFail, data, nav }
         a.gain.setValueAtTime(0.04 * vol, ac.currentTime); a.gain.exponentialRampToValueAtTime(1e-4, ac.currentTime + 0.07)
         o.connect(a).connect(ac.destination); o.start(); o.stop(ac.currentTime + 0.08)
     }
+    // cartridge out / in, made like the beep (no sound files). Mechanical: a latch click-clack with a body thump, a
+    // ratchet of small detent ticks while the tray slides, and a hard stop at the end. Same sound both ways.
+    function umdSound(len) {
+        if (muted || !vol) return
+        ac ??= new AudioContext()
+        const t = ac.currentTime, rate = ac.sampleRate
+        const noise = ac.createBuffer(1, rate / 4, rate), d = noise.getChannelData(0)
+        for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1
+        const env = (g, at, peak, dur) => {
+            g.gain.setValueAtTime(1e-4, t); g.gain.setValueAtTime(1e-4, t + at)
+            g.gain.exponentialRampToValueAtTime(peak * vol, t + at + 0.002); g.gain.exponentialRampToValueAtTime(1e-4, t + at + dur)
+        }
+        const click = (at, freq, q, peak, dur) => {   // band-passed noise burst
+            const n = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain()
+            n.buffer = noise; n.loop = true; f.type = "bandpass"; f.frequency.value = freq; f.Q.value = q
+            env(g, at, peak, dur); n.connect(f).connect(g).connect(ac.destination); n.start(t + at); n.stop(t + at + dur + 0.02)
+        }
+        const thump = (at, freq, peak, dur) => {      // low knock of the plastic shell
+            const o = ac.createOscillator(), g = ac.createGain()
+            o.frequency.setValueAtTime(freq, t + at); o.frequency.exponentialRampToValueAtTime(freq / 2, t + at + dur)
+            env(g, at, peak, dur); o.connect(g).connect(ac.destination); o.start(t + at); o.stop(t + at + dur + 0.02)
+        }
+        click(0, 4200, 5, 0.5, 0.012); thump(0, 180, 0.25, 0.05)              // latch click
+        click(0.028, 2600, 4, 0.35, 0.018)                                     // ...clack
+        click(0.06, 450, 0.8, 0.04, len * 0.75)                                // slide friction
+        for (let i = 0, n = 9; i < n; i++) click(0.08 + (len * 0.7 * i) / n + Math.random() * 0.012, 3000 + Math.random() * 800, 9, 0.12, 0.006)   // detent ticks
+        click(len - 0.04, 1800, 3, 0.4, 0.025); thump(len - 0.04, 120, 0.45, 0.08)   // hard stop
+    }
     const say = (t) => { msg = t; hintAt = performance.now() }
 
     const pivot = new THREE.Group(); scene.add(pivot)
@@ -257,6 +287,7 @@ export function mountPSP(room, { menu, getSel, choose, open, onFail, data, nav }
         if (!umd) return
         umd.timeScale = out ? 1 : -1
         if (reduce) umd.time = out ? umd.getClip().duration : 0
+        else umdSound(umd.getClip().duration)
         umd.paused = false
     }
 
@@ -460,10 +491,13 @@ export function mountPSP(room, { menu, getSel, choose, open, onFail, data, nav }
         if (t === zoom.t) return
         e.preventDefault(); zoom.t = t
     }
+    const turn = new Set()
     const onKey = (e) => {
         if (e.ctrlKey || e.metaKey || e.altKey) return
+        if (LOOK[e.key.toLowerCase()]) { e.preventDefault(); turn.add(e.key.toLowerCase()); return }
         const n = KEYS[e.key] ?? KEYS[e.key.toLowerCase?.()]
-        if (!n || (e.key === "Enter" && e.target.closest?.("a,button"))) return
+        // Tab only when nothing is focused, so Shift+Tab and Tab between links still move focus for keyboard users
+        if (!n || (["Enter", " ", "Tab"].includes(e.key) && e.target.closest?.("a,button")) || (e.key === "Tab" && e.shiftKey)) return
         e.preventDefault(); act(n)
         const p = parts[n]
         if (p) { p.held = true; setTimeout(() => (p.held = false), 130) }
@@ -474,6 +508,10 @@ export function mountPSP(room, { menu, getSel, choose, open, onFail, data, nav }
     addEventListener("pointerup", onUp)
     addEventListener("pointercancel", onUp)
     addEventListener("keydown", onKey)
+    const onKeyUp = (e) => { if (turn.delete(e.key.toLowerCase()) && !turn.size && !spin.drag) spin.x = spin.y = 0 }
+    const onBlur = () => { if (turn.size) { turn.clear(); if (!spin.drag) spin.x = spin.y = 0 } }
+    addEventListener("keyup", onKeyUp)
+    addEventListener("blur", onBlur)
 
     function resize() {
         const w = gl.clientWidth, h = gl.clientHeight
@@ -570,14 +608,18 @@ export function mountPSP(room, { menu, getSel, choose, open, onFail, data, nav }
         } else if (push < 0.4) stick.next = 0
         // drag turns it within SPIN; let go and it eases back to the flat rest pose, with a slow idle bob
         if (Math.abs(zoom.t - zoom.k) > 1e-4) { zoom.k += (zoom.t - zoom.k) * (reduce ? 1 : 0.18); camera.position.lerpVectors(cam0, cam1, zoom.k) }
-        const ease = spin.drag ? 0.3 : 0.08
+        if (turn.size && !spin.drag) for (const k of turn) {
+            spin.x = THREE.MathUtils.clamp(spin.x + LOOK[k][0] * dt * 1.25, -SPIN.x, SPIN.x)
+            spin.y = THREE.MathUtils.clamp(spin.y + LOOK[k][1] * dt * 1.25, -SPIN.y, SPIN.y)
+        }
+        const ease = spin.drag || turn.size ? 0.3 : 0.08
         tx += (spin.x - tx) * ease; ty += (spin.y - ty) * ease
         const bob = reduce || MOBILE.matches ? 0 : Math.sin(now / 1400) * 0.02
         pivot.rotation.set(tx + bob * 0.5, ty, 0)
         pivot.position.y = bob
         // only render when something moved or changed: idle sub-pages on a phone then cost nothing
         let busy = dirty || bob !== 0 || tex.version + txtTex.version !== v0 || (umd && !umd.paused) || !!disc?.spin ||
-            !!(spin.drag || stick.drag) || Math.abs(stick.x) + Math.abs(stick.y) + Math.abs(spin.x - tx) + Math.abs(spin.y - ty) + Math.abs(zoom.t - zoom.k) > 1e-4
+            !!(spin.drag || stick.drag || turn.size) || Math.abs(stick.x) + Math.abs(stick.y) + Math.abs(spin.x - tx) + Math.abs(spin.y - ty) + Math.abs(zoom.t - zoom.k) > 1e-4
         for (const p of Object.values(parts)) if (Math.abs((p.held || p.latched ? 1 : 0) - p.t) > 1e-3) busy = true
         if (busy) { draw(); dirty = false }
         if (room.classList.contains("psp-loading")) { clearTimeout(revealAnyway); reveal() }
@@ -594,7 +636,7 @@ export function mountPSP(room, { menu, getSel, choose, open, onFail, data, nav }
             dead = true
             room.classList.remove("is3d", "psp-loading"); clearTimeout(revealAnyway)
             cancelAnimationFrame(raf); ro.disconnect(); PORTRAIT.removeEventListener("change", onTurn); unmountSky(); skyHost.remove(); slot.remove()
-            removeEventListener("pointerup", onUp); removeEventListener("pointercancel", onUp); removeEventListener("keydown", onKey)
+            removeEventListener("pointerup", onUp); removeEventListener("pointercancel", onUp); removeEventListener("keydown", onKey); removeEventListener("keyup", onKeyUp); removeEventListener("blur", onBlur)
             renderer.dispose(); pmrem.dispose(); tex.dispose(); txtTex.dispose()
             for (const t of Object.values(discTex)) t.dispose()
             ac?.close()

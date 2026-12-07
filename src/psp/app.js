@@ -271,8 +271,8 @@ document.addEventListener("click", (e) => {
 })
 addEventListener("keydown", (e) => {
     if (psp || !document.querySelector(".console")) return   // the 3D PSP takes its own keys (psp3d.js)
-    if (["ArrowUp", "ArrowLeft"].includes(e.key)) { e.preventDefault(); choose(sel - 1) }
-    if (["ArrowDown", "ArrowRight"].includes(e.key)) { e.preventDefault(); choose(sel + 1) }
+    if (["ArrowUp", "ArrowLeft", "w", "a", "W", "A"].includes(e.key)) { e.preventDefault(); choose(sel - 1) }
+    if (["ArrowDown", "ArrowRight", "s", "d", "S", "D"].includes(e.key)) { e.preventDefault(); choose(sel + 1) }
     if (e.key === "Enter" && !e.target.closest("a,button")) open()
 })
 
