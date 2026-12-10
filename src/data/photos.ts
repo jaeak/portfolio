@@ -18,9 +18,6 @@ export const PROJECT_PHOTOS: Record<string, Photo[]> = {
 // projects whose photos are phone screenshots (shown tall, under "Screenshots")
 export const SCREENSHOT_PROJECTS = new Set<string>()
 
-// photos for "Currently working on" (the face lock build)
-export const CURRENT_PHOTOS: Photo[] = []
-
 // About section photo
 export const ABOUT_PHOTO: Photo = { src: "/photos/about/working-on-split.webp", alt: "Working on a laptop, with the test suite passing in the terminal" }
 

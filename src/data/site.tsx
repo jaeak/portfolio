@@ -25,12 +25,6 @@ export const SKILLS: Skill[] = [
     { name: "Git & GitHub", group: "Tools", note: "Version control and team repos for group and hackathon projects", icon: <GitHubIcon size={28} color="#fff" /> },
 ]
 
-export const CURRENT = {
-    title: "Anti-Spoof Face Lock",
-    text: "a face unlock lockbox that runs offline on a Raspberry Pi 5, with a liveness model that rejects photos, screens and replays.",
-    specs: "MODEL: CNN Transfer Learning · FRAMEWORK: PyTorch / ONNX · MCU: STM32 · VISION: OpenCV · ML: Liveness Detection · ON-DEVICE: Edge AI · LANGUAGE: Python · HARDWARE: Raspberry Pi 5",
-}
-
 export type Experience = { slug: string; role: string; org: string; description: string; logo: string; points?: string[]; awards?: string }
 
 const ALL_EXPERIENCE = experience as Experience[]

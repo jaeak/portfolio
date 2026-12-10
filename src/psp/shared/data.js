@@ -9,12 +9,6 @@ export const RESUME = "/Jack_Luk_Resume.pdf"
 export const GITHUB = "https://github.com/jaeak"
 export const LINKEDIN = "https://www.linkedin.com/in/jack-luk/"
 
-export const CURRENT = {
-    title: "Anti-Spoof Face Lock",
-    text: "A face unlock lockbox that runs offline on a Raspberry Pi 5, with a liveness model that rejects photos, screens and replays.",
-    specs: "MODEL: CNN Transfer Learning · FRAMEWORK: PyTorch / ONNX · MCU: STM32 · VISION: OpenCV · ML: Liveness Detection · ON-DEVICE: Edge AI · LANGUAGE: Python · HARDWARE: Raspberry Pi 5",
-}
-
 const IMG = "/photos/f/"
 export const EXP_PHOTOS = {
     "sfu-racerbot": [

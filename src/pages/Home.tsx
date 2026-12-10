@@ -5,10 +5,9 @@ import { GitHubIcon, LinkedInIcon } from "../components/Icons"
 import MiniTerminal from "../components/MiniTerminal"
 import ProjectCard from "../components/ProjectCard"
 import SectionHead from "../components/SectionHead"
-import Tags from "../components/Tags"
 import Skyline from "../components/Skyline"
-import { CURRENT, EXPERIENCE, GITHUB, LINKEDIN, MORE_EXPERIENCE, RESUME, SKILLS, type Experience } from "../data/site"
-import { ABOUT_PHOTO, CURRENT_PHOTOS, EXPERIENCE_PHOTOS } from "../data/photos"
+import { EXPERIENCE, GITHUB, LINKEDIN, MORE_EXPERIENCE, RESUME, SKILLS, type Experience } from "../data/site"
+import { ABOUT_PHOTO, EXPERIENCE_PHOTOS } from "../data/photos"
 import projects from "../data/projects.json"
 import { copyEmail, EMAIL } from "../lib/email"
 import { useReveal } from "../lib/useReveal"
@@ -81,7 +80,6 @@ function ExpText({ e }: { e: Experience }) {
 
 export default function Home() {
     useReveal()
-    const currentText = CURRENT.text.charAt(0).toUpperCase() + CURRENT.text.slice(1)
     const racerbot = EXPERIENCE("sfu-racerbot")
     const scouts = EXPERIENCE("youth-leader-richmond-scouts")
     return (
@@ -98,22 +96,6 @@ export default function Home() {
                         </GlideLink>
                     }
                 />
-                <article className={"card current" + (CURRENT_PHOTOS.length ? " has-media" : "")}>
-                    <div className="current-body">
-                        <p className="current-tag">
-                            <span className="live-dot" aria-hidden="true" />
-                            Currently working on
-                        </p>
-                        <h3 className="card-heading">{CURRENT.title}</h3>
-                        <p className="body">{currentText}</p>
-                        <Tags text={CURRENT.specs} />
-                    </div>
-                    {CURRENT_PHOTOS.length > 0 && (
-                        <div className="current-media">
-                            <Gallery photos={CURRENT_PHOTOS.slice(0, 1)} label={CURRENT.title} />
-                        </div>
-                    )}
-                </article>
                 <div className="project-grid three">
                     {projects
                         .filter((p) => p.featured)

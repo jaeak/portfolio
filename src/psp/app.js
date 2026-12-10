@@ -1,6 +1,6 @@
 // The site: a 3D silver PSP-2000 (psp3d.js) whose LCD (lcd-ui.js) holds every page. The CSS console stays
 // underneath as the screen-reader menu and as the fallback: without WebGL the pages open as full pages.
-import { projects as siteProjects, experience, CURRENT, EXP_PHOTOS, ABOUT, SKILLS, ALBUMS, RESUME, GITHUB, LINKEDIN, EMAIL, pairs } from "./shared/data.js"
+import { projects as siteProjects, experience, EXP_PHOTOS, ABOUT, SKILLS, ALBUMS, RESUME, GITHUB, LINKEDIN, EMAIL, pairs } from "./shared/data.js"
 import { skyHTML, icon } from "./shared/common.js"
 import { mount as mountSky } from "./shared/skyline.js"
 import { mountPSP } from "./psp3d.js"
@@ -8,8 +8,10 @@ import { mountPSP } from "./psp3d.js"
 
 // this prototype's own cover for the blueberry sorter, and each project's key stack for the preview pills, taken from
 // its write-up's "Built with" / "Key terms" (the site data stays as it is)
+// the project shown as "Working on"
+const NOW = { slug: "realsense", title: "Racerbot Vision", text: "YOLO on a Jetson tracks rival cars and track barriers for the SFU Racerbot, with the RealSense depth camera giving each car's position, speed and predicted path.",
+    stack: ["YOLO", "TensorRT", "ROS 2", "RealSense D435i"], disc: "/psp/realsense-disc.webp" }
 const STACK = {
-    now: ["PyTorch", "ONNX", "OpenCV", "Raspberry Pi 5"],
     "digital-alarm-clock": ["VHDL", "Quartus Prime", "ModelSim", "Cyclone V"],
     "ai-posture-detection-system": ["Python", "OpenCV", "MediaPipe", "scikit-learn"],
     "automatic-blueberry-sorter": ["TCS3200", "SG90 servo", "L298 driver", "12V DC motor"],
@@ -133,9 +135,9 @@ const views = {
     ${screenTitle("Select a cartridge", "Hardware, firmware and machine learning, each with a short instruction booklet.")}
     <article class="now-box">
         <p class="blink-tag">● WORKING ON</p>
-        <h2>${CURRENT.title}</h2>
-        <p>${CURRENT.text}</p>
-        ${table(CURRENT.specs)}
+        <h2>${NOW.title}</h2>
+        <p>${NOW.text}</p>
+        ${table("MODEL: YOLO · RUNTIME: TensorRT · FRAMEWORK: ROS 2 · CAMERA: RealSense D435i · BOARD: Jetson")}
     </article>
     <div class="carts">
     ${projects.map((p, i) => `
@@ -215,9 +217,7 @@ const views = {
 // WebGL each route is a plain full page, like the other prototypes.
 const app = document.getElementById("app")
 let psp = null, no3d = false, skies = [], current = ""
-const lcdData = { projects, experience, current: [{ ...CURRENT, slug: "now", stack: STACK.now, disc: "/psp/face-lock-disc.webp" },   // disc art only, shown nowhere else
-        { slug: "realsense", title: "Racerbot Vision", text: "YOLO on a Jetson tracks rival cars and track barriers for the SFU Racerbot, with the RealSense depth camera giving each car's position, speed and predicted path.",
-            stack: ["YOLO", "TensorRT", "ROS 2", "RealSense D435i"], disc: "/psp/realsense-disc.webp" }],
+const lcdData = { projects, experience, current: [NOW],
     about: ABOUT, skills: SKILLS, expPhotos: EXP_PHOTOS, contact: { email: EMAIL, github: GITHUB, linkedin: LINKEDIN, resume: RESUME }, icon: (n) => lcdIcons[n], pairs }
 // Touch screens never change the address: iPhone Safari reloaded the whole page after every hash change, so there the
 // pages switch in place and the URL stays as opened. Elsewhere the hash keeps back / forward and shared links working.
