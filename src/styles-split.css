@@ -289,12 +289,14 @@
     width: 24px;
     height: 24px;
     border-radius: 50%;
-    background: #18181b;
+    border: 1px solid var(--sp-border);
+    color: var(--sp-text);
     flex-shrink: 0;
-    transition: background 0.15s var(--sp-ease);
+    transition: border-color 0.15s var(--sp-ease), color 0.15s var(--sp-ease);
 }
 .sp-gh-circle:hover {
-    background: var(--sp-accent);
+    border-color: var(--sp-accent);
+    color: var(--sp-accent);
 }
 
 .sp-chevron {
