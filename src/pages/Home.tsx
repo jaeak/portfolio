@@ -22,26 +22,28 @@ function ProjectRow({ p, open, onToggle }: { p: (typeof projects)[number]; open:
         <article className={"sp-card" + (open ? " open" : "")} style={open ? { gridColumn: "1 / -1" } : undefined}>
             <button type="button" className="sp-card-head" aria-expanded={open} onClick={onToggle}>
                 {p.cover && <img className="sp-card-banner" src={p.cover} style={{ objectPosition: p.coverPosition }} alt="" loading="lazy" />}
-                <div className="sp-card-row">
-                    <h3 className="sp-card-title">{p.title}</h3>
-                    <span className="sp-card-aside">
-                        {p.github && (
-                            <a
-                                className="sp-gh"
-                                href={p.github}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label={`${p.title} on GitHub`}
-                                onClick={(e) => e.stopPropagation()}
-                            >
-                                <GitHubIcon size={14} color="currentColor" /> GitHub ↗
-                            </a>
-                        )}
-                        <ChevronDown size={16} strokeWidth={2} className="sp-chevron" aria-hidden="true" />
-                    </span>
+                <div className="sp-card-text">
+                    <div className="sp-card-row">
+                        <h3 className="sp-card-title">{p.title}</h3>
+                        <span className="sp-card-aside">
+                            {p.github && (
+                                <a
+                                    className="sp-gh-circle"
+                                    href={p.github}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label={`${p.title} on GitHub`}
+                                    onClick={(e) => e.stopPropagation()}
+                                >
+                                    <GitHubIcon size={13} color="#fff" />
+                                </a>
+                            )}
+                            <ChevronDown size={16} strokeWidth={2} className="sp-chevron" aria-hidden="true" />
+                        </span>
+                    </div>
+                    <p className="sp-card-summary">{p.blurb ?? p.summary}</p>
+                    <p className="sp-specs">{p.specs}</p>
                 </div>
-                <p className="sp-card-summary">{p.blurb ?? p.summary}</p>
-                <p className="sp-specs">{p.specs}</p>
             </button>
             <div className="sp-detail-wrap">
                 <div className="sp-detail-inner">
@@ -60,29 +62,38 @@ function ProjectRow({ p, open, onToggle }: { p: (typeof projects)[number]; open:
     )
 }
 
-function ExpRow({ e }: { e: Experience }) {
+// a role's bullet points stay hidden until clicked, then fly out in a floating panel
+// anchored under the row instead of pushing the rows below it down
+function ExpRow({ e, open, onToggle, rowRef }: { e: Experience; open: boolean; onToggle: () => void; rowRef: (el: HTMLElement | null) => void }) {
     const bullets = [e.description, ...(e.points ?? [])]
     return (
-        <article className="sp-exp">
-            <div className="sp-exp-top">
+        <article className="sp-exp" ref={rowRef}>
+            <button type="button" className="sp-exp-top" aria-expanded={open} onClick={onToggle}>
                 {e.logo && <img className="sp-exp-logo" src={e.logo} alt="" width={36} height={36} loading="lazy" />}
                 <h3 className="sp-exp-role">{e.role}</h3>
                 <span className="sp-exp-org">{e.org}</span>
-            </div>
-            <ul className="sp-exp-points">
-                {bullets.map((pt) => (
-                    <li key={pt}>{pt}</li>
-                ))}
-            </ul>
-            {e.awards && <p className="sp-specs sp-exp-awards">{e.awards}</p>}
+                <ChevronDown size={16} strokeWidth={2} className={"sp-chevron" + (open ? " open" : "")} aria-hidden="true" />
+            </button>
+            {open && (
+                <div className="sp-exp-flyout" role="group" aria-label={`${e.role} details`}>
+                    <ul className="sp-exp-points">
+                        {bullets.map((pt) => (
+                            <li key={pt}>{pt}</li>
+                        ))}
+                    </ul>
+                    {e.awards && <p className="sp-specs">{e.awards}</p>}
+                </div>
+            )}
         </article>
     )
 }
 
 export default function Home() {
     const [open, setOpen] = useState<Set<string>>(new Set())
+    const [openExp, setOpenExp] = useState<string | null>(null)
     const [active, setActive] = useState<string>("projects")
     const refs = useRef<Record<string, HTMLElement | null>>({})
+    const expRefs = useRef<Record<string, HTMLElement | null>>({})
 
     const toggle = (slug: string) =>
         setOpen((prev) => {
@@ -90,6 +101,22 @@ export default function Home() {
             next.has(slug) ? next.delete(slug) : next.add(slug)
             return next
         })
+
+    // closes the open experience flyout on an outside click or Escape
+    useEffect(() => {
+        if (!openExp) return
+        const onDocClick = (e: MouseEvent) => {
+            const node = expRefs.current[openExp]
+            if (node && !node.contains(e.target as Node)) setOpenExp(null)
+        }
+        const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpenExp(null)
+        document.addEventListener("mousedown", onDocClick)
+        document.addEventListener("keydown", onKey)
+        return () => {
+            document.removeEventListener("mousedown", onDocClick)
+            document.removeEventListener("keydown", onKey)
+        }
+    }, [openExp])
 
     useEffect(() => {
         const io = new IntersectionObserver(
@@ -129,8 +156,8 @@ export default function Home() {
                             Embedded Systems &amp; Edge AI
                         </p>
                         <div className="sp-header-links">
-                            <a className="sp-gh-circle" href={GITHUB} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                                <GitHubIcon size={20} color="#fff" />
+                            <a className="sp-link" href={GITHUB} target="_blank" rel="noopener noreferrer">
+                                <GitHubIcon size={16} color="currentColor" /> GitHub
                             </a>
                             <a className="sp-link" href={LINKEDIN} target="_blank" rel="noopener noreferrer">
                                 <LinkedInIcon size={16} color="currentColor" /> LinkedIn
@@ -166,10 +193,10 @@ export default function Home() {
                 <section id="experience" ref={(el) => (refs.current.experience = el)} className="sp-section">
                     <h2 className="sp-section-title">Experience</h2>
                     <div className="sp-exp-list">
-                        <ExpRow e={racerbot} />
-                        <ExpRow e={scouts} />
+                        <ExpRow e={racerbot} open={openExp === racerbot.slug} onToggle={() => setOpenExp((v) => (v === racerbot.slug ? null : racerbot.slug))} rowRef={(el) => (expRefs.current[racerbot.slug] = el)} />
+                        <ExpRow e={scouts} open={openExp === scouts.slug} onToggle={() => setOpenExp((v) => (v === scouts.slug ? null : scouts.slug))} rowRef={(el) => (expRefs.current[scouts.slug] = el)} />
                         {MORE_EXPERIENCE.map((e) => (
-                            <ExpRow key={e.slug} e={e} />
+                            <ExpRow key={e.slug} e={e} open={openExp === e.slug} onToggle={() => setOpenExp((v) => (v === e.slug ? null : e.slug))} rowRef={(el) => (expRefs.current[e.slug] = el)} />
                         ))}
                     </div>
                 </section>
