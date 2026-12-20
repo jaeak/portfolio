@@ -160,9 +160,8 @@ export default function Home() {
                 <div className="sp-main-body">
                 <h2 className="sp-section-title">About Me</h2>
                 <p className="sp-hero-text">
-                    I'm a Systems Engineering student at Simon Fraser University focused on embedded systems and edge AI.
-                    I like building things that run close to the hardware — FPGA logic, computer vision on a webcam,
-                    sensor-driven automation — and turning rough prototypes into systems that actually work.
+                    I'm Jack, a 2nd year Systems Engineering student at Simon Fraser University with a focus on
+                    embedded systems and edge AI.
                 </p>
 
                 <section id="projects" ref={(el) => (refs.current.projects = el)} className="sp-section">
