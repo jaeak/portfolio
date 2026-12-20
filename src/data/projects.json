@@ -76,7 +76,8 @@
       "software"
     ],
     "specs": "Details coming soon.",
-    "cover": null,
+    "cover": "/photos/projects/anisong-cover.webp",
+    "coverPosition": "50% 0%",
     "content": "<p><em>Write-up coming soon.</em></p>",
     "stats": "Details coming soon."
   },
@@ -93,7 +94,7 @@
       "fun"
     ],
     "specs": "RUNTIME: Node.js · APIs: Spotify + AnimeThemes · TYPE: Personal",
-    "cover": null,
+    "cover": "/photos/projects/animu-cover.png",
     "content": "<p><em>Personal project · Built for fun</em></p><p><a href=\"https://github.com/jaeak/animu\" target=\"_blank\"><strong>View the code on GitHub →</strong></a></p><h4>The Problem</h4><p>When I study with music on, my second monitor shows nothing, or a static album cover. I wanted a cleaner study setup where the screen matches what I&#39;m listening to. It&#39;s a personal tool I run during study sessions.</p><h4>Result</h4><img alt=\"Animu playing anime openings behind Spotify songs at two dim levels\" width=\"1418\" height=\"437\" src=\"/photos/f/QWFV7iMk7E2ir7c7lTnHEPbn4.png\"><p><em>Two songs, two openings: the dim slider on the right darkens the video (left) or lets it shine through (right), with now-playing info and playback controls along the bottom.</em></p><h4>What Went Wrong and the Fix</h4><ul><li><p><strong>Songs that don&#39;t match an opening directly:</strong> Animu uses the track and album info to work out which anime it&#39;s from and shows its first opening instead. If that also fails, the song&#39;s cover art becomes the background.</p></li><li><p><strong>Videos filling up storage:</strong> each opening downloads once and streams while it loads, and the cache stays under 3 GB by removing the least recently watched videos.</p></li><li><p><strong>Bright videos are tiring to look at:</strong> a dim slider darkens the video without blurring it.</p></li></ul><h4>How It Works</h4><p>Spotify sign-in uses PKCE (no client secret) to follow the current track and send playback controls back. Matching searches the AnimeThemes catalog by song title and artist credits, with title normalization. I designed the system and built it with AI-assisted coding. <strong>Key terms:</strong> Node.js, Spotify Web API (PKCE), AnimeThemes API, video caching (LRU).</p><img alt=\"Pipeline: Spotify, AnimeThemes match, fallback, cache, full-screen backdrop, controls\" width=\"351\" height=\"300\" src=\"/photos/f/6ks5hIGXVx57eZxp1myK91Ddg.svg\"><p><em>Disclaimer: Animu is a personal, non-commercial project. Anime openings are streamed from AnimeThemes and belong to their respective copyright holders.</em></p>",
     "stats": "VIDEO CACHE: under 3 GB · APIs: Spotify + AnimeThemes · RUNTIME: Node.js · TYPE: Personal"
   }
