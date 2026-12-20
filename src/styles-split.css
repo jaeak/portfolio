@@ -286,16 +286,11 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    border: 1px solid var(--sp-border);
     color: var(--sp-text);
     flex-shrink: 0;
-    transition: border-color 0.15s var(--sp-ease), color 0.15s var(--sp-ease);
+    transition: color 0.15s var(--sp-ease);
 }
 .sp-gh-circle:hover {
-    border-color: var(--sp-accent);
     color: var(--sp-accent);
 }
 
