@@ -12,10 +12,11 @@ import "./styles.css"
 import "./components.css"
 
 const router = createBrowserRouter([
+    // the home page is its own sidebar-split shell, not the shared Nav/footer Layout
+    { path: "/", element: <Home /> },
     {
         element: <Layout />,
         children: [
-            { path: "/", element: <Home /> },
             { path: "/projects", element: <Projects /> },
             { path: "/projects/:slug", element: <Project /> },
             { path: "/beyond", element: <Beyond /> },

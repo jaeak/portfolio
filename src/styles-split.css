@@ -1,0 +1,460 @@
+/* Sidebar Split (Sticky Dossier) home layout: clean light theme, used only on "/" */
+
+.sp-shell {
+    --sp-bg: #fafafa;
+    --sp-surface: #ffffff;
+    --sp-text: #111827;
+    --sp-muted: #52525b;
+    --sp-border: #e4e4e7;
+    --sp-accent: #3b5b92;
+    --sp-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --sp-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --sp-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+    /* RichContent (shared with the dark-themed project page) styles itself with these variable
+       names; redefine them here so it reads correctly nested inside this light page */
+    --text: var(--sp-text);
+    --muted: var(--sp-muted);
+    --dim: var(--sp-muted);
+    --border-strong: #d4d4d8;
+    --sans: var(--sp-sans);
+
+    display: flex;
+    min-height: 100vh;
+    background: var(--sp-bg);
+    color: var(--sp-text);
+    font-family: var(--sp-sans);
+}
+
+.sp-skip {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--sp-surface);
+    color: var(--sp-text);
+    padding: 10px 16px;
+    z-index: 100;
+}
+.sp-skip:focus {
+    left: 12px;
+    top: 12px;
+}
+
+/* ---------- sidebar ---------- */
+
+.sp-sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    width: 34%;
+    max-width: 420px;
+    min-width: 280px;
+    flex-shrink: 0;
+    border-right: 1px solid var(--sp-border);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow-y: auto;
+}
+
+.sp-banner {
+    height: 88px;
+    flex-shrink: 0;
+    background: #eef0f3;
+    border-bottom: 1px solid var(--sp-border);
+}
+
+.sp-sidebar-top {
+    padding: 32px 32px 0;
+}
+
+.sp-name {
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 0 0 8px;
+}
+
+.sp-role {
+    font-size: 0.92rem;
+    color: var(--sp-muted);
+    line-height: 1.5;
+    margin: 0 0 32px;
+}
+
+.sp-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sp-nav-link {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--sp-muted);
+    text-decoration: none;
+    padding: 8px 10px;
+    border-radius: 6px;
+    transition: color 0.15s var(--sp-ease), background 0.15s var(--sp-ease);
+}
+.sp-nav-link:hover {
+    color: var(--sp-text);
+    background: rgba(0, 0, 0, 0.03);
+}
+.sp-nav-link.active {
+    color: var(--sp-accent);
+    background: rgba(59, 91, 146, 0.08);
+}
+
+.sp-sidebar-bottom {
+    padding: 24px 32px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-top: 1px solid var(--sp-border);
+    margin-top: 24px;
+}
+
+.sp-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.86rem;
+    color: var(--sp-muted);
+    background: none;
+    border: none;
+    padding: 2px 0;
+    cursor: pointer;
+    text-decoration: none;
+    width: fit-content;
+    font-family: inherit;
+    transition: color 0.15s var(--sp-ease);
+}
+.sp-link:hover {
+    color: var(--sp-accent);
+}
+
+/* ---------- main column ---------- */
+
+.sp-main {
+    flex: 1;
+    min-width: 0;
+    padding: 48px 56px 96px;
+    max-width: 760px;
+}
+
+.sp-section {
+    margin-bottom: 72px;
+    scroll-margin-top: 24px;
+}
+
+.sp-section-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0 0 24px;
+}
+
+.sp-specs {
+    font-family: var(--sp-mono);
+    font-size: 0.74rem;
+    color: var(--sp-muted);
+    letter-spacing: 0.01em;
+}
+
+/* ---------- project cards ---------- */
+
+.sp-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.sp-card {
+    border: 1px solid var(--sp-border);
+    border-radius: 10px;
+    background: var(--sp-surface);
+    transition: box-shadow 0.2s var(--sp-ease), border-color 0.2s var(--sp-ease);
+}
+.sp-card:hover {
+    box-shadow: 0 4px 16px rgba(17, 24, 39, 0.06);
+}
+.sp-card.open {
+    border-color: #d4d4d8;
+}
+
+.sp-card-head {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 18px;
+    background: none;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    color: inherit;
+}
+
+.sp-card-thumb {
+    width: 56px;
+    height: 56px;
+    border-radius: 8px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.sp-card-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.sp-card-title {
+    font-size: 0.98rem;
+    font-weight: 600;
+    margin: 0 0 4px;
+}
+
+.sp-card-summary {
+    font-size: 0.86rem;
+    color: var(--sp-muted);
+    margin: 0 0 6px;
+    line-height: 1.4;
+}
+
+.sp-card-aside {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-shrink: 0;
+}
+
+.sp-gh {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--sp-muted);
+    text-decoration: none;
+    transition: color 0.15s var(--sp-ease);
+}
+.sp-gh:hover {
+    color: var(--sp-accent);
+}
+
+.sp-chevron {
+    color: var(--sp-muted);
+    transition: transform 0.25s var(--sp-ease);
+}
+.sp-card.open .sp-chevron {
+    transform: rotate(180deg);
+}
+
+/* height-animated without measuring: the 0fr/1fr grid trick keeps this smooth and jump-free */
+.sp-detail-wrap {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.32s var(--sp-ease);
+}
+.sp-card.open .sp-detail-wrap {
+    grid-template-rows: 1fr;
+}
+.sp-detail-inner {
+    overflow: hidden;
+}
+.sp-card .sp-detail-inner > * {
+    padding: 0 18px 20px;
+}
+
+.sp-spec-table {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px 16px;
+    margin: 4px 0 16px;
+    font-family: var(--sp-mono);
+    font-size: 0.78rem;
+}
+.sp-spec-table > div {
+    display: contents;
+}
+.sp-spec-table dt {
+    color: var(--sp-muted);
+}
+.sp-spec-table dd {
+    margin: 0;
+}
+
+.sp-card .rich {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--sp-text);
+}
+.sp-card .rich img {
+    max-width: 100%;
+    border-radius: 8px;
+}
+.sp-card .rich h4 {
+    font-size: 0.95rem;
+    margin: 20px 0 8px;
+}
+
+/* ---------- experience ---------- */
+
+.sp-exp-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.sp-exp {
+    display: flex;
+    gap: 16px;
+    padding: 18px;
+    border: 1px solid var(--sp-border);
+    border-radius: 10px;
+    background: var(--sp-surface);
+}
+
+.sp-exp-logo {
+    border-radius: 6px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.sp-exp-role {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin: 0 0 2px;
+}
+
+.sp-exp-org {
+    font-size: 0.82rem;
+    color: var(--sp-muted);
+    margin: 0 0 8px;
+}
+
+.sp-exp-desc {
+    font-size: 0.88rem;
+    margin: 0 0 8px;
+    line-height: 1.5;
+}
+
+.sp-exp-points {
+    margin: 0 0 8px;
+    padding-left: 18px;
+    font-size: 0.86rem;
+    line-height: 1.5;
+    color: var(--sp-muted);
+}
+
+/* ---------- about & stack ---------- */
+
+.sp-about-lead {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin: 0 0 10px;
+}
+
+.sp-about-body {
+    font-size: 0.92rem;
+    color: var(--sp-muted);
+    line-height: 1.6;
+    max-width: 56ch;
+}
+
+.sp-skill-groups {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin: 32px 0;
+}
+
+.sp-skill-group-title {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--sp-muted);
+    margin: 0 0 12px;
+}
+
+.sp-skills {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sp-skill {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.sp-skill-icon {
+    flex-shrink: 0;
+    filter: grayscale(1) contrast(0.8);
+}
+
+.sp-skill-name {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 500;
+}
+
+.sp-contact-line {
+    margin-top: 8px;
+}
+
+.sp-inline-link {
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    color: var(--sp-accent);
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* ---------- mobile ---------- */
+
+@media (max-width: 860px) {
+    .sp-shell {
+        flex-direction: column;
+    }
+    .sp-sidebar {
+        position: static;
+        height: auto;
+        width: 100%;
+        max-width: none;
+        border-right: none;
+        border-bottom: 1px solid var(--sp-border);
+    }
+    .sp-sidebar-bottom {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 18px;
+        margin-top: 12px;
+    }
+    .sp-main {
+        padding: 36px 20px 72px;
+        max-width: none;
+    }
+    .sp-skill-groups {
+        grid-template-columns: 1fr;
+    }
+    .sp-card-head {
+        align-items: flex-start;
+    }
+    .sp-card-thumb {
+        display: none;
+    }
+    .sp-card-aside {
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 10px;
+    }
+}

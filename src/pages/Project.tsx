@@ -9,7 +9,7 @@ import { PROJECT_PHOTOS, SCREENSHOT_PROJECTS } from "../data/photos"
 import NotFound from "./NotFound"
 
 // "LABEL: value · LABEL: value" -> rows for the spec table
-const specRows = (text: string) =>
+export const specRows = (text: string) =>
     text
         .split(/\s+·\s+/)
         .map((p) => {
