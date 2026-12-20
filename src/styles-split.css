@@ -337,14 +337,11 @@
 .sp-exp-list {
     display: flex;
     flex-direction: column;
+    gap: 18px;
 }
 
 .sp-exp {
     position: relative;
-    border-bottom: 1px solid var(--sp-border);
-}
-.sp-exp:last-child {
-    border-bottom: none;
 }
 
 .sp-exp-top {
@@ -352,16 +349,13 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 16px 0;
+    padding: 0;
     background: none;
     border: none;
     text-align: left;
     cursor: pointer;
     font-family: inherit;
     color: inherit;
-}
-.sp-exp:first-child .sp-exp-top {
-    padding-top: 0;
 }
 .sp-exp-top:hover .sp-exp-role {
     color: var(--sp-accent);
@@ -370,7 +364,7 @@
 /* floats below the row instead of pushing the rows under it down */
 .sp-exp-flyout {
     position: absolute;
-    top: calc(100% - 10px);
+    top: calc(100% + 6px);
     left: 48px;
     z-index: 20;
     width: min(380px, calc(100vw - 80px));
@@ -415,6 +409,38 @@
 
 .sp-exp-flyout .sp-specs {
     margin: 10px 0 0;
+}
+
+/* ---------- footer ---------- */
+
+.sp-footer {
+    margin-top: 80px;
+    padding-top: 24px;
+    border-top: 1px solid var(--sp-border);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: var(--sp-muted);
+}
+.sp-footer a,
+.sp-footer button {
+    display: inline-flex;
+    color: var(--sp-muted);
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: color 0.15s var(--sp-ease);
+}
+.sp-footer a:hover,
+.sp-footer button:hover {
+    color: var(--sp-accent);
+}
+
+.sp-footer-sep {
+    width: 1px;
+    height: 16px;
+    background: var(--sp-border);
 }
 
 /* ---------- about & stack ---------- */

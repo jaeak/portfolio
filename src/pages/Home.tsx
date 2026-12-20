@@ -234,6 +234,20 @@ export default function Home() {
                         .
                     </p>
                 </section>
+
+                <footer className="sp-footer">
+                    <a href={GITHUB} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                        <GitHubIcon size={17} color="currentColor" />
+                    </a>
+                    <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                        <LinkedInIcon size={17} color="currentColor" />
+                    </a>
+                    <button type="button" onClick={copyEmail} aria-label="Copy email address" title="Copy email address">
+                        <Mail size={17} strokeWidth={2} aria-hidden="true" />
+                    </button>
+                    <span className="sp-footer-sep" aria-hidden="true" />
+                    <span className="sp-specs">© {new Date().getFullYear()} Jack Luk</span>
+                </footer>
             </main>
         </div>
     )
