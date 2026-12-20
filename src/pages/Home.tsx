@@ -21,27 +21,27 @@ function ProjectRow({ p, open, onToggle }: { p: (typeof projects)[number]; open:
     return (
         <article className={"sp-card" + (open ? " open" : "")}>
             <button type="button" className="sp-card-head" aria-expanded={open} onClick={onToggle}>
-                {p.cover && <img className="sp-card-thumb" src={p.cover} alt="" loading="lazy" />}
-                <div className="sp-card-main">
+                {p.cover && <img className="sp-card-banner" src={p.cover} style={{ objectPosition: p.coverPosition }} alt="" loading="lazy" />}
+                <div className="sp-card-row">
                     <h3 className="sp-card-title">{p.title}</h3>
-                    <p className="sp-card-summary">{p.blurb ?? p.summary}</p>
-                    <p className="sp-specs">{p.specs}</p>
+                    <span className="sp-card-aside">
+                        {p.github && (
+                            <a
+                                className="sp-gh"
+                                href={p.github}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={`${p.title} on GitHub`}
+                                onClick={(e) => e.stopPropagation()}
+                            >
+                                <GitHubIcon size={14} color="currentColor" /> GitHub ↗
+                            </a>
+                        )}
+                        <ChevronDown size={16} strokeWidth={2} className="sp-chevron" aria-hidden="true" />
+                    </span>
                 </div>
-                <span className="sp-card-aside">
-                    {p.github && (
-                        <a
-                            className="sp-gh"
-                            href={p.github}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={`${p.title} on GitHub`}
-                            onClick={(e) => e.stopPropagation()}
-                        >
-                            <GitHubIcon size={16} color="currentColor" /> GitHub ↗
-                        </a>
-                    )}
-                    <ChevronDown size={18} strokeWidth={2} className="sp-chevron" aria-hidden="true" />
-                </span>
+                <p className="sp-card-summary">{p.blurb ?? p.summary}</p>
+                <p className="sp-specs">{p.specs}</p>
             </button>
             <div className="sp-detail-wrap">
                 <div className="sp-detail-inner">
