@@ -11,7 +11,7 @@ import "../styles-split.css"
 const SECTIONS = [
     ["projects", "Projects"],
     ["experience", "Experience"],
-    ["about", "About & Stack"],
+    ["about", "Stack"],
 ] as const
 
 // one project card: collapsed by default, expands in place to the full write-up
@@ -125,7 +125,6 @@ export default function Home() {
                 Skip to content
             </a>
             <aside className="sp-sidebar">
-                <div className="sp-banner" aria-hidden="true" />
                 <div className="sp-sidebar-id">
                     <h1 className="sp-name">Jack Luk</h1>
                     <p className="sp-role">
@@ -133,20 +132,6 @@ export default function Home() {
                         <br />
                         Embedded Systems &amp; Edge AI
                     </p>
-                    <div className="sp-header-links">
-                        <a className="sp-link" href={GITHUB} target="_blank" rel="noopener noreferrer">
-                            <GitHubIcon size={16} color="currentColor" /> GitHub
-                        </a>
-                        <a className="sp-link" href={LINKEDIN} target="_blank" rel="noopener noreferrer">
-                            <LinkedInIcon size={16} color="currentColor" /> LinkedIn
-                        </a>
-                        <button type="button" className="sp-link" onClick={copyEmail} title="Copy email address">
-                            <Mail size={16} strokeWidth={2} aria-hidden="true" /> {EMAIL}
-                        </button>
-                        <a className="sp-link" href={RESUME} target="_blank" rel="noopener noreferrer">
-                            <FileText size={16} strokeWidth={2} aria-hidden="true" /> Resume
-                        </a>
-                    </div>
                 </div>
                 <nav className="sp-side-nav" aria-label="Sections">
                     {SECTIONS.map(([id, label]) => (
@@ -155,9 +140,27 @@ export default function Home() {
                         </a>
                     ))}
                 </nav>
+                <div className="sp-header-links">
+                    <a className="sp-link" href={GITHUB} target="_blank" rel="noopener noreferrer">
+                        <GitHubIcon size={16} color="currentColor" /> GitHub
+                    </a>
+                    <a className="sp-link" href={LINKEDIN} target="_blank" rel="noopener noreferrer">
+                        <LinkedInIcon size={16} color="currentColor" /> LinkedIn
+                    </a>
+                    <button type="button" className="sp-link" onClick={copyEmail} title="Copy email address">
+                        <Mail size={16} strokeWidth={2} aria-hidden="true" /> {EMAIL}
+                    </button>
+                    <a className="sp-link" href={RESUME} target="_blank" rel="noopener noreferrer">
+                        <FileText size={16} strokeWidth={2} aria-hidden="true" /> Resume
+                    </a>
+                </div>
             </aside>
 
             <main className="sp-main" id="sp-main" tabIndex={-1}>
+                <div className="sp-hero-banner" aria-hidden="true" />
+                <div className="sp-main-body">
+                <p className="sp-hero-text">Write a few sentences about yourself here.</p>
+
                 <section id="projects" ref={(el) => (refs.current.projects = el)} className="sp-section">
                     <h2 className="sp-section-title">Projects</h2>
                     <div className="sp-cards">
@@ -179,7 +182,7 @@ export default function Home() {
                 </section>
 
                 <section id="about" ref={(el) => (refs.current.about = el)} className="sp-section">
-                    <h2 className="sp-section-title">About &amp; Stack</h2>
+                    <h2 className="sp-section-title">Stack</h2>
                     <ul className="sp-skill-grid">
                         {SKILLS.map((s) => (
                             <li key={s.name} className="sp-skill">
@@ -213,6 +216,7 @@ export default function Home() {
                     <span className="sp-footer-sep" aria-hidden="true" />
                     <span className="sp-specs">© {new Date().getFullYear()} Jack Luk</span>
                 </footer>
+                </div>
             </main>
         </div>
     )
