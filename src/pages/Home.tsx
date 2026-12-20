@@ -19,7 +19,7 @@ const SKILL_GROUPS = ["Hardware", "Software", "Tools"] as const
 // one project card: collapsed by default, expands in place to the full write-up
 function ProjectRow({ p, open, onToggle }: { p: (typeof projects)[number]; open: boolean; onToggle: () => void }) {
     return (
-        <article className={"sp-card" + (open ? " open" : "")}>
+        <article className={"sp-card" + (open ? " open" : "")} style={open ? { gridColumn: "1 / -1" } : undefined}>
             <button type="button" className="sp-card-head" aria-expanded={open} onClick={onToggle}>
                 {p.cover && <img className="sp-card-banner" src={p.cover} style={{ objectPosition: p.coverPosition }} alt="" loading="lazy" />}
                 <div className="sp-card-row">
@@ -120,15 +120,17 @@ export default function Home() {
             <a className="sp-skip" href="#sp-main">
                 Skip to content
             </a>
-            <aside className="sp-sidebar">
+            <header className="sp-header">
                 <div className="sp-banner" aria-hidden="true" />
-                <div className="sp-sidebar-top">
-                    <h1 className="sp-name">Jack Luk</h1>
-                    <p className="sp-role">
-                        Systems Engineering @ SFU
-                        <br />
-                        Embedded Systems &amp; Edge AI
-                    </p>
+                <div className="sp-header-row">
+                    <div className="sp-header-id">
+                        <h1 className="sp-name">Jack Luk</h1>
+                        <p className="sp-role">
+                            Systems Engineering @ SFU
+                            <br />
+                            Embedded Systems &amp; Edge AI
+                        </p>
+                    </div>
                     <nav className="sp-nav" aria-label="Sections">
                         {SECTIONS.map(([id, label]) => (
                             <a key={id} href={`#${id}`} className={"sp-nav-link" + (active === id ? " active" : "")} onClick={scrollTo(id)}>
@@ -136,22 +138,22 @@ export default function Home() {
                             </a>
                         ))}
                     </nav>
+                    <div className="sp-header-links">
+                        <a className="sp-link" href={GITHUB} target="_blank" rel="noopener noreferrer">
+                            <GitHubIcon size={16} color="currentColor" /> GitHub
+                        </a>
+                        <a className="sp-link" href={LINKEDIN} target="_blank" rel="noopener noreferrer">
+                            <LinkedInIcon size={16} color="currentColor" /> LinkedIn
+                        </a>
+                        <button type="button" className="sp-link" onClick={copyEmail} title="Copy email address">
+                            <Mail size={16} strokeWidth={2} aria-hidden="true" /> {EMAIL}
+                        </button>
+                        <a className="sp-link" href={RESUME} target="_blank" rel="noopener noreferrer">
+                            <FileText size={16} strokeWidth={2} aria-hidden="true" /> Resume
+                        </a>
+                    </div>
                 </div>
-                <div className="sp-sidebar-bottom">
-                    <a className="sp-link" href={GITHUB} target="_blank" rel="noopener noreferrer">
-                        <GitHubIcon size={16} color="currentColor" /> GitHub
-                    </a>
-                    <a className="sp-link" href={LINKEDIN} target="_blank" rel="noopener noreferrer">
-                        <LinkedInIcon size={16} color="currentColor" /> LinkedIn
-                    </a>
-                    <button type="button" className="sp-link" onClick={copyEmail} title="Copy email address">
-                        <Mail size={16} strokeWidth={2} aria-hidden="true" /> {EMAIL}
-                    </button>
-                    <a className="sp-link" href={RESUME} target="_blank" rel="noopener noreferrer">
-                        <FileText size={16} strokeWidth={2} aria-hidden="true" /> Resume
-                    </a>
-                </div>
-            </aside>
+            </header>
 
             <main className="sp-main" id="sp-main" tabIndex={-1}>
                 <section id="projects" ref={(el) => (refs.current.projects = el)} className="sp-section">

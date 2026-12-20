@@ -1,4 +1,4 @@
-/* Sidebar Split (Sticky Dossier) home layout: clean light theme, used only on "/" */
+/* Home layout: a plain top header bar over a single content column; clean light theme, used only on "/" */
 
 .sp-shell {
     --sp-bg: #fafafa;
@@ -19,7 +19,6 @@
     --border-strong: #d4d4d8;
     --sans: var(--sp-sans);
 
-    display: flex;
     min-height: 100vh;
     background: var(--sp-bg);
     color: var(--sp-text);
@@ -40,60 +39,56 @@
     top: 12px;
 }
 
-/* ---------- sidebar ---------- */
+/* ---------- top header ---------- */
 
-.sp-sidebar {
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    width: 34%;
-    max-width: 420px;
-    min-width: 280px;
-    flex-shrink: 0;
-    border-right: 1px solid var(--sp-border);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    overflow-y: auto;
+.sp-header {
+    border-bottom: 1px solid var(--sp-border);
 }
 
 .sp-banner {
-    height: 88px;
-    flex-shrink: 0;
+    height: 72px;
     background: #eef0f3;
     border-bottom: 1px solid var(--sp-border);
 }
 
-.sp-sidebar-top {
-    padding: 32px 32px 0;
+.sp-header-row {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 24px 32px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px 40px;
+}
+
+.sp-header-id {
+    margin-right: auto;
 }
 
 .sp-name {
-    font-size: 1.6rem;
+    font-size: 1.3rem;
     font-weight: 700;
     letter-spacing: -0.01em;
-    margin: 0 0 8px;
+    margin: 0 0 4px;
 }
 
 .sp-role {
-    font-size: 0.92rem;
+    font-size: 0.86rem;
     color: var(--sp-muted);
-    line-height: 1.5;
-    margin: 0 0 32px;
+    line-height: 1.4;
 }
 
 .sp-nav {
     display: flex;
-    flex-direction: column;
     gap: 4px;
 }
 
 .sp-nav-link {
-    font-size: 0.92rem;
+    font-size: 0.88rem;
     font-weight: 500;
     color: var(--sp-muted);
     text-decoration: none;
-    padding: 8px 10px;
+    padding: 6px 10px;
     border-radius: 6px;
     transition: color 0.15s var(--sp-ease), background 0.15s var(--sp-ease);
 }
@@ -106,27 +101,24 @@
     background: rgba(59, 91, 146, 0.08);
 }
 
-.sp-sidebar-bottom {
-    padding: 24px 32px 32px;
+.sp-header-links {
     display: flex;
-    flex-direction: column;
-    gap: 10px;
-    border-top: 1px solid var(--sp-border);
-    margin-top: 24px;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 18px;
 }
 
 .sp-link {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    font-size: 0.86rem;
+    gap: 6px;
+    font-size: 0.82rem;
     color: var(--sp-muted);
     background: none;
     border: none;
-    padding: 2px 0;
+    padding: 0;
     cursor: pointer;
     text-decoration: none;
-    width: fit-content;
     font-family: inherit;
     transition: color 0.15s var(--sp-ease);
 }
@@ -137,10 +129,9 @@
 /* ---------- main column ---------- */
 
 .sp-main {
-    flex: 1;
-    min-width: 0;
-    padding: 48px 56px 96px;
-    max-width: 760px;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 48px 32px 96px;
 }
 
 .sp-section {
@@ -164,9 +155,10 @@
 /* ---------- project cards ---------- */
 
 .sp-cards {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 16px;
+    align-items: start;
 }
 
 .sp-card {
@@ -197,10 +189,14 @@
 .sp-card-banner {
     display: block;
     width: 100%;
-    height: 120px;
+    aspect-ratio: 4 / 3;
     object-fit: cover;
     border-radius: 10px 10px 0 0;
     margin-bottom: 12px;
+}
+.sp-card.open .sp-card-banner {
+    aspect-ratio: 21 / 9;
+    max-height: 280px;
 }
 
 .sp-card-row {
@@ -427,27 +423,15 @@
 
 /* ---------- mobile ---------- */
 
-@media (max-width: 860px) {
-    .sp-shell {
-        flex-direction: column;
-    }
-    .sp-sidebar {
-        position: static;
-        height: auto;
-        width: 100%;
-        max-width: none;
-        border-right: none;
-        border-bottom: 1px solid var(--sp-border);
-    }
-    .sp-sidebar-bottom {
-        flex-direction: row;
-        flex-wrap: wrap;
-        gap: 18px;
-        margin-top: 12px;
+@media (max-width: 760px) {
+    .sp-header-row {
+        padding: 20px;
     }
     .sp-main {
         padding: 36px 20px 72px;
-        max-width: none;
+    }
+    .sp-cards {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
     }
     .sp-skill-groups {
         grid-template-columns: 1fr;
