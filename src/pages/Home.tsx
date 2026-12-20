@@ -73,17 +73,12 @@ function ExpRow({ e }: { e: Experience }) {
             </div>
             <div className="sp-exp-flyout" role="group" aria-label={`${e.role} details`}>
                 <div className="sp-exp-flyout-inner">
-                    <div className="sp-exp-flyout-body">
-                        <div className="sp-exp-flyout-text">
-                            <ul className="sp-exp-points">
-                                {bullets.map((pt) => (
-                                    <li key={pt}>{pt}</li>
-                                ))}
-                            </ul>
-                            {e.awards && <p className="sp-specs">{e.awards}</p>}
-                        </div>
-                        {e.photo && <img className="sp-exp-photo" src={e.photo} alt="" loading="lazy" />}
-                    </div>
+                    <ul className="sp-exp-points">
+                        {bullets.map((pt) => (
+                            <li key={pt}>{pt}</li>
+                        ))}
+                    </ul>
+                    {e.awards && <p className="sp-specs">{e.awards}</p>}
                 </div>
             </div>
         </article>

@@ -25,7 +25,7 @@ export const SKILLS: Skill[] = [
     { name: "Git & GitHub", group: "Tools", note: "Version control and team repos for group and hackathon projects", icon: <GitHubIcon size={28} color="currentColor" /> },
 ]
 
-export type Experience = { slug: string; role: string; org: string; description: string; logo: string; points?: string[]; awards?: string; photo?: string }
+export type Experience = { slug: string; role: string; org: string; description: string; logo: string; points?: string[]; awards?: string }
 
 const ALL_EXPERIENCE = experience as Experience[]
 export const EXPERIENCE = (slug: string) => ALL_EXPERIENCE.find((e) => e.slug === slug)!

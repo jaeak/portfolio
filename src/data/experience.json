@@ -8,8 +8,7 @@
       "Set up and maintain the onboard computer (Ubuntu, NVIDIA Jetson, JetPack) and other hardware",
       "Build a computer vision and perception pipeline in ROS 2 that detects and tracks opponent cars"
     ],
-    "logo": "/photos/f/2m9PbduL2JXZ2QjZkhmtLX3Dw4A.png",
-    "photo": "/photos/experience/racerbot-electronics.webp"
+    "logo": "/photos/f/2m9PbduL2JXZ2QjZkhmtLX3Dw4A.png"
   },
   {
     "slug": "youth-leader-richmond-scouts",
@@ -17,8 +16,7 @@
     "org": "33rd Richmond Scouts · Richmond, BC",
     "description": "Coordinate weekly youth programs and lead large-scale fairs and camps.",
     "logo": "/photos/f/tVXSKVVZ0FZgKCPV2M5IuE1COcU.png",
-    "awards": "Medal for Good Service · DEA · 5 Years of Service",
-    "photo": "/photos/experience/scouts-campfire.webp"
+    "awards": "Medal for Good Service · DEA · 5 Years of Service"
   },
   {
     "slug": "private-stem-tutor",
@@ -32,7 +30,6 @@
     "role": "Community Outreach",
     "org": "The Salvation Army in Canada",
     "description": "Support holiday meal service operations for individuals experiencing homelessness through The Salvation Army’s annual Christmas outreach.",
-    "logo": "/photos/experience/salvation-army.webp",
-    "photo": "/photos/experience/salvation-global-news.webp"
+    "logo": "/photos/experience/salvation-army.webp"
   }
 ]
