@@ -88,7 +88,9 @@ function ExpRow({ e }: { e: Experience }) {
 export default function Home() {
     const [open, setOpen] = useState<Set<string>>(new Set())
     const [active, setActive] = useState<string>("projects")
+    const [pastHeader, setPastHeader] = useState(false)
     const refs = useRef<Record<string, HTMLElement | null>>({})
+    const headerEndRef = useRef<HTMLDivElement | null>(null)
 
     const toggle = (slug: string) =>
         setOpen((prev) => {
@@ -108,6 +110,15 @@ export default function Home() {
             const el = refs.current[id]
             if (el) io.observe(el)
         }
+        return () => io.disconnect()
+    }, [])
+
+    // the sticky nav fades in once the header has scrolled past the top of the viewport
+    useEffect(() => {
+        const el = headerEndRef.current
+        if (!el) return
+        const io = new IntersectionObserver((entries) => setPastHeader(!entries[0].isIntersecting))
+        io.observe(el)
         return () => io.disconnect()
     }, [])
 
@@ -149,15 +160,17 @@ export default function Home() {
                             </a>
                         </div>
                     </div>
-                    <nav className="sp-nav" aria-label="Sections">
-                        {SECTIONS.map(([id, label]) => (
-                            <a key={id} href={`#${id}`} className={"sp-nav-link" + (active === id ? " active" : "")} onClick={scrollTo(id)}>
-                                {label}
-                            </a>
-                        ))}
-                    </nav>
                 </div>
             </header>
+            <div ref={headerEndRef} aria-hidden="true" />
+
+            <nav className={"sp-sticky-nav" + (pastHeader ? " visible" : "")} aria-label="Sections">
+                {SECTIONS.map(([id, label]) => (
+                    <a key={id} href={`#${id}`} className={"sp-nav-link" + (active === id ? " active" : "")} onClick={scrollTo(id)}>
+                        {label}
+                    </a>
+                ))}
+            </nav>
 
             <main className="sp-main" id="sp-main" tabIndex={-1}>
                 <section id="projects" ref={(el) => (refs.current.projects = el)} className="sp-section">

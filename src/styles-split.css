@@ -50,15 +50,11 @@
 .sp-header-row {
     max-width: 1040px;
     margin: 0 auto;
-    padding: 24px 32px;
+    padding: 32px 32px 28px;
     display: flex;
-    align-items: flex-start;
-    flex-wrap: wrap;
-    gap: 16px 40px;
-}
-
-.sp-header-id {
-    margin-right: auto;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
 }
 
 .sp-name {
@@ -75,10 +71,26 @@
     margin: 0 0 14px;
 }
 
-.sp-nav {
+/* fades in pinned to the top once the header has scrolled out of view */
+.sp-sticky-nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
     display: flex;
+    justify-content: center;
     gap: 4px;
-    padding-top: 4px;
+    padding: 10px 32px;
+    background: var(--sp-surface);
+    border-bottom: 1px solid var(--sp-border);
+    opacity: 0;
+    transform: translateY(-100%);
+    pointer-events: none;
+    transition: opacity 0.2s var(--sp-ease), transform 0.2s var(--sp-ease);
+}
+.sp-sticky-nav.visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
 }
 
 .sp-nav-link {
@@ -102,6 +114,7 @@
 .sp-header-links {
     display: flex;
     align-items: center;
+    justify-content: center;
     flex-wrap: wrap;
     gap: 10px 18px;
 }
@@ -142,6 +155,7 @@
     font-size: 1.1rem;
     font-weight: 600;
     margin: 0 0 24px;
+    text-align: center;
 }
 
 .sp-specs {
@@ -155,8 +169,10 @@
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     max-width: 480px;
+    margin: 0 auto;
     gap: 16px;
     align-items: start;
+    text-align: left;
 }
 
 .sp-card {
@@ -335,6 +351,9 @@
     display: flex;
     flex-direction: column;
     gap: 18px;
+    max-width: 640px;
+    margin: 0 auto;
+    text-align: left;
 }
 
 .sp-exp {
@@ -416,6 +435,7 @@
     border-top: 1px solid var(--sp-border);
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 16px;
     color: var(--sp-muted);
 }
@@ -447,15 +467,20 @@
     color: var(--sp-muted);
     line-height: 1.6;
     max-width: 56ch;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
 }
 
 .sp-skill-grid {
     list-style: none;
-    margin: 0;
+    margin: 0 auto;
     padding: 0;
+    max-width: 760px;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
     gap: 20px 24px;
+    text-align: left;
 }
 
 .sp-skill {
@@ -506,8 +531,5 @@
     }
     .sp-skill-grid {
         grid-template-columns: 1fr;
-    }
-    .sp-exp-flyout {
-        left: 0;
     }
 }
