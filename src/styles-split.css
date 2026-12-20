@@ -57,11 +57,11 @@
 }
 
 .sp-sidebar-id {
-    padding: 44px 24px 24px;
+    padding: 60px 24px 24px;
 }
 
 .sp-name {
-    font-size: 1.5rem;
+    font-size: 1.58rem;
     font-weight: 700;
     letter-spacing: -0.01em;
     margin: 0 0 8px;
@@ -137,16 +137,9 @@
     flex-direction: column;
 }
 
-.sp-hero-banner {
-    height: 220px;
-    width: 100%;
-    background: #eef0f3;
-    border-bottom: 1px solid var(--sp-border);
-}
-
 .sp-main-body {
     max-width: 1100px;
-    padding: 44px 48px 96px;
+    padding: 60px 48px 96px;
 }
 
 .sp-hero-text {
@@ -534,9 +527,6 @@
         flex-direction: row;
         margin-top: 0;
         padding: 4px 12px 16px;
-    }
-    .sp-hero-banner {
-        height: 140px;
     }
     .sp-main-body {
         max-width: none;

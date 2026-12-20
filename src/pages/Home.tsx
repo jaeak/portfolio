@@ -157,7 +157,6 @@ export default function Home() {
             </aside>
 
             <main className="sp-main" id="sp-main" tabIndex={-1}>
-                <div className="sp-hero-banner" aria-hidden="true" />
                 <div className="sp-main-body">
                 <h2 className="sp-section-title">About Me</h2>
                 <p className="sp-hero-text">
