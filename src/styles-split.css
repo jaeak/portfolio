@@ -137,13 +137,6 @@
     flex-direction: column;
 }
 
-.sp-hero-banner {
-    height: 220px;
-    width: 100%;
-    background: #eef0f3;
-    border-bottom: 1px solid var(--sp-border);
-}
-
 .sp-main-body {
     max-width: 1100px;
     padding: 32px 48px 96px;
@@ -538,9 +531,6 @@
     .sp-main-body {
         max-width: none;
         padding: 24px 20px 72px;
-    }
-    .sp-hero-banner {
-        height: 140px;
     }
     .sp-cards {
         grid-template-columns: repeat(2, 1fr);

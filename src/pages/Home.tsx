@@ -157,9 +157,13 @@ export default function Home() {
             </aside>
 
             <main className="sp-main" id="sp-main" tabIndex={-1}>
-                <div className="sp-hero-banner" aria-hidden="true" />
                 <div className="sp-main-body">
-                <p className="sp-hero-text">Write a few sentences about yourself here.</p>
+                <h2 className="sp-section-title">About Me</h2>
+                <p className="sp-hero-text">
+                    I'm a Systems Engineering student at Simon Fraser University focused on embedded systems and edge AI.
+                    I like building things that run close to the hardware — FPGA logic, computer vision on a webcam,
+                    sensor-driven automation — and turning rough prototypes into systems that actually work.
+                </p>
 
                 <section id="projects" ref={(el) => (refs.current.projects = el)} className="sp-section">
                     <h2 className="sp-section-title">Projects</h2>
