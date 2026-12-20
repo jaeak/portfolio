@@ -17,12 +17,12 @@ export type Skill = { name: string; note: string; icon: ReactNode; group: "Hardw
 export const SKILLS: Skill[] = [
     { name: "C++", group: "Software", note: "Systems programming and Arduino microcontrollers", icon: <CppIcon size={28} /> },
     { name: "Python", group: "Software", note: "OpenCV, MediaPipe and scikit-learn for computer vision", icon: logo("ahdsj0NFrPnSFtBAwBTnE7r7r4.webp", "Python logo", 26, 28) },
-    { name: "Embedded Hardware", group: "Hardware", note: "STM32, I2C sensors and servo control", icon: <Cpu size={28} color="#fff" strokeWidth={2} aria-hidden="true" /> },
+    { name: "Embedded Hardware", group: "Hardware", note: "STM32, I2C sensors and servo control", icon: <Cpu size={28} color="currentColor" strokeWidth={2} aria-hidden="true" /> },
     { name: "Linux", group: "Tools", note: "Command line, SSH and setup on Raspberry Pi and Jetson", icon: logo("q4AqU0bKH4jaWDkJkWjCJZb1x2M.png", "Linux logo", 24, 28) },
     { name: "Quartus", group: "Tools", note: "FPGA synthesis and pin planning on the DE10-Standard", icon: logo("kdncIVVGNukbvOUa8IfrVK7c.png", "Quartus logo") },
     { name: "SolidWorks", group: "Tools", note: "Mechanical CAD: parts and assemblies", icon: logo("3UrKiDkBtJ2HIdUevT1MXskdNr0.svg", "SolidWorks logo") },
     { name: "VHDL", group: "Hardware", note: "Digital logic for FPGAs: state machines and counters", icon: logo("Ve40b0SuFKPtugQiPzsqWsmouRs.svg", "VHDL logo") },
-    { name: "Git & GitHub", group: "Tools", note: "Version control and team repos for group and hackathon projects", icon: <GitHubIcon size={28} color="#fff" /> },
+    { name: "Git & GitHub", group: "Tools", note: "Version control and team repos for group and hackathon projects", icon: <GitHubIcon size={28} color="currentColor" /> },
 ]
 
 export type Experience = { slug: string; role: string; org: string; description: string; logo: string; points?: string[]; awards?: string }

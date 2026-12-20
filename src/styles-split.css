@@ -41,10 +41,6 @@
 
 /* ---------- top header ---------- */
 
-.sp-header {
-    border-bottom: 1px solid var(--sp-border);
-}
-
 .sp-banner {
     height: 240px;
     background: #eef0f3;
@@ -66,10 +62,10 @@
 }
 
 .sp-name {
-    font-size: 1.3rem;
+    font-size: 2.1rem;
     font-weight: 700;
     letter-spacing: -0.01em;
-    margin: 0 0 4px;
+    margin: 0 0 6px;
 }
 
 .sp-role {
@@ -157,8 +153,9 @@
 
 .sp-cards {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-    gap: 16px;
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 760px;
+    gap: 24px;
     align-items: start;
 }
 
@@ -265,8 +262,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 26px;
-    height: 26px;
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
     background: #18181b;
     flex-shrink: 0;
@@ -350,21 +347,17 @@
     align-items: center;
     gap: 12px;
     padding: 0;
-    background: none;
-    border: none;
-    text-align: left;
-    cursor: pointer;
-    font-family: inherit;
-    color: inherit;
+    outline: none;
 }
-.sp-exp-top:hover .sp-exp-role {
+.sp-exp-top:hover .sp-exp-role,
+.sp-exp-top:focus-visible .sp-exp-role {
     color: var(--sp-accent);
 }
 
-/* floats below the row instead of pushing the rows under it down */
+/* slides out below the row on hover/focus instead of pushing the rows under it down */
 .sp-exp-flyout {
     position: absolute;
-    top: calc(100% + 6px);
+    top: calc(100% + 4px);
     left: 48px;
     z-index: 20;
     width: min(380px, calc(100vw - 80px));
@@ -373,6 +366,19 @@
     border-radius: 10px;
     box-shadow: 0 10px 28px rgba(17, 24, 39, 0.12);
     padding: 14px 16px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    pointer-events: none;
+    transition: opacity 0.18s var(--sp-ease), transform 0.18s var(--sp-ease), visibility 0s linear 0.18s;
+}
+.sp-exp:hover .sp-exp-flyout,
+.sp-exp:focus-within .sp-exp-flyout {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+    transition: opacity 0.18s var(--sp-ease), transform 0.18s var(--sp-ease);
 }
 
 .sp-exp-logo {
@@ -445,12 +451,6 @@
 
 /* ---------- about & stack ---------- */
 
-.sp-about-lead {
-    font-size: 1.05rem;
-    font-weight: 600;
-    margin: 0 0 10px;
-}
-
 .sp-about-body {
     font-size: 0.92rem;
     color: var(--sp-muted);
@@ -458,29 +458,13 @@
     max-width: 56ch;
 }
 
-.sp-skill-groups {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-    margin: 32px 0;
-}
-
-.sp-skill-group-title {
-    font-size: 0.78rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--sp-muted);
-    margin: 0 0 12px;
-}
-
-.sp-skills {
+.sp-skill-grid {
     list-style: none;
     margin: 0;
     padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px 24px;
 }
 
 .sp-skill {
@@ -491,7 +475,6 @@
 
 .sp-skill-icon {
     flex-shrink: 0;
-    filter: grayscale(1) contrast(0.8);
 }
 
 .sp-skill-name {
@@ -527,9 +510,10 @@
         padding: 36px 20px 72px;
     }
     .sp-cards {
-        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
     }
-    .sp-skill-groups {
+    .sp-skill-grid {
         grid-template-columns: 1fr;
     }
     .sp-exp-flyout {

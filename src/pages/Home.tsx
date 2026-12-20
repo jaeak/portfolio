@@ -14,8 +14,6 @@ const SECTIONS = [
     ["about", "About & Stack"],
 ] as const
 
-const SKILL_GROUPS = ["Hardware", "Software", "Tools"] as const
-
 // one project card: collapsed by default, expands in place to the full write-up
 function ProjectRow({ p, open, onToggle }: { p: (typeof projects)[number]; open: boolean; onToggle: () => void }) {
     return (
@@ -35,7 +33,7 @@ function ProjectRow({ p, open, onToggle }: { p: (typeof projects)[number]; open:
                                     aria-label={`${p.title} on GitHub`}
                                     onClick={(e) => e.stopPropagation()}
                                 >
-                                    <GitHubIcon size={13} color="#fff" />
+                                    <GitHubIcon size={15} color="#fff" />
                                 </a>
                             )}
                             <ChevronDown size={16} strokeWidth={2} className="sp-chevron" aria-hidden="true" />
@@ -62,38 +60,33 @@ function ProjectRow({ p, open, onToggle }: { p: (typeof projects)[number]; open:
     )
 }
 
-// a role's bullet points stay hidden until clicked, then fly out in a floating panel
+// a role's bullet points stay hidden and slide out on hover (or keyboard focus),
 // anchored under the row instead of pushing the rows below it down
-function ExpRow({ e, open, onToggle, rowRef }: { e: Experience; open: boolean; onToggle: () => void; rowRef: (el: HTMLElement | null) => void }) {
+function ExpRow({ e }: { e: Experience }) {
     const bullets = [e.description, ...(e.points ?? [])]
     return (
-        <article className="sp-exp" ref={rowRef}>
-            <button type="button" className="sp-exp-top" aria-expanded={open} onClick={onToggle}>
+        <article className="sp-exp">
+            <div className="sp-exp-top" tabIndex={0}>
                 {e.logo && <img className="sp-exp-logo" src={e.logo} alt="" width={36} height={36} loading="lazy" />}
                 <h3 className="sp-exp-role">{e.role}</h3>
                 <span className="sp-exp-org">{e.org}</span>
-                <ChevronDown size={16} strokeWidth={2} className={"sp-chevron" + (open ? " open" : "")} aria-hidden="true" />
-            </button>
-            {open && (
-                <div className="sp-exp-flyout" role="group" aria-label={`${e.role} details`}>
-                    <ul className="sp-exp-points">
-                        {bullets.map((pt) => (
-                            <li key={pt}>{pt}</li>
-                        ))}
-                    </ul>
-                    {e.awards && <p className="sp-specs">{e.awards}</p>}
-                </div>
-            )}
+            </div>
+            <div className="sp-exp-flyout" role="group" aria-label={`${e.role} details`}>
+                <ul className="sp-exp-points">
+                    {bullets.map((pt) => (
+                        <li key={pt}>{pt}</li>
+                    ))}
+                </ul>
+                {e.awards && <p className="sp-specs">{e.awards}</p>}
+            </div>
         </article>
     )
 }
 
 export default function Home() {
     const [open, setOpen] = useState<Set<string>>(new Set())
-    const [openExp, setOpenExp] = useState<string | null>(null)
     const [active, setActive] = useState<string>("projects")
     const refs = useRef<Record<string, HTMLElement | null>>({})
-    const expRefs = useRef<Record<string, HTMLElement | null>>({})
 
     const toggle = (slug: string) =>
         setOpen((prev) => {
@@ -101,22 +94,6 @@ export default function Home() {
             next.has(slug) ? next.delete(slug) : next.add(slug)
             return next
         })
-
-    // closes the open experience flyout on an outside click or Escape
-    useEffect(() => {
-        if (!openExp) return
-        const onDocClick = (e: MouseEvent) => {
-            const node = expRefs.current[openExp]
-            if (node && !node.contains(e.target as Node)) setOpenExp(null)
-        }
-        const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpenExp(null)
-        document.addEventListener("mousedown", onDocClick)
-        document.addEventListener("keydown", onKey)
-        return () => {
-            document.removeEventListener("mousedown", onDocClick)
-            document.removeEventListener("keydown", onKey)
-        }
-    }, [openExp])
 
     useEffect(() => {
         const io = new IntersectionObserver(
@@ -193,39 +170,27 @@ export default function Home() {
                 <section id="experience" ref={(el) => (refs.current.experience = el)} className="sp-section">
                     <h2 className="sp-section-title">Experience</h2>
                     <div className="sp-exp-list">
-                        <ExpRow e={racerbot} open={openExp === racerbot.slug} onToggle={() => setOpenExp((v) => (v === racerbot.slug ? null : racerbot.slug))} rowRef={(el) => (expRefs.current[racerbot.slug] = el)} />
-                        <ExpRow e={scouts} open={openExp === scouts.slug} onToggle={() => setOpenExp((v) => (v === scouts.slug ? null : scouts.slug))} rowRef={(el) => (expRefs.current[scouts.slug] = el)} />
+                        <ExpRow e={racerbot} />
+                        <ExpRow e={scouts} />
                         {MORE_EXPERIENCE.map((e) => (
-                            <ExpRow key={e.slug} e={e} open={openExp === e.slug} onToggle={() => setOpenExp((v) => (v === e.slug ? null : e.slug))} rowRef={(el) => (expRefs.current[e.slug] = el)} />
+                            <ExpRow key={e.slug} e={e} />
                         ))}
                     </div>
                 </section>
 
                 <section id="about" ref={(el) => (refs.current.about = el)} className="sp-section">
                     <h2 className="sp-section-title">About &amp; Stack</h2>
-                    <p className="sp-about-lead">Turning ideas into working systems</p>
-                    <p className="sp-about-body">
-                        I’m a second-year Systems Engineering student at Simon Fraser University. I build embedded systems and the machine learning that runs on
-                        them.
-                    </p>
-                    <div className="sp-skill-groups">
-                        {SKILL_GROUPS.map((group) => (
-                            <div key={group}>
-                                <h3 className="sp-skill-group-title">{group}</h3>
-                                <ul className="sp-skills">
-                                    {SKILLS.filter((s) => s.group === group).map((s) => (
-                                        <li key={s.name} className="sp-skill">
-                                            <span className="sp-skill-icon">{s.icon}</span>
-                                            <span>
-                                                <span className="sp-skill-name">{s.name}</span>
-                                                <span className="sp-specs">{s.note}</span>
-                                            </span>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
+                    <ul className="sp-skill-grid">
+                        {SKILLS.map((s) => (
+                            <li key={s.name} className="sp-skill">
+                                <span className="sp-skill-icon">{s.icon}</span>
+                                <span>
+                                    <span className="sp-skill-name">{s.name}</span>
+                                    <span className="sp-specs">{s.note}</span>
+                                </span>
+                            </li>
                         ))}
-                    </div>
+                    </ul>
                     <p className="sp-about-body sp-contact-line">
                         Looking for co-op/internship opportunities — reach me at{" "}
                         <button type="button" className="sp-inline-link" onClick={copyEmail}>
