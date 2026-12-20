@@ -33,7 +33,7 @@ function ProjectRow({ p, open, onToggle }: { p: (typeof projects)[number]; open:
                                     aria-label={`${p.title} on GitHub`}
                                     onClick={(e) => e.stopPropagation()}
                                 >
-                                    <GitHubIcon size={18} color="#fff" />
+                                    <GitHubIcon size={20} color="#fff" />
                                 </a>
                             )}
                             <ChevronDown size={16} strokeWidth={2} className="sp-chevron" aria-hidden="true" />
