@@ -60,8 +60,8 @@ function ProjectRow({ p, open, onToggle }: { p: (typeof projects)[number]; open:
     )
 }
 
-// a role's bullet points stay hidden and slide out on hover (or keyboard focus),
-// anchored under the row instead of pushing the rows below it down
+// a role's bullet points stay hidden until hover (or keyboard focus), then expand
+// inline and push the rows below it down, instead of floating over them
 function ExpRow({ e }: { e: Experience }) {
     const bullets = [e.description, ...(e.points ?? [])]
     return (
@@ -72,12 +72,14 @@ function ExpRow({ e }: { e: Experience }) {
                 <span className="sp-exp-org">{e.org}</span>
             </div>
             <div className="sp-exp-flyout" role="group" aria-label={`${e.role} details`}>
-                <ul className="sp-exp-points">
-                    {bullets.map((pt) => (
-                        <li key={pt}>{pt}</li>
-                    ))}
-                </ul>
-                {e.awards && <p className="sp-specs">{e.awards}</p>}
+                <div className="sp-exp-flyout-inner">
+                    <ul className="sp-exp-points">
+                        {bullets.map((pt) => (
+                            <li key={pt}>{pt}</li>
+                        ))}
+                    </ul>
+                    {e.awards && <p className="sp-specs">{e.awards}</p>}
+                </div>
             </div>
         </article>
     )
