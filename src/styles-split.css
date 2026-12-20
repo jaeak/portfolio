@@ -382,8 +382,22 @@
 .sp-exp-flyout-inner {
     overflow: hidden;
 }
-.sp-exp-flyout-inner > * {
+.sp-exp-flyout-body {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
     padding: 8px 0 4px 48px;
+}
+.sp-exp-flyout-text {
+    flex: 1;
+    min-width: 0;
+}
+.sp-exp-photo {
+    width: 96px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0;
 }
 
 .sp-exp-logo {
