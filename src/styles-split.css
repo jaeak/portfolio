@@ -218,7 +218,7 @@
 .sp-card-banner {
     display: block;
     width: 100%;
-    flex: 1;
+    flex: 0 0 55%;
     min-height: 0;
     object-fit: cover;
 }
@@ -229,7 +229,8 @@
 }
 
 .sp-card-text {
-    flex-shrink: 0;
+    flex: 1;
+    min-height: 0;
     padding: 12px 16px 14px;
 }
 
