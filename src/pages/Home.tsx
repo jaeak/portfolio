@@ -61,22 +61,20 @@ function ProjectRow({ p, open, onToggle }: { p: (typeof projects)[number]; open:
 }
 
 function ExpRow({ e }: { e: Experience }) {
+    const bullets = [e.description, ...(e.points ?? [])]
     return (
         <article className="sp-exp">
-            {e.logo && <img className="sp-exp-logo" src={e.logo} alt="" width={40} height={40} loading="lazy" />}
-            <div>
+            <div className="sp-exp-top">
+                {e.logo && <img className="sp-exp-logo" src={e.logo} alt="" width={36} height={36} loading="lazy" />}
                 <h3 className="sp-exp-role">{e.role}</h3>
-                <p className="sp-exp-org">{e.org}</p>
-                <p className="sp-exp-desc">{e.description}</p>
-                {e.points && (
-                    <ul className="sp-exp-points">
-                        {e.points.map((pt) => (
-                            <li key={pt}>{pt}</li>
-                        ))}
-                    </ul>
-                )}
-                {e.awards && <p className="sp-specs">{e.awards}</p>}
+                <span className="sp-exp-org">{e.org}</span>
             </div>
+            <ul className="sp-exp-points">
+                {bullets.map((pt) => (
+                    <li key={pt}>{pt}</li>
+                ))}
+            </ul>
+            {e.awards && <p className="sp-specs sp-exp-awards">{e.awards}</p>}
         </article>
     )
 }
@@ -130,6 +128,20 @@ export default function Home() {
                             <br />
                             Embedded Systems &amp; Edge AI
                         </p>
+                        <div className="sp-header-links">
+                            <a className="sp-gh-circle" href={GITHUB} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                                <GitHubIcon size={20} color="#fff" />
+                            </a>
+                            <a className="sp-link" href={LINKEDIN} target="_blank" rel="noopener noreferrer">
+                                <LinkedInIcon size={16} color="currentColor" /> LinkedIn
+                            </a>
+                            <button type="button" className="sp-link" onClick={copyEmail} title="Copy email address">
+                                <Mail size={16} strokeWidth={2} aria-hidden="true" /> {EMAIL}
+                            </button>
+                            <a className="sp-link" href={RESUME} target="_blank" rel="noopener noreferrer">
+                                <FileText size={16} strokeWidth={2} aria-hidden="true" /> Resume
+                            </a>
+                        </div>
                     </div>
                     <nav className="sp-nav" aria-label="Sections">
                         {SECTIONS.map(([id, label]) => (
@@ -138,20 +150,6 @@ export default function Home() {
                             </a>
                         ))}
                     </nav>
-                    <div className="sp-header-links">
-                        <a className="sp-link" href={GITHUB} target="_blank" rel="noopener noreferrer">
-                            <GitHubIcon size={16} color="currentColor" /> GitHub
-                        </a>
-                        <a className="sp-link" href={LINKEDIN} target="_blank" rel="noopener noreferrer">
-                            <LinkedInIcon size={16} color="currentColor" /> LinkedIn
-                        </a>
-                        <button type="button" className="sp-link" onClick={copyEmail} title="Copy email address">
-                            <Mail size={16} strokeWidth={2} aria-hidden="true" /> {EMAIL}
-                        </button>
-                        <a className="sp-link" href={RESUME} target="_blank" rel="noopener noreferrer">
-                            <FileText size={16} strokeWidth={2} aria-hidden="true" /> Resume
-                        </a>
-                    </div>
                 </div>
             </header>
 

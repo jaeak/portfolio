@@ -56,9 +56,9 @@
     margin: 0 auto;
     padding: 24px 32px;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     flex-wrap: wrap;
-    gap: 24px 40px;
+    gap: 16px 40px;
 }
 
 .sp-header-id {
@@ -76,11 +76,13 @@
     font-size: 0.86rem;
     color: var(--sp-muted);
     line-height: 1.4;
+    margin: 0 0 14px;
 }
 
 .sp-nav {
     display: flex;
     gap: 4px;
+    padding-top: 4px;
 }
 
 .sp-nav-link {
@@ -124,6 +126,21 @@
 }
 .sp-link:hover {
     color: var(--sp-accent);
+}
+
+.sp-gh-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #18181b;
+    flex-shrink: 0;
+    transition: background 0.15s var(--sp-ease);
+}
+.sp-gh-circle:hover {
+    background: var(--sp-accent);
 }
 
 /* ---------- main column ---------- */
@@ -189,7 +206,7 @@
 .sp-card-banner {
     display: block;
     width: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 1 / 1;
     object-fit: cover;
     border-radius: 10px 10px 0 0;
     margin-bottom: 12px;
@@ -306,48 +323,57 @@
 .sp-exp-list {
     display: flex;
     flex-direction: column;
-    gap: 20px;
 }
 
 .sp-exp {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--sp-border);
+}
+.sp-exp:first-child {
+    padding-top: 0;
+}
+.sp-exp:last-child {
+    border-bottom: none;
+}
+
+.sp-exp-top {
     display: flex;
-    gap: 16px;
-    padding: 18px;
-    border: 1px solid var(--sp-border);
-    border-radius: 10px;
-    background: var(--sp-surface);
+    align-items: center;
+    gap: 12px;
 }
 
 .sp-exp-logo {
-    border-radius: 6px;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
     object-fit: contain;
+    background: var(--sp-surface);
+    border: 1px solid var(--sp-border);
     flex-shrink: 0;
 }
 
 .sp-exp-role {
     font-size: 0.95rem;
     font-weight: 600;
-    margin: 0 0 2px;
+    margin: 0;
 }
 
 .sp-exp-org {
-    font-size: 0.82rem;
+    font-size: 0.86rem;
     color: var(--sp-muted);
-    margin: 0 0 8px;
-}
-
-.sp-exp-desc {
-    font-size: 0.88rem;
-    margin: 0 0 8px;
-    line-height: 1.5;
 }
 
 .sp-exp-points {
-    margin: 0 0 8px;
-    padding-left: 18px;
-    font-size: 0.86rem;
-    line-height: 1.5;
+    margin: 8px 0 0;
+    padding-left: 48px;
+    font-size: 0.84rem;
+    line-height: 1.6;
     color: var(--sp-muted);
+}
+
+.sp-exp-awards {
+    margin: 6px 0 0;
+    padding-left: 48px;
 }
 
 /* ---------- about & stack ---------- */
