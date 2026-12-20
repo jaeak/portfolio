@@ -88,9 +88,7 @@ function ExpRow({ e }: { e: Experience }) {
 export default function Home() {
     const [open, setOpen] = useState<Set<string>>(new Set())
     const [active, setActive] = useState<string>("projects")
-    const [pastHeader, setPastHeader] = useState(false)
     const refs = useRef<Record<string, HTMLElement | null>>({})
-    const headerEndRef = useRef<HTMLDivElement | null>(null)
 
     const toggle = (slug: string) =>
         setOpen((prev) => {
@@ -113,15 +111,6 @@ export default function Home() {
         return () => io.disconnect()
     }, [])
 
-    // the sticky nav fades in once the header has scrolled past the top of the viewport
-    useEffect(() => {
-        const el = headerEndRef.current
-        if (!el) return
-        const io = new IntersectionObserver((entries) => setPastHeader(!entries[0].isIntersecting))
-        io.observe(el)
-        return () => io.disconnect()
-    }, [])
-
     const scrollTo = (id: string) => (e: React.MouseEvent) => {
         e.preventDefault()
         refs.current[id]?.scrollIntoView({ behavior: "smooth", block: "start" })
@@ -135,42 +124,38 @@ export default function Home() {
             <a className="sp-skip" href="#sp-main">
                 Skip to content
             </a>
-            <header className="sp-header">
+            <aside className="sp-sidebar">
                 <div className="sp-banner" aria-hidden="true" />
-                <div className="sp-header-row">
-                    <div className="sp-header-id">
-                        <h1 className="sp-name">Jack Luk</h1>
-                        <p className="sp-role">
-                            Systems Engineering @ SFU
-                            <br />
-                            Embedded Systems &amp; Edge AI
-                        </p>
-                        <div className="sp-header-links">
-                            <a className="sp-link" href={GITHUB} target="_blank" rel="noopener noreferrer">
-                                <GitHubIcon size={16} color="currentColor" /> GitHub
-                            </a>
-                            <a className="sp-link" href={LINKEDIN} target="_blank" rel="noopener noreferrer">
-                                <LinkedInIcon size={16} color="currentColor" /> LinkedIn
-                            </a>
-                            <button type="button" className="sp-link" onClick={copyEmail} title="Copy email address">
-                                <Mail size={16} strokeWidth={2} aria-hidden="true" /> {EMAIL}
-                            </button>
-                            <a className="sp-link" href={RESUME} target="_blank" rel="noopener noreferrer">
-                                <FileText size={16} strokeWidth={2} aria-hidden="true" /> Resume
-                            </a>
-                        </div>
+                <div className="sp-sidebar-id">
+                    <h1 className="sp-name">Jack Luk</h1>
+                    <p className="sp-role">
+                        Systems Engineering @ SFU
+                        <br />
+                        Embedded Systems &amp; Edge AI
+                    </p>
+                    <div className="sp-header-links">
+                        <a className="sp-link" href={GITHUB} target="_blank" rel="noopener noreferrer">
+                            <GitHubIcon size={16} color="currentColor" /> GitHub
+                        </a>
+                        <a className="sp-link" href={LINKEDIN} target="_blank" rel="noopener noreferrer">
+                            <LinkedInIcon size={16} color="currentColor" /> LinkedIn
+                        </a>
+                        <button type="button" className="sp-link" onClick={copyEmail} title="Copy email address">
+                            <Mail size={16} strokeWidth={2} aria-hidden="true" /> {EMAIL}
+                        </button>
+                        <a className="sp-link" href={RESUME} target="_blank" rel="noopener noreferrer">
+                            <FileText size={16} strokeWidth={2} aria-hidden="true" /> Resume
+                        </a>
                     </div>
                 </div>
-            </header>
-            <div ref={headerEndRef} aria-hidden="true" />
-
-            <nav className={"sp-sticky-nav" + (pastHeader ? " visible" : "")} aria-label="Sections">
-                {SECTIONS.map(([id, label]) => (
-                    <a key={id} href={`#${id}`} className={"sp-nav-link" + (active === id ? " active" : "")} onClick={scrollTo(id)}>
-                        {label}
-                    </a>
-                ))}
-            </nav>
+                <nav className="sp-side-nav" aria-label="Sections">
+                    {SECTIONS.map(([id, label]) => (
+                        <a key={id} href={`#${id}`} className={"sp-nav-link" + (active === id ? " active" : "")} onClick={scrollTo(id)}>
+                            {label}
+                        </a>
+                    ))}
+                </nav>
+            </aside>
 
             <main className="sp-main" id="sp-main" tabIndex={-1}>
                 <section id="projects" ref={(el) => (refs.current.projects = el)} className="sp-section">
