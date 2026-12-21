@@ -14,7 +14,7 @@ const TW = 96,
 const tag = () => `#${100 + Math.floor(Math.random() * 200)} ${(0.5 + Math.random() * 0.45).toFixed(2)}`
 
 // Mountain banner styled as a magazine cover: broken-90s-TV look (smear, rolling band, static), detection boxes chase the cursor
-export default function PhotoBanner() {
+export default function PhotoBanner({ children }: { children?: React.ReactNode }) {
     const fig = useRef<HTMLElement>(null)
     const tracker = useRef<HTMLDivElement>(null)
     const label = useRef<HTMLSpanElement>(null)
@@ -74,7 +74,7 @@ export default function PhotoBanner() {
 
     return (
         <figure className="sp-banner" ref={fig} aria-hidden="true" onPointerEnter={enter} onPointerMove={move} onPointerLeave={leave}>
-            <svg width="0" height="0" style={{ position: "absolute" }}>
+            <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
                 {/* horizontal-only smear (G pinned to 0.5) + red/blue channels pulled apart */}
                 <filter id="sp-glitch" x="-3%" y="0" width="106%" height="100%" colorInterpolationFilters="sRGB">
                     <feTurbulence type="fractalNoise" baseFrequency="0.003 0.08" numOctaves={2} seed={5} result="n">
@@ -92,19 +92,19 @@ export default function PhotoBanner() {
                 </filter>
             </svg>
             <img src="/photos/garibaldi-lake.jpg" alt="" />
-            <div className="sp-static" />
-            <div className="sp-track" ref={tracker} style={{ width: TW, height: TH }}>
+            <div className="sp-static" aria-hidden="true" />
+            <div className="sp-track" aria-hidden="true" ref={tracker} style={{ width: TW, height: TH }}>
                 <span ref={label}>#101 0.62</span>
             </div>
             {boxes.map((b) => (
-                <div key={b.id} className="sp-det" style={{ left: b.x, top: b.y, width: b.w, height: b.h }}>
+                <div key={b.id} className="sp-det" aria-hidden="true" style={{ left: b.x, top: b.y, width: b.w, height: b.h }}>
                     <span>{b.tag}</span>
                 </div>
             ))}
             {/* magazine-cover furniture: cover lines, spine text, barcode */}
-            <span className="sp-plain-name">JACK LUK</span>
+            <h1 className="sp-plain-name">Jack Luk</h1>
             <div className="sp-cover">
-                <span className="sp-cover-vol">Vol. 02</span>
+                <span className="sp-cover-vol">Systems Engineering</span>
                 <span className="sp-cover-lines">
                     Embedded
                     <br />
@@ -113,8 +113,9 @@ export default function PhotoBanner() {
                     <em>&amp; Edge AI</em>
                 </span>
                 <span className="sp-cover-spine">Simon Fraser University</span>
-                <span className="sp-cover-code" />
+                <span className="sp-cover-code" aria-hidden="true" />
             </div>
+            {children}
             <figcaption>Garibaldi Lake, B.C.</figcaption>
         </figure>
     )

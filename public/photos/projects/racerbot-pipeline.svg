@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" xmlns:c2pa="http://c2pa.org/manifest">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555"/>
+    </marker>
+    <style>
+      .t{font-family:'Inter',Arial,sans-serif;font-weight:600;font-size:32px;fill:#111;letter-spacing:-0.3px}
+      .h{font-family:'Inter',Arial,sans-serif;font-weight:600;font-size:23px;fill:#111}
+      .b{font-family:'Inter',Arial,sans-serif;font-weight:400;font-size:18px;fill:#555}
+      .s{font-family:'Inter',Arial,sans-serif;font-weight:500;font-size:15px;fill:#8a8a8a;letter-spacing:1.2px}
+      .m{font-family:'DejaVu Sans Mono',Consolas,monospace;font-size:16px;fill:#555}
+      .box{fill:#fff;stroke:#d6d6d6;stroke-width:2}
+      .key{fill:#fff;stroke:#111;stroke-width:2.5}
+      .ln{stroke:#555;stroke-width:2.5;fill:none}
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="#fafafa"/>
+  <text class="t" x="80" y="90">Racerbot Vision: perception pipeline on the Jetson Orin Nano</text>
+  <text class="s" x="80" y="125">ROS 2 JAZZY · ONE CODEBASE FOR BOTH CARS · RUNS ALONGSIDE THE RACING STACK</text>
+
+  <!-- cameras -->
+  <rect class="box" x="80" y="200" width="300" height="150" rx="6"/>
+  <text class="h" x="105" y="245">Car 1 webcam</text>
+  <text class="b" x="105" y="282">Logitech C922</text>
+  <text class="b" x="105" y="312">colour image</text>
+
+  <rect class="box" x="80" y="400" width="300" height="180" rx="6"/>
+  <text class="h" x="105" y="445">Car 2 RealSense</text>
+  <text class="b" x="105" y="482">Intel D435i</text>
+  <text class="b" x="105" y="512">colour + depth aligned</text>
+  <text class="b" x="105" y="542">to the colour image</text>
+
+  <rect class="box" x="80" y="630" width="300" height="150" rx="6"/>
+  <text class="h" x="105" y="675">Calibration</text>
+  <text class="b" x="105" y="712">lens intrinsics +</text>
+  <text class="b" x="105" y="742">AprilTag camera pose</text>
+
+  <!-- detect -->
+  <rect class="key" x="490" y="300" width="300" height="190" rx="6"/>
+  <text class="h" x="515" y="345">Detect</text>
+  <text class="b" x="515" y="382">YOLOv8, trained on</text>
+  <text class="b" x="515" y="412">our own car images</text>
+  <text class="b" x="515" y="442">TensorRT FP16 on GPU</text>
+
+  <rect class="box" x="490" y="560" width="300" height="130" rx="6"/>
+  <text class="h" x="515" y="605">Barriers</text>
+  <text class="b" x="515" y="642">orange / yellow HSV mask</text>
+
+  <!-- range -->
+  <rect class="key" x="900" y="300" width="300" height="190" rx="6"/>
+  <text class="h" x="925" y="345">Range</text>
+  <text class="b" x="925" y="382">1. depth (car 2)</text>
+  <text class="b" x="925" y="412">2. floor projection</text>
+  <text class="b" x="925" y="442">3. box width</text>
+
+  <!-- track -->
+  <rect class="key" x="1250" y="300" width="270" height="190" rx="6"/>
+  <text class="h" x="1275" y="345">Track</text>
+  <text class="b" x="1275" y="382">speed from 0.5 s fit</text>
+  <text class="b" x="1275" y="412">1 s predicted path</text>
+  <text class="b" x="1275" y="442">track IDs</text>
+
+  <!-- output -->
+  <rect class="box" x="1050" y="620" width="470" height="160" rx="6"/>
+  <text class="h" x="1075" y="665">ROS 2 topics</text>
+  <text class="m" x="1075" y="702">/perception/yolo/detections</text>
+  <text class="m" x="1075" y="732">/perception/yolo/debug_image</text>
+
+  <!-- arrows -->
+  <path class="ln" d="M380 275 H435 V380 H488" marker-end="url(#a)"/>
+  <path class="ln" d="M380 470 H435 V410 H488" marker-end="url(#a)"/>
+  <path class="ln" d="M380 520 H860 V440 H898" marker-end="url(#a)"/>
+  <path class="ln" d="M380 705 H860 V470 H898" marker-end="url(#a)"/>
+  <path class="ln" d="M435 470 V625 H488" marker-end="url(#a)"/>
+  <path class="ln" d="M790 395 H898" marker-end="url(#a)"/>
+  <path class="ln" d="M1200 395 H1248" marker-end="url(#a)"/>
+  <path class="ln" d="M1385 490 V618" marker-end="url(#a)"/>
+  <path class="ln" d="M790 625 H940 V700 H1048" marker-end="url(#a)"/>
+</svg>

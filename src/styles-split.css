@@ -43,45 +43,11 @@
     top: 12px;
 }
 
-/* ---------- sidebar ---------- */
+/* ---------- links ---------- */
 
-.sp-sidebar {
-    position: sticky;
-    top: 0;
-    width: 280px;
-    flex-shrink: 0;
-    height: 100vh;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    border-right: 1px solid var(--sp-border);
-}
 
-.sp-sidebar-id {
-    padding: 60px 24px 24px;
-}
 
-.sp-name {
-    font-family: var(--sp-serif);
-    font-size: 2.5rem;
-    font-weight: 700;
-    color: var(--sp-accent);
-    line-height: 0.95;
-    letter-spacing: -0.01em;
-    word-spacing: 0.12em;
-    margin: 0 0 16px;
-}
 
-.sp-role {
-    font-family: "Libre Caslon Text", Georgia, serif; /* text-size serif: stays legible this small */
-    font-size: 0.66rem;
-    font-weight: 400;
-    text-transform: uppercase;
-    letter-spacing: 0.16em;
-    color: var(--sp-muted);
-    line-height: 1.8;
-    margin: 0;
-}
 
 /* section nav: a thin sticky bar across the top of the main column */
 .sp-top-nav {
@@ -90,7 +56,7 @@
     z-index: 50;
     display: flex;
     gap: 36px;
-    padding: 30px 48px 22px;
+    padding: 30px max(48px, calc((100% - 1004px) / 2)) 22px;
     background: var(--sp-bg);
 }
 .sp-section {
@@ -131,13 +97,6 @@
     width: 100%;
 }
 
-.sp-header-links {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 36px 24px 24px;
-}
 
 .sp-link {
     display: inline-flex;
@@ -157,6 +116,30 @@
     color: var(--sp-accent);
 }
 
+/* version 1: links sit in the banner's top-right corner, styled like the cover text */
+.sp-banner-links {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    z-index: 3;
+    display: flex;
+    gap: 20px;
+}
+.sp-banner-links .sp-link {
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.85);
+}
+.sp-banner-links .sp-link svg {
+    width: 12px;
+    height: 12px;
+}
+.sp-banner-links .sp-link:hover {
+    color: #fff;
+}
+
 
 /* ---------- main column ---------- */
 
@@ -171,14 +154,15 @@
 .sp-banner {
     position: relative;
     height: 340px;
+    width: calc(100% - 96px);
     max-width: 1004px; /* lines up with the text column below */
     container-type: inline-size;
-    margin: 8px 48px 0;
+    margin: 8px auto 0;
     overflow: hidden;
     background: #111;
 }
 
-.sp-banner img {
+.sp-banner > img {
     display: block;
     width: 100%;
     height: 100%;
@@ -300,6 +284,8 @@
 
 /* small plain name in the middle of the banner */
 .sp-plain-name {
+    margin: 0;
+    text-transform: uppercase;
     position: absolute;
     inset: 0;
     z-index: 2;
@@ -349,6 +335,18 @@
     font-style: normal;
 }
 
+.sp-cover-code {
+    position: absolute;
+    right: 28px;
+    bottom: 46px;
+    width: 46px;
+    height: 22px;
+    background:
+        repeating-linear-gradient(90deg, #111 0 1px, transparent 1px 3px, #111 3px 5px, transparent 5px 6px, #111 6px 7px, transparent 7px 10px),
+        #fff;
+    box-shadow: 0 0 0 3px #fff;
+}
+
 .sp-cover-spine {
     position: absolute;
     right: 10px;
@@ -362,18 +360,6 @@
     text-transform: uppercase;
     white-space: nowrap;
     opacity: 0.85;
-}
-
-.sp-cover-code {
-    position: absolute;
-    right: 28px;
-    bottom: 46px;
-    width: 46px;
-    height: 22px;
-    background:
-        repeating-linear-gradient(90deg, #111 0 1px, transparent 1px 3px, #111 3px 5px, transparent 5px 6px, #111 6px 7px, transparent 7px 10px),
-        #fff;
-    box-shadow: 0 0 0 3px #fff;
 }
 
 .sp-banner figcaption {
@@ -390,50 +376,45 @@
 }
 
 .sp-main-body {
+    width: 100%;
     max-width: 1100px;
-    padding: 60px 48px 96px;
-}
-
-.sp-hero-text {
-    font-size: 0.98rem;
-    line-height: 1.6;
-    color: var(--sp-text);
-    max-width: 70ch;
-    margin: 0 0 8px;
-}
-
-.sp-hero-text:last-of-type {
-    margin-bottom: 56px;
+    margin: 0 auto;
+    padding: 60px 48px 64px;
 }
 
 .sp-section {
-    margin-bottom: 64px;
-    scroll-margin-top: 24px;
+    margin-bottom: 56px;
+}
+.sp-section:last-of-type {
+    margin-bottom: 0;
 }
 
-.sp-main-body {
-    counter-reset: sp-sec;
+
+
+.sp-kicker {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 10px;
+    margin-bottom: 18px;
+    font-family: var(--sp-sans);
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--sp-muted);
+}
+.sp-kicker span:first-child {
+    color: var(--sp-accent);
 }
 
 .sp-section-title {
     font-family: var(--sp-serif);
-    font-size: 2.1rem;
+    font-size: 1.7rem;
     font-weight: 700;
     line-height: 1;
     letter-spacing: -0.01em;
     word-spacing: 0.12em;
     margin: 0 0 28px;
-}
-.sp-section-title::before {
-    counter-increment: sp-sec;
-    content: counter(sp-sec, decimal-leading-zero);
-    display: block;
-    margin-bottom: 10px;
-    font-family: var(--sp-sans);
-    font-size: 0.66rem;
-    font-weight: 500;
-    letter-spacing: 0.2em;
-    color: var(--sp-accent);
 }
 
 .sp-specs {
@@ -447,28 +428,31 @@
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
-    align-items: start;
+}
+/* the looping copy is only for the phone carousel */
+.sp-card.sp-card-dup {
+    display: none;
 }
 
 .sp-card {
     display: flex;
     flex-direction: column;
-    aspect-ratio: 1 / 1;
     overflow: hidden;
     border: 1px solid var(--sp-border);
     border-radius: 0;
     background: var(--sp-surface);
-    transition: border-color 0.3s var(--sp-ease);
+    /* transform and shadow only: nothing that reflows, so hover stays smooth */
+    transition: border-color 0.45s var(--sp-ease), transform 0.55s var(--sp-ease), box-shadow 0.55s var(--sp-ease);
 }
 .sp-card:hover {
     border-color: var(--sp-accent);
-}
-.sp-card.open {
-    aspect-ratio: auto;
-    border-color: var(--sp-accent);
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px -18px rgba(0, 0, 0, 0.45);
 }
 
 .sp-card-head {
+    position: relative;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
     flex: 1;
@@ -483,34 +467,67 @@
     color: inherit;
 }
 
+.sp-modal-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+}
+
+/* diagonal ribbon wrapped round the top-right corner, marking just-for-fun projects */
+.sp-ribbon {
+    position: absolute;
+    top: 16px;
+    right: -34px;
+    z-index: 1;
+    width: 130px;
+    padding: 5px 0;
+    transform: rotate(45deg);
+    background: var(--sp-accent);
+    color: #fff;
+    text-align: center;
+    font-size: 0.56rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+    pointer-events: none;
+}
+
 .sp-card-banner {
     display: block;
     width: 100%;
-    flex: 0 0 50%;
-    min-height: 0;
+    aspect-ratio: 2 / 1;
     object-fit: cover;
     filter: saturate(0.7);
-    transition: filter 0.6s var(--sp-ease);
+    transition: filter 0.7s var(--sp-ease), transform 0.9s var(--sp-ease);
 }
-.sp-card:hover .sp-card-banner,
-.sp-card.open .sp-card-banner {
-    filter: none;
+.sp-card-media {
+    display: block;
+    overflow: hidden; /* clips the zoom so it never covers the text */
 }
-.sp-card.open .sp-card-banner {
-    flex: none;
-    aspect-ratio: 21 / 9;
-    max-height: 280px;
+.sp-card:hover .sp-card-banner {
+    filter: saturate(1);
+    transform: scale(1.045);
+}
+@media (prefers-reduced-motion: reduce) {
+    .sp-card,
+    .sp-card-banner {
+        transition: border-color 0.3s, filter 0.3s;
+    }
+    .sp-card:hover,
+    .sp-card:hover .sp-card-banner {
+        transform: none;
+    }
 }
 
 .sp-card-text {
     flex: 1;
-    min-height: 0;
-    padding: 12px 16px 14px;
+    padding: 20px 22px 24px;
 }
 
 .sp-card-row {
     display: flex;
-    align-items: baseline;
+    align-items: flex-start;
     justify-content: space-between;
     gap: 12px;
 }
@@ -521,34 +538,40 @@
     font-weight: 600;
     line-height: 1.15;
     margin: 0;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
 }
 
 .sp-card-summary {
     font-size: 0.84rem;
     color: var(--sp-muted);
-    margin: 4px 0 6px;
-    line-height: 1.4;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-.sp-card.open .sp-card-summary {
-    -webkit-line-clamp: initial;
+    margin: 10px 0 14px;
+    line-height: 1.55;
 }
 
 .sp-card .sp-specs {
     display: block;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    line-height: 1.6;
 }
-.sp-card.open .sp-specs {
-    white-space: normal;
+
+.sp-live-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 16px;
+    padding: 8px 14px;
+    border: 1px solid var(--sp-text);
+    color: var(--sp-text);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s var(--sp-ease), color 0.2s var(--sp-ease), border-color 0.2s var(--sp-ease);
+}
+.sp-live-btn:hover,
+.sp-live-btn:focus-visible {
+    background: var(--sp-accent);
+    border-color: var(--sp-accent);
+    color: #fff;
 }
 
 .sp-card-aside {
@@ -570,29 +593,7 @@
     color: var(--sp-accent);
 }
 
-.sp-chevron {
-    color: var(--sp-muted);
-    transition: transform 0.25s var(--sp-ease);
-}
-.sp-card.open .sp-chevron {
-    transform: rotate(180deg);
-}
 
-/* height-animated without measuring: the 0fr/1fr grid trick keeps this smooth and jump-free */
-.sp-detail-wrap {
-    display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows 0.32s var(--sp-ease);
-}
-.sp-card.open .sp-detail-wrap {
-    grid-template-rows: 1fr;
-}
-.sp-detail-inner {
-    overflow: hidden;
-}
-.sp-card .sp-detail-inner > * {
-    padding: 0 18px 20px;
-}
 
 .sp-spec-table {
     display: grid;
@@ -612,17 +613,143 @@
     margin: 0;
 }
 
-.sp-card .rich {
+.sp-modal .rich {
     font-size: 0.9rem;
     line-height: 1.6;
     color: var(--sp-text);
 }
-.sp-card .rich img {
+.sp-modal .rich img {
     max-width: 100%;
+    border-radius: 0;
 }
-.sp-card .rich h4 {
+.sp-modal .rich code {
+    font-family: var(--sp-mono);
+    font-size: 0.82em;
+    padding: 1px 5px;
+    background: #f2f2f2;
+    white-space: nowrap;
+}
+.sp-modal .rich h4 {
     font-size: 0.95rem;
     margin: 20px 0 8px;
+}
+
+/* ---------- project popup ---------- */
+
+.sp-modal {
+    width: min(1100px, calc(100vw - 48px));
+    height: calc(100vh - 48px);
+    max-width: none;
+    max-height: none;
+    margin: auto;
+    padding: 0;
+    border: none;
+    background: var(--sp-bg);
+    color: var(--sp-text);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+.sp-modal[open] {
+    animation: sp-pop 0.28s var(--sp-ease);
+}
+.sp-modal::backdrop {
+    background: rgba(10, 10, 10, 0.72);
+    animation: sp-fade 0.28s var(--sp-ease);
+}
+@keyframes sp-pop {
+    from { opacity: 0; transform: translateY(16px) scale(0.985); }
+}
+@keyframes sp-fade {
+    from { opacity: 0; }
+}
+html:has(.sp-modal[open]) {
+    overflow: hidden; /* page behind stays put while the popup scrolls */
+}
+.sp-modal-body {
+    position: relative;
+    min-height: 100%;
+}
+.sp-modal-close {
+    position: sticky;
+    top: 16px;
+    float: right;
+    z-index: 2;
+    margin: 16px 16px -56px 0;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: rgba(10, 10, 10, 0.7);
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.15s var(--sp-ease);
+}
+.sp-modal-close:hover {
+    background: var(--sp-accent);
+}
+.sp-modal-banner {
+    display: block;
+    width: 100%;
+    aspect-ratio: 21 / 9;
+    max-height: 46vh;
+    object-fit: cover;
+}
+.sp-modal-text {
+    max-width: 760px;
+    padding: 40px 48px 72px;
+}
+.sp-modal-title {
+    font-family: var(--sp-serif);
+    font-size: 2.1rem;
+    font-weight: 700;
+    line-height: 1.05;
+    margin: 0 0 12px;
+}
+.sp-modal-summary {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--sp-muted);
+    margin: 0 0 16px;
+}
+/* at-a-glance summary: labelled rows an employer can scan first */
+.sp-modal .sp-spec-table {
+    margin: 24px 0 36px;
+    padding: 18px 0;
+    gap: 10px 28px;
+    border-top: 1px solid var(--sp-text);
+    border-bottom: 1px solid var(--sp-border);
+    font-family: var(--sp-sans);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+.sp-modal .sp-spec-table dt {
+    padding-top: 3px;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sp-accent);
+}
+
+@media (max-width: 900px) {
+    .sp-modal {
+        width: 100vw;
+        height: 100dvh;
+    }
+    .sp-modal-text {
+        padding: 28px 20px 56px;
+    }
+    .sp-modal-title {
+        font-size: 1.6rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sp-modal[open],
+    .sp-modal::backdrop {
+        animation: none;
+    }
 }
 
 /* ---------- experience ---------- */
@@ -644,28 +771,49 @@
     gap: 12px;
     padding: 0;
     outline: none;
+    cursor: pointer;
+}
+.sp-exp-top:focus-visible {
+    outline: 2px solid var(--sp-accent);
+    outline-offset: 4px;
 }
 .sp-exp-top:hover .sp-exp-role,
 .sp-exp-top:focus-visible .sp-exp-role {
     color: var(--sp-accent);
 }
 
-/* expands inline on hover/focus, pushing the rows below it down; the 0fr/1fr
+/* expands inline when clicked open, pushing the rows below it down; the 0fr/1fr
    grid trick animates height without measuring content */
 .sp-exp-flyout {
     display: grid;
     grid-template-rows: 0fr;
-    transition: grid-template-rows 0.28s var(--sp-ease);
+    transition: grid-template-rows 0.5s var(--sp-ease);
 }
-.sp-exp:hover .sp-exp-flyout,
-.sp-exp:focus-within .sp-exp-flyout {
+.sp-exp.open .sp-exp-flyout {
     grid-template-rows: 1fr;
 }
 .sp-exp-flyout-inner {
     overflow: hidden;
+    min-height: 0;
 }
 .sp-exp-flyout-inner > * {
     padding: 8px 0 4px 48px;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 0.2s var(--sp-ease), transform 0.5s var(--sp-ease);
+}
+.sp-exp.open .sp-exp-flyout-inner > * {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.35s var(--sp-ease) 0.08s, transform 0.5s var(--sp-ease);
+}
+@media (prefers-reduced-motion: reduce) {
+    .sp-exp-flyout,
+    .sp-exp-flyout-inner > *,
+    .sp-exp.open .sp-exp-flyout-inner > * {
+        transition: none;
+        transform: none;
+    }
 }
 
 .sp-exp-logo {
@@ -680,16 +828,26 @@
     transition: filter 0.4s var(--sp-ease);
 }
 .sp-exp:hover .sp-exp-logo,
-.sp-exp:focus-within .sp-exp-logo {
+.sp-exp.open .sp-exp-logo {
     filter: none;
 }
 
+/* experience reads like a magazine's contents page */
+.sp-exp-num {
+    width: 2.2rem;
+    flex-shrink: 0;
+    font-family: var(--sp-serif);
+    font-size: 1.35rem;
+    font-weight: 400;
+    color: #b5b5b5;
+}
 .sp-exp-role {
-    font-size: 0.95rem;
+    font-size: 0.74rem;
     font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
     margin: 0;
 }
-
 .sp-exp-org {
     font-size: 0.86rem;
     color: var(--sp-muted);
@@ -705,26 +863,64 @@
 .sp-exp-points li + li {
     margin-top: 6px;
 }
+/* drawn dot, so it sits exactly on the list's left edge and lines up with the awards below */
+.sp-exp-points {
+    list-style: none;
+}
+.sp-exp-points li {
+    position: relative;
+}
+.sp-exp-points li::before {
+    content: "";
+    position: absolute;
+    left: -18px;
+    top: 0.68em;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+}
 
 .sp-exp-flyout .sp-specs {
     margin: 10px 0 0;
+    padding-left: 0;
 }
 
 /* ---------- footer ---------- */
 
+/* bookends the banner: a slim dark strip with the same scanlines and cover details */
 .sp-footer {
-    margin-top: -32px;
-    padding-top: 24px;
-    border-top: 1px solid var(--sp-border);
     display: flex;
     align-items: center;
-    gap: 16px;
-    color: var(--sp-muted);
+    gap: 32px;
+    padding: 56px max(48px, calc((100% - 1004px) / 2));
+    color: rgba(255, 255, 255, 0.75);
+    background:
+        repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 3px),
+        #111;
+}
+.sp-footer-name {
+    margin-right: auto;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: #fff;
+}
+.sp-footer-links {
+    display: flex;
+    align-items: center;
+    gap: 18px;
 }
 .sp-footer a,
 .sp-footer button {
     display: inline-flex;
-    color: var(--sp-muted);
+    align-items: center;
+    gap: 7px;
+    font-size: 0.66rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: inherit;
     background: none;
     border: none;
     padding: 0;
@@ -733,13 +929,11 @@
 }
 .sp-footer a:hover,
 .sp-footer button:hover {
-    color: var(--sp-accent);
+    color: #fff;
 }
-
-.sp-footer-sep {
-    width: 1px;
-    height: 16px;
-    background: var(--sp-border);
+.sp-footer-copy {
+    font-size: 0.6rem;
+    letter-spacing: 0.24em;
 }
 
 /* ---------- about & stack ---------- */
@@ -751,34 +945,169 @@
     max-width: 56ch;
 }
 
-.sp-skill-grid {
-    list-style: none;
+/* Outside: five strips side by side; the hovered one widens (Evan Yan's "Top 4", turned sideways) */
+.op-strips {
+    position: relative;
+    display: flex;
+    height: 300px;
+    gap: 3px;
     margin: 0;
     padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 20px 24px;
+    list-style: none;
+    container-type: inline-size;
 }
-
-.sp-skill {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
+/* one bright band rolls down the whole set, like the banner */
+.op-strips::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -30%;
+    height: 30%;
+    z-index: 2;
+    background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.08) 50%, transparent);
+    animation: sp-roll 9s linear infinite, sp-flicker 4s steps(1) infinite;
+    pointer-events: none;
 }
-
-.sp-skill-icon {
-    flex-shrink: 0;
-    filter: saturate(0.7);
-    transition: filter 0.4s var(--sp-ease);
+.op-strip {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    background: #111;
+    outline: none;
+    transition: flex-grow 0.5s var(--sp-ease);
 }
-.sp-skill:hover .sp-skill-icon {
-    filter: none;
+.op-strip:hover,
+.op-strip:focus-visible {
+    flex-grow: 2.4;
 }
-
-.sp-skill-name {
+/* photo sized to the widest a strip gets, centred, so resizing only reveals more of it */
+.op-strip-media {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: calc(100cqw * 2.4 / 6.4); /* hovered share of the row: 2.4 / (2.4 + 4) */
+    transform: translateX(calc(-50% + var(--shift, 0px)));
+    transition: transform 0.5s var(--sp-ease);
+}
+.op-strip:hover .op-strip-media,
+.op-strip:focus-visible .op-strip-media {
+    transform: translateX(-50%);
+}
+.op-strip-media img {
     display: block;
-    font-size: 0.88rem;
-    font-weight: 500;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.04); /* hide the smear's wrapped edges */
+}
+/* scanlines + darkened edges on each strip */
+.op-strip::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+        repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.14) 0 1px, transparent 1px 3px),
+        radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.45) 100%);
+    pointer-events: none;
+}
+.op-strip-num,
+.op-strip-label {
+    position: absolute;
+    left: 12px;
+    z-index: 3;
+    color: #e8e8e8;
+    pointer-events: none;
+}
+.op-strip-num {
+    top: 10px;
+    font-family: var(--sp-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+}
+.op-strip-label {
+    bottom: 12px;
+    right: 12px;
+    font-family: var(--sp-serif);
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.95), 0 0 2px rgba(0, 0, 0, 0.8); /* readable over bright art */
+    font-size: 0.95rem;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.3s var(--sp-ease), transform 0.5s var(--sp-ease);
+}
+.op-strip-desc {
+    display: block;
+    margin-top: 3px;
+    font-family: var(--sp-sans);
+    font-size: 0.72rem;
+    line-height: 1.4;
+    color: #a9a9a9;
+    white-space: normal;
+}
+.op-strip:hover .op-strip-label,
+.op-strip:focus-visible .op-strip-label {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.12s;
+}
+.op-strip:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--sp-accent);
+}
+@media (prefers-reduced-motion: reduce) {
+    .op-strips::before {
+        display: none;
+    }
+    .op-strip,
+    .op-strip-media,
+    .op-strip-label {
+        transition: none;
+    }
+}
+/* phones: five slivers are too thin to read, so the strips stack as rows; a tapped row opens to show its line */
+@media (max-width: 600px) {
+    .op-strips {
+        flex-direction: column;
+        height: auto;
+    }
+    .op-strip {
+        flex: none;
+        height: 64px;
+        transition: height 0.45s var(--sp-ease);
+    }
+    .op-strip:hover,
+    .op-strip:focus-visible {
+        height: 150px;
+    }
+    .op-strip-media,
+    .op-strip:hover .op-strip-media,
+    .op-strip:focus-visible .op-strip-media {
+        left: 0;
+        top: 50%;
+        bottom: auto;
+        width: 100%;
+        height: 150px;
+        transform: translateY(-50%);
+    }
+    .op-strip-num {
+        left: auto;
+        right: 12px;
+    }
+    .op-strip-label {
+        right: 40px;
+        font-size: 0.9rem;
+        opacity: 1;
+        transform: none;
+    }
+    .op-strip-desc {
+        display: none;
+    }
+    .op-strip:hover .op-strip-desc,
+    .op-strip:focus-visible .op-strip-desc {
+        display: block;
+    }
 }
 
 .sp-contact-line {
@@ -801,30 +1130,23 @@
     .sp-shell {
         flex-direction: column;
     }
-    .sp-sidebar {
-        position: static;
-        width: 100%;
-        height: auto;
-        border-right: none;
-        border-bottom: 1px solid var(--sp-border);
-    }
-    .sp-sidebar-id {
-        padding: 20px;
-    }
-    .sp-header-links {
-        flex-direction: row;
-        flex-wrap: wrap;
-        gap: 10px 18px;
-        padding: 4px 20px 20px;
-    }
     .sp-top-nav {
         gap: 24px;
         padding: 16px 20px 14px;
         border-bottom: 1px solid var(--sp-border);
     }
     .sp-banner {
+        width: calc(100% - 40px);
+    }
+    .sp-banner {
         height: 200px;
-        margin: 16px 20px 0;
+        margin-top: 16px;
+    }
+    .sp-banner-links {
+        gap: 14px;
+    }
+    .sp-banner-links .sp-link-text {
+        display: none;
     }
     .sp-cover-vol,
     .sp-cover-spine,
@@ -833,13 +1155,65 @@
     }
     .sp-main-body {
         max-width: none;
-        padding: 24px 20px 72px;
+        padding: 24px 20px 48px;
     }
     .sp-cards {
         grid-template-columns: repeat(2, 1fr);
         gap: 12px;
     }
-    .sp-skill-grid {
-        grid-template-columns: 1fr;
+    /* contents rows: number + logo + role on one line, organisation underneath */
+    .sp-exp-top {
+        flex-wrap: wrap;
+        row-gap: 2px;
+    }
+    .sp-exp-org {
+        flex-basis: 100%;
+        padding-left: calc(2.2rem + 12px);
+        text-align: left;
+        font-size: 0.8rem;
+    }
+    .sp-footer {
+        gap: 16px;
+        padding: 36px 20px;
+    }
+    .sp-footer-name,
+    .sp-footer-copy {
+        white-space: nowrap;
+    }
+    .sp-footer-name {
+        letter-spacing: 0.24em;
+    }
+    .sp-footer-copy {
+        display: none;
+    }
+}
+
+@keyframes sp-marquee {
+    to {
+        transform: translate3d(calc(-1 * var(--lap, 0px)), 0, 0);
+    }
+}
+/* phones: cards in one sideways row that drifts on a loop and can be dragged (useAutoScroll moves .sp-cards) */
+@media (max-width: 600px) {
+    .sp-cards-clip {
+        margin: 0 -20px;
+        overflow: hidden;
+        contain: inline-size; /* the long row must not widen the page */
+        touch-action: pan-y; /* sideways drags go to the carousel, up/down still scrolls the page */
+    }
+    .sp-cards {
+        display: flex;
+        gap: 14px;
+        width: 100%;
+        padding: 4px 20px 12px;
+        will-change: transform;
+    }
+    .sp-cards-drift {
+        animation: sp-marquee var(--lap-dur, 77s) linear infinite;
+    }
+    .sp-card,
+    .sp-card.sp-card-dup {
+        display: flex;
+        flex: 0 0 80%;
     }
 }

@@ -1,26 +1,36 @@
 import { useEffect, useRef, useState } from "react"
-import { ChevronDown, FileText, Mail } from "lucide-react"
+import { ArrowUpRight, ExternalLink, FileText, Mail, X } from "lucide-react"
 import { GitHubIcon, LinkedInIcon } from "../components/Icons"
 import RichContent from "../components/RichContent"
 import PhotoBanner from "../components/PhotoBanner"
+import OutsideMosaic from "../components/OutsideMosaic"
 import { specRows } from "./Project"
-import { EXPERIENCE, GITHUB, LINKEDIN, MORE_EXPERIENCE, RESUME, SKILLS, type Experience } from "../data/site"
+import { EXPERIENCE, GITHUB, LINKEDIN, MORE_EXPERIENCE, RESUME, type Experience } from "../data/site"
 import projects from "../data/projects.json"
 import { copyEmail, EMAIL } from "../lib/email"
+import { useAutoScroll } from "../lib/useAutoScroll"
 import "../styles-split.css"
 
 const SECTIONS = [
     ["projects", "Projects"],
     ["experience", "Experience"],
-    ["about", "Stack"],
+    ["outside", "Outside"],
 ] as const
 
-// one project card: collapsed by default, expands in place to the full write-up
-function ProjectRow({ p, open, onToggle }: { p: (typeof projects)[number]; open: boolean; onToggle: () => void }) {
+type Project = (typeof projects)[number]
+
+// one project card: a teaser that opens the full write-up in a popup
+// dup: the second copy that makes the phone carousel loop; shown only on phones, never focusable or read out
+function ProjectRow({ p, onOpen, dup }: { p: Project; onOpen: () => void; dup?: boolean }) {
     return (
-        <article className={"sp-card" + (open ? " open" : "")} style={open ? { gridColumn: "1 / -1" } : undefined}>
-            <button type="button" className="sp-card-head" aria-expanded={open} onClick={onToggle}>
-                {p.cover && <img className="sp-card-banner" src={p.cover} style={{ objectPosition: p.coverPosition }} alt="" loading="lazy" />}
+        <article className={"sp-card" + (dup ? " sp-card-dup" : "")} {...(dup ? { "data-dup": "", "aria-hidden": true, inert: "" } : {})}>
+            <button type="button" className="sp-card-head" aria-haspopup="dialog" onClick={onOpen}>
+                {p.passion && <span className="sp-ribbon">For fun</span>}
+                {p.cover && (
+                    <span className="sp-card-media">
+                        <img className="sp-card-banner" src={p.cover} style={{ objectPosition: p.coverPosition }} alt="" loading="lazy" />
+                    </span>
+                )}
                 <div className="sp-card-text">
                     <div className="sp-card-row">
                         <h3 className="sp-card-title">{p.title}</h3>
@@ -37,42 +47,106 @@ function ProjectRow({ p, open, onToggle }: { p: (typeof projects)[number]; open:
                                     <GitHubIcon size={24} color="currentColor" />
                                 </a>
                             )}
-                            <ChevronDown size={16} strokeWidth={2} className="sp-chevron" aria-hidden="true" />
                         </span>
                     </div>
                     <p className="sp-card-summary">{p.blurb ?? p.summary}</p>
                     <p className="sp-specs">{p.specs}</p>
+                    {"live" in p && (
+                        <a className="sp-live-btn" href={p.live} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>
+                            Try it live <ArrowUpRight size={14} strokeWidth={2} aria-hidden />
+                        </a>
+                    )}
                 </div>
             </button>
-            <div className="sp-detail-wrap">
-                <div className="sp-detail-inner">
-                    <dl className="sp-spec-table">
-                        {specRows(p.stats ?? p.specs).map(([k, v]) => (
-                            <div key={k + v}>
-                                <dt>{k}</dt>
-                                <dd>{v}</dd>
-                            </div>
-                        ))}
-                    </dl>
-                    <RichContent html={p.content} />
-                </div>
-            </div>
         </article>
+    )
+}
+
+// near-full-screen popup with the whole write-up; native <dialog> gives Esc, focus trap and backdrop
+function ProjectModal({ p, onClose }: { p: Project | null; onClose: () => void }) {
+    const ref = useRef<HTMLDialogElement>(null)
+    useEffect(() => {
+        const d = ref.current
+        if (p && d && !d.open) d.showModal()
+        if (!p && d?.open) d.close()
+    }, [p])
+    return (
+        <dialog ref={ref} className="sp-modal" aria-label={p?.title} onClose={onClose} onClick={(e) => e.target === e.currentTarget && onClose()}>
+            {p && (
+                <div className="sp-modal-body">
+                    <button type="button" className="sp-modal-close" onClick={onClose} aria-label="Close">
+                        <X size={20} strokeWidth={1.75} />
+                    </button>
+                    {p.cover && <img className="sp-modal-banner" src={p.cover} style={{ objectPosition: p.coverPosition }} alt="" />}
+                    <div className="sp-modal-text">
+                        <h2 className="sp-modal-title">{p.title}</h2>
+                        <p className="sp-modal-summary">{p.summary}</p>
+                        <div className="sp-modal-links">
+                            {p.github && (
+                                <a className="sp-link" href={p.github} target="_blank" rel="noopener noreferrer">
+                                    <GitHubIcon size={16} color="currentColor" /> View on GitHub
+                                </a>
+                            )}
+                            {"live" in p && (
+                                <a className="sp-link" href={p.live} target="_blank" rel="noopener noreferrer">
+                                    <ExternalLink size={16} strokeWidth={1.75} /> Try it live
+                                </a>
+                            )}
+                        </div>
+                        <dl className="sp-spec-table">
+                            {specRows(p.stats ?? p.specs).map(([k, v]) => (
+                                <div key={k + v}>
+                                    <dt>{k}</dt>
+                                    <dd>{v}</dd>
+                                </div>
+                            ))}
+                        </dl>
+                        <RichContent html={p.content} />
+                    </div>
+                </div>
+            )}
+        </dialog>
+    )
+}
+
+// magazine-style section opener: thin rule, numbered kicker, a count on the right, then the heading
+function Opener({ n, title, meta }: { n: number; title: string; meta: string }) {
+    return (
+        <>
+            <div className="sp-kicker" aria-hidden="true">
+                <span>{String(n).padStart(2, "0")}</span>
+                <span>{meta}</span>
+            </div>
+            <h2 className="sp-section-title">{title}</h2>
+        </>
     )
 }
 
 // a role's bullet points stay hidden until hover (or keyboard focus), then expand
 // inline and push the rows below it down, instead of floating over them
-function ExpRow({ e }: { e: Experience }) {
+// click (or Enter/Space) opens a role's details; hover-to-open made rows shift under the cursor
+function ExpRow({ e, n }: { e: Experience; n: number }) {
     const bullets = [e.description, ...(e.points ?? [])]
+    const [open, setOpen] = useState(false)
+    const toggle = () => setOpen((o) => !o)
     return (
-        <article className="sp-exp">
-            <div className="sp-exp-top" tabIndex={0}>
+        <article className={"sp-exp" + (open ? " open" : "")}>
+            <div
+                className="sp-exp-top"
+                role="button"
+                tabIndex={0}
+                aria-expanded={open}
+                onClick={toggle}
+                onKeyDown={(k) => (k.key === "Enter" || k.key === " ") && (k.preventDefault(), toggle())}
+            >
+                <span className="sp-exp-num" aria-hidden="true">
+                    {String(n).padStart(2, "0")}
+                </span>
                 {e.logo && <img className="sp-exp-logo" src={e.logo} alt="" width={36} height={36} loading="lazy" />}
                 <h3 className="sp-exp-role">{e.role}</h3>
                 <span className="sp-exp-org">{e.org}</span>
             </div>
-            <div className="sp-exp-flyout" role="group" aria-label={`${e.role} details`}>
+            <div className="sp-exp-flyout" role="group" aria-label={`${e.role} details`} {...(open ? {} : { inert: "" })}>
                 <div className="sp-exp-flyout-inner">
                     <ul className="sp-exp-points">
                         {bullets.map((pt) => (
@@ -87,35 +161,57 @@ function ExpRow({ e }: { e: Experience }) {
 }
 
 export default function Home() {
-    const [open, setOpen] = useState<Set<string>>(new Set())
+    const [shown, setShown] = useState<Project | null>(null)
     const [active, setActive] = useState<string>("projects")
     const refs = useRef<Record<string, HTMLElement | null>>({})
-
-    const toggle = (slug: string) =>
-        setOpen((prev) => {
-            const next = new Set(prev)
-            next.has(slug) ? next.delete(slug) : next.add(slug)
-            return next
-        })
+    const clipRef = useRef<HTMLDivElement>(null)
+    const cardsRef = useRef<HTMLDivElement>(null)
+    useAutoScroll(clipRef, cardsRef)
 
     useEffect(() => {
         const io = new IntersectionObserver(
             (entries) => {
                 for (const entry of entries) if (entry.isIntersecting) setActive(entry.target.id)
             },
-            { rootMargin: "-15% 0px -70% 0px" }
+            { rootMargin: "-15% 0px -70% 0px" },
         )
         for (const [id] of SECTIONS) {
             const el = refs.current[id]
             if (el) io.observe(el)
         }
-        return () => io.disconnect()
+        // the last section is too short to reach the observer band on tall screens: at the bottom, it wins
+        const atBottom = () => {
+            if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) setActive(SECTIONS[SECTIONS.length - 1][0])
+        }
+        window.addEventListener("scroll", atBottom, { passive: true })
+        return () => {
+            io.disconnect()
+            window.removeEventListener("scroll", atBottom)
+        }
     }, [])
 
     const scrollTo = (id: string) => (e: React.MouseEvent) => {
         e.preventDefault()
+        setActive(id)
         refs.current[id]?.scrollIntoView({ behavior: "smooth", block: "start" })
     }
+
+    const links = (
+        <nav className="sp-banner-links" aria-label="Contact">
+            <a className="sp-link" href={GITHUB} target="_blank" rel="noopener noreferrer">
+                <GitHubIcon size={16} color="currentColor" /> <span className="sp-link-text">GitHub</span>
+            </a>
+            <a className="sp-link" href={LINKEDIN} target="_blank" rel="noopener noreferrer">
+                <LinkedInIcon size={16} color="currentColor" /> <span className="sp-link-text">LinkedIn</span>
+            </a>
+            <button type="button" className="sp-link" onClick={copyEmail} title="Copy email address">
+                <Mail size={16} strokeWidth={2} aria-hidden="true" /> <span className="sp-link-text">{EMAIL}</span>
+            </button>
+            <a className="sp-link" href={RESUME} target="_blank" rel="noopener noreferrer">
+                <FileText size={16} strokeWidth={2} aria-hidden="true" /> <span className="sp-link-text">Resume</span>
+            </a>
+        </nav>
+    )
 
     const racerbot = EXPERIENCE("sfu-racerbot")
     const scouts = EXPERIENCE("youth-leader-richmond-scouts")
@@ -125,30 +221,6 @@ export default function Home() {
             <a className="sp-skip" href="#sp-main">
                 Skip to content
             </a>
-            <aside className="sp-sidebar">
-                <div className="sp-sidebar-id">
-                    <h1 className="sp-name">Jack Luk</h1>
-                    <p className="sp-role">
-                        Systems Engineering @ SFU
-                        <br />
-                        Embedded Systems &amp; Edge AI
-                    </p>
-                </div>
-                <div className="sp-header-links">
-                    <a className="sp-link" href={GITHUB} target="_blank" rel="noopener noreferrer">
-                        <GitHubIcon size={16} color="currentColor" /> GitHub
-                    </a>
-                    <a className="sp-link" href={LINKEDIN} target="_blank" rel="noopener noreferrer">
-                        <LinkedInIcon size={16} color="currentColor" /> LinkedIn
-                    </a>
-                    <button type="button" className="sp-link" onClick={copyEmail} title="Copy email address">
-                        <Mail size={16} strokeWidth={2} aria-hidden="true" /> {EMAIL}
-                    </button>
-                    <a className="sp-link" href={RESUME} target="_blank" rel="noopener noreferrer">
-                        <FileText size={16} strokeWidth={2} aria-hidden="true" /> Resume
-                    </a>
-                </div>
-            </aside>
 
             <main className="sp-main" id="sp-main" tabIndex={-1}>
                 <nav className="sp-top-nav" aria-label="Sections">
@@ -158,76 +230,67 @@ export default function Home() {
                         </a>
                     ))}
                 </nav>
-                <PhotoBanner />
+                <PhotoBanner>{links}</PhotoBanner>
                 <div className="sp-main-body">
-                <h2 className="sp-section-title">About Me</h2>
-                <p className="sp-hero-text">
-                    I'm Jack, a 2nd year Systems Engineering student at Simon Fraser University with a focus on
-                    embedded systems and edge AI.
-                </p>
-                <p className="sp-hero-text">
-                    I enjoy taking projects from bare-metal circuits and CAD to real-time computer vision and
-                    full-stack tools.
-                </p>
-                <p className="sp-hero-text">Write a third sentence here.</p>
+                    <section id="projects" ref={(el) => (refs.current.projects = el)} className="sp-section">
+                        <Opener n={1} title="Projects" meta={`${projects.length} entries`} />
+                        <div className="sp-cards-clip" ref={clipRef}>
+                            <div className="sp-cards" ref={cardsRef}>
+                                {projects.map((p) => (
+                                    <ProjectRow key={p.slug} p={p} onOpen={() => setShown(p)} />
+                                ))}
+                                {projects.map((p) => (
+                                    <ProjectRow key={p.slug + "-dup"} p={p} onOpen={() => setShown(p)} dup />
+                                ))}
+                            </div>
+                        </div>
+                    </section>
 
-                <section id="projects" ref={(el) => (refs.current.projects = el)} className="sp-section">
-                    <h2 className="sp-section-title">Projects</h2>
-                    <div className="sp-cards">
-                        {projects.map((p) => (
-                            <ProjectRow key={p.slug} p={p} open={open.has(p.slug)} onToggle={() => toggle(p.slug)} />
-                        ))}
-                    </div>
-                </section>
+                    <section id="experience" ref={(el) => (refs.current.experience = el)} className="sp-section">
+                        <Opener n={2} title="Experience" meta={`${2 + MORE_EXPERIENCE.length} roles`} />
+                        <div className="sp-exp-list">
+                            <ExpRow e={racerbot} n={1} />
+                            <ExpRow e={scouts} n={2} />
+                            {MORE_EXPERIENCE.map((e, i) => (
+                                <ExpRow key={e.slug} e={e} n={i + 3} />
+                            ))}
+                        </div>
+                    </section>
 
-                <section id="experience" ref={(el) => (refs.current.experience = el)} className="sp-section">
-                    <h2 className="sp-section-title">Experience</h2>
-                    <div className="sp-exp-list">
-                        <ExpRow e={racerbot} />
-                        <ExpRow e={scouts} />
-                        {MORE_EXPERIENCE.map((e) => (
-                            <ExpRow key={e.slug} e={e} />
-                        ))}
-                    </div>
-                </section>
+                    <section id="outside" ref={(el) => (refs.current.outside = el)} className="sp-section">
+                        <Opener n={3} title="Outside" meta="Vancouver, BC" />
 
-                <section id="about" ref={(el) => (refs.current.about = el)} className="sp-section">
-                    <h2 className="sp-section-title">Stack</h2>
-                    <ul className="sp-skill-grid">
-                        {SKILLS.map((s) => (
-                            <li key={s.name} className="sp-skill">
-                                <span className="sp-skill-icon">{s.icon}</span>
-                                <span>
-                                    <span className="sp-skill-name">{s.name}</span>
-                                    <span className="sp-specs">{s.note}</span>
-                                </span>
-                            </li>
-                        ))}
-                    </ul>
-                    <p className="sp-about-body sp-contact-line">
-                        Looking for co-op/internship opportunities — reach me at{" "}
-                        <button type="button" className="sp-inline-link" onClick={copyEmail}>
-                            {EMAIL}
-                        </button>
-                        .
-                    </p>
-                </section>
+                        <OutsideMosaic />
 
-                <footer className="sp-footer">
-                    <a href={GITHUB} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                        <GitHubIcon size={17} color="currentColor" />
-                    </a>
-                    <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                        <LinkedInIcon size={17} color="currentColor" />
-                    </a>
-                    <button type="button" onClick={copyEmail} aria-label="Copy email address" title="Copy email address">
-                        <Mail size={17} strokeWidth={2} aria-hidden="true" />
-                    </button>
-                    <span className="sp-footer-sep" aria-hidden="true" />
-                    <span className="sp-specs">© {new Date().getFullYear()} Jack Luk</span>
-                </footer>
+                        <p className="sp-about-body sp-contact-line">
+                            Looking for co-op/internship opportunities — reach me at{" "}
+                            <button type="button" className="sp-inline-link" onClick={copyEmail}>
+                                {EMAIL}
+                            </button>
+                            .
+                        </p>
+                    </section>
                 </div>
+                <footer className="sp-footer">
+                    <span className="sp-footer-name">Jack Luk</span>
+                    <div className="sp-footer-links">
+                        <a href={GITHUB} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                            <GitHubIcon size={17} color="currentColor" />
+                        </a>
+                        <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                            <LinkedInIcon size={17} color="currentColor" />
+                        </a>
+                        <button type="button" onClick={copyEmail} aria-label="Copy email address" title="Copy email address">
+                            <Mail size={17} strokeWidth={2} aria-hidden="true" />
+                        </button>
+                        <a href={RESUME} target="_blank" rel="noopener noreferrer">
+                            <FileText size={17} strokeWidth={2} aria-hidden="true" /> Resume
+                        </a>
+                    </div>
+                    <span className="sp-footer-copy">© {new Date().getFullYear()}</span>
+                </footer>
             </main>
+            <ProjectModal p={shown} onClose={() => setShown(null)} />
         </div>
     )
 }

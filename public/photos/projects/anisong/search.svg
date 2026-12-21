@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 0 1006 250" font-family="Inter, Segoe UI, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e0729f"/></marker></defs>
+<text x="0" y="30" font-size="20" font-weight="700" fill="#1a1a1a">2. Searching (all in your browser)</text>
+<rect x="1" y="70" width="172" height="160" fill="#fff" stroke="#d6d0d8" stroke-width="1.5"/>
+<rect x="1" y="70" width="172" height="4" fill="#e0729f"/>
+<text x="14" y="100" font-size="15" font-weight="700" fill="#1a1a1a">Static site</text>
+<text x="14" y="120" font-size="12.5" fill="#555">Cloudflare Workers</text>
+<text x="14" y="140" font-size="12.5" fill="#555">No server code</text>
+<text x="14" y="160" font-size="12.5" fill="#555">Deploys on git push</text>
+<line x1="177" y1="150.0" x2="203" y2="150.0" stroke="#e0729f" stroke-width="2" marker-end="url(#a)"/>
+<rect x="208" y="70" width="172" height="160" fill="#fff" stroke="#d6d0d8" stroke-width="1.5"/>
+<rect x="208" y="70" width="172" height="4" fill="#e0729f"/>
+<text x="221" y="100" font-size="15" font-weight="700" fill="#1a1a1a">Load once</text>
+<text x="221" y="120" font-size="12.5" fill="#555">library.json +</text>
+<text x="221" y="140" font-size="12.5" fill="#555">vectors.bin (~4 MB)</text>
+<text x="221" y="160" font-size="12.5" fill="#555">Kept in memory</text>
+<line x1="384" y1="150.0" x2="410" y2="150.0" stroke="#e0729f" stroke-width="2" marker-end="url(#a)"/>
+<rect x="415" y="70" width="172" height="160" fill="#fff" stroke="#d6d0d8" stroke-width="1.5"/>
+<rect x="415" y="70" width="172" height="4" fill="#e0729f"/>
+<text x="428" y="100" font-size="15" font-weight="700" fill="#1a1a1a">Pick a song</text>
+<text x="428" y="120" font-size="12.5" fill="#555">Search by title,</text>
+<text x="428" y="140" font-size="12.5" fill="#555">anime or artist</text>
+<line x1="591" y1="150.0" x2="617" y2="150.0" stroke="#e0729f" stroke-width="2" marker-end="url(#a)"/>
+<rect x="622" y="70" width="172" height="160" fill="#fff" stroke="#d6d0d8" stroke-width="1.5"/>
+<rect x="622" y="70" width="172" height="4" fill="#e0729f"/>
+<text x="635" y="100" font-size="15" font-weight="700" fill="#1a1a1a">Compare</text>
+<text x="635" y="120" font-size="12.5" fill="#555">Cosine similarity vs</text>
+<text x="635" y="140" font-size="12.5" fill="#555">the other 5,572 songs</text>
+<text x="635" y="160" font-size="12.5" fill="#555">Skips other versions</text>
+<text x="635" y="180" font-size="12.5" fill="#555">of the same song</text>
+<line x1="798" y1="150.0" x2="824" y2="150.0" stroke="#e0729f" stroke-width="2" marker-end="url(#a)"/>
+<rect x="829" y="70" width="172" height="160" fill="#fff" stroke="#d6d0d8" stroke-width="1.5"/>
+<rect x="829" y="70" width="172" height="4" fill="#e0729f"/>
+<text x="842" y="100" font-size="15" font-weight="700" fill="#1a1a1a">Results</text>
+<text x="842" y="120" font-size="12.5" fill="#555">Top 5 (up to 50)</text>
+<text x="842" y="140" font-size="12.5" fill="#555">Score, tempo, energy,</text>
+<text x="842" y="160" font-size="12.5" fill="#555">tone meters</text>
+<text x="842" y="180" font-size="12.5" fill="#555">Previews stream from</text>
+<text x="842" y="200" font-size="12.5" fill="#555">AnimeThemes</text>
+</svg>
