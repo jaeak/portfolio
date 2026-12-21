@@ -782,13 +782,14 @@ html:has(.sp-modal[open]) {
     color: var(--sp-accent);
 }
 
-/* expands inline when clicked open, pushing the rows below it down; the 0fr/1fr
+/* expands inline on hover, or when clicked/tapped open, pushing the rows below it down; the 0fr/1fr
    grid trick animates height without measuring content */
 .sp-exp-flyout {
     display: grid;
     grid-template-rows: 0fr;
     transition: grid-template-rows 0.5s var(--sp-ease);
 }
+.sp-exp:hover .sp-exp-flyout,
 .sp-exp.open .sp-exp-flyout {
     grid-template-rows: 1fr;
 }
@@ -802,6 +803,7 @@ html:has(.sp-modal[open]) {
     transform: translateY(-6px);
     transition: opacity 0.2s var(--sp-ease), transform 0.5s var(--sp-ease);
 }
+.sp-exp:hover .sp-exp-flyout-inner > *,
 .sp-exp.open .sp-exp-flyout-inner > * {
     opacity: 1;
     transform: none;

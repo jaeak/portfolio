@@ -27,7 +27,7 @@ export default function Project() {
         if (!p) return
         document.title = `${p.title} — Jack Luk`
         return () => {
-            document.title = "Jack Luk — Portfolio"
+            document.title = "Jack Luk - Portfolio"
         }
     }, [p])
 

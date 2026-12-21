@@ -124,7 +124,7 @@ function Opener({ n, title, meta }: { n: number; title: string; meta: string }) 
 
 // a role's bullet points stay hidden until hover (or keyboard focus), then expand
 // inline and push the rows below it down, instead of floating over them
-// click (or Enter/Space) opens a role's details; hover-to-open made rows shift under the cursor
+// hover shows a role's details; click/tap (or Enter/Space) pins them open, for touch screens and keyboards
 function ExpRow({ e, n }: { e: Experience; n: number }) {
     const bullets = [e.description, ...(e.points ?? [])]
     const [open, setOpen] = useState(false)
@@ -146,7 +146,7 @@ function ExpRow({ e, n }: { e: Experience; n: number }) {
                 <h3 className="sp-exp-role">{e.role}</h3>
                 <span className="sp-exp-org">{e.org}</span>
             </div>
-            <div className="sp-exp-flyout" role="group" aria-label={`${e.role} details`} {...(open ? {} : { inert: "" })}>
+            <div className="sp-exp-flyout" role="group" aria-label={`${e.role} details`}>
                 <div className="sp-exp-flyout-inner">
                     <ul className="sp-exp-points">
                         {bullets.map((pt) => (
