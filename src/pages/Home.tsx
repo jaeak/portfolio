@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react"
 import { ChevronDown, FileText, Mail } from "lucide-react"
 import { GitHubIcon, LinkedInIcon } from "../components/Icons"
 import RichContent from "../components/RichContent"
+import PhotoBanner from "../components/PhotoBanner"
 import { specRows } from "./Project"
 import { EXPERIENCE, GITHUB, LINKEDIN, MORE_EXPERIENCE, RESUME, SKILLS, type Experience } from "../data/site"
 import projects from "../data/projects.json"
@@ -133,13 +134,6 @@ export default function Home() {
                         Embedded Systems &amp; Edge AI
                     </p>
                 </div>
-                <nav className="sp-side-nav" aria-label="Sections">
-                    {SECTIONS.map(([id, label]) => (
-                        <a key={id} href={`#${id}`} className={"sp-nav-link" + (active === id ? " active" : "")} onClick={scrollTo(id)}>
-                            {label}
-                        </a>
-                    ))}
-                </nav>
                 <div className="sp-header-links">
                     <a className="sp-link" href={GITHUB} target="_blank" rel="noopener noreferrer">
                         <GitHubIcon size={16} color="currentColor" /> GitHub
@@ -157,12 +151,25 @@ export default function Home() {
             </aside>
 
             <main className="sp-main" id="sp-main" tabIndex={-1}>
+                <nav className="sp-top-nav" aria-label="Sections">
+                    {SECTIONS.map(([id, label]) => (
+                        <a key={id} href={`#${id}`} className={"sp-nav-link" + (active === id ? " active" : "")} onClick={scrollTo(id)}>
+                            {label}
+                        </a>
+                    ))}
+                </nav>
+                <PhotoBanner />
                 <div className="sp-main-body">
                 <h2 className="sp-section-title">About Me</h2>
                 <p className="sp-hero-text">
                     I'm Jack, a 2nd year Systems Engineering student at Simon Fraser University with a focus on
-                    embedded systems and edge AI. Write a second sentence here. Write a third sentence here.
+                    embedded systems and edge AI.
                 </p>
+                <p className="sp-hero-text">
+                    I enjoy taking projects from bare-metal circuits and CAD to real-time computer vision and
+                    full-stack tools.
+                </p>
+                <p className="sp-hero-text">Write a third sentence here.</p>
 
                 <section id="projects" ref={(el) => (refs.current.projects = el)} className="sp-section">
                     <h2 className="sp-section-title">Projects</h2>
