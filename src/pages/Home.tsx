@@ -110,22 +110,8 @@ function ProjectModal({ p, onClose }: { p: Project | null; onClose: () => void }
 }
 
 // magazine-style section opener: thin rule, numbered kicker, a count on the right, then the heading
-function Opener({ n, title, meta }: { n: number; title: string; meta: string }) {
-    return (
-        <>
-            <div className="sp-kicker" aria-hidden="true">
-                <span>{String(n).padStart(2, "0")}</span>
-                <span>{meta}</span>
-            </div>
-            <h2 className="sp-section-title">{title}</h2>
-        </>
-    )
-}
-
-// a role's bullet points stay hidden until hover (or keyboard focus), then expand
-// inline and push the rows below it down, instead of floating over them
 // hover shows a role's details; click/tap (or Enter/Space) pins them open, for touch screens and keyboards
-function ExpRow({ e, n }: { e: Experience; n: number }) {
+function ExpRow({ e }: { e: Experience }) {
     const bullets = [e.description, ...(e.points ?? [])]
     const [open, setOpen] = useState(false)
     const toggle = () => setOpen((o) => !o)
@@ -139,9 +125,6 @@ function ExpRow({ e, n }: { e: Experience; n: number }) {
                 onClick={toggle}
                 onKeyDown={(k) => (k.key === "Enter" || k.key === " ") && (k.preventDefault(), toggle())}
             >
-                <span className="sp-exp-num" aria-hidden="true">
-                    {String(n).padStart(2, "0")}
-                </span>
                 {e.logo && <img className="sp-exp-logo" src={e.logo} alt="" width={36} height={36} loading="lazy" />}
                 <h3 className="sp-exp-role">{e.role}</h3>
                 <span className="sp-exp-org">{e.org}</span>
@@ -233,7 +216,7 @@ export default function Home() {
                 <PhotoBanner>{links}</PhotoBanner>
                 <div className="sp-main-body">
                     <section id="projects" ref={(el) => (refs.current.projects = el)} className="sp-section">
-                        <Opener n={1} title="Projects" meta={`${projects.length} entries`} />
+                        <h2 className="sp-section-title">Projects</h2>
                         <div className="sp-cards-clip" ref={clipRef}>
                             <div className="sp-cards" ref={cardsRef}>
                                 {projects.map((p) => (
@@ -247,18 +230,18 @@ export default function Home() {
                     </section>
 
                     <section id="experience" ref={(el) => (refs.current.experience = el)} className="sp-section">
-                        <Opener n={2} title="Experience" meta={`${2 + MORE_EXPERIENCE.length} roles`} />
+                        <h2 className="sp-section-title">Experience</h2>
                         <div className="sp-exp-list">
-                            <ExpRow e={racerbot} n={1} />
-                            <ExpRow e={scouts} n={2} />
-                            {MORE_EXPERIENCE.map((e, i) => (
-                                <ExpRow key={e.slug} e={e} n={i + 3} />
+                            <ExpRow e={racerbot} />
+                            <ExpRow e={scouts} />
+                            {MORE_EXPERIENCE.map((e) => (
+                                <ExpRow key={e.slug} e={e} />
                             ))}
                         </div>
                     </section>
 
                     <section id="outside" ref={(el) => (refs.current.outside = el)} className="sp-section">
-                        <Opener n={3} title="Outside" meta="Vancouver, BC" />
+                        <h2 className="sp-section-title">Outside</h2>
 
                         <OutsideMosaic />
 

@@ -391,22 +391,6 @@
 
 
 
-.sp-kicker {
-    display: flex;
-    justify-content: space-between;
-    padding-top: 10px;
-    margin-bottom: 18px;
-    font-family: var(--sp-sans);
-    font-size: 0.6rem;
-    font-weight: 500;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-    color: var(--sp-muted);
-}
-.sp-kicker span:first-child {
-    color: var(--sp-accent);
-}
-
 .sp-section-title {
     font-family: var(--sp-serif);
     font-size: 1.7rem;
@@ -834,15 +818,6 @@ html:has(.sp-modal[open]) {
     filter: none;
 }
 
-/* experience reads like a magazine's contents page */
-.sp-exp-num {
-    width: 2.2rem;
-    flex-shrink: 0;
-    font-family: var(--sp-serif);
-    font-size: 1.35rem;
-    font-weight: 400;
-    color: #b5b5b5;
-}
 .sp-exp-role {
     font-size: 0.74rem;
     font-weight: 600;
@@ -1016,19 +991,12 @@ html:has(.sp-modal[open]) {
         radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.45) 100%);
     pointer-events: none;
 }
-.op-strip-num,
 .op-strip-label {
     position: absolute;
     left: 12px;
     z-index: 3;
     color: #e8e8e8;
     pointer-events: none;
-}
-.op-strip-num {
-    top: 10px;
-    font-family: var(--sp-mono);
-    font-size: 0.62rem;
-    letter-spacing: 0.12em;
 }
 .op-strip-label {
     bottom: 12px;
@@ -1093,12 +1061,8 @@ html:has(.sp-modal[open]) {
         height: 150px;
         transform: translateY(-50%);
     }
-    .op-strip-num {
-        left: auto;
-        right: 12px;
-    }
     .op-strip-label {
-        right: 40px;
+        right: 12px;
         font-size: 0.9rem;
         opacity: 1;
         transform: none;
