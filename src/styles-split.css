@@ -863,6 +863,73 @@ html:has(.sp-modal[open]) {
     padding-left: 0;
 }
 
+/* role list on the left, the Global News clip beside it */
+.sp-exp-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 56px;
+    align-items: start;
+}
+.sp-exp-thumbs {
+    display: flex;
+    gap: 8px;
+}
+/* flush left, in line with the bullets and awards above */
+.sp-exp-flyout-inner > .sp-exp-thumbs {
+    padding: 12px 0 4px;
+}
+.sp-exp-thumbs img {
+    height: 88px;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 4px;
+    display: block;
+}
+.sp-exp-video {
+    margin: 0;
+}
+.sp-exp-video video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 4px;
+    background: #111;
+}
+.sp-exp-video figcaption {
+    margin-top: 10px;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--sp-muted);
+}
+.sp-exp-video a {
+    display: flex;
+    width: fit-content;
+    align-items: center;
+    gap: 3px;
+    margin-top: 4px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--sp-text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--sp-border);
+    transition: color 0.2s, text-decoration-color 0.2s;
+}
+.sp-exp-video a:hover {
+    color: var(--sp-accent);
+    text-decoration-color: currentColor;
+}
+@media (max-width: 900px) {
+    .sp-exp-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+    .sp-exp-thumbs {
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+}
+
 /* ---------- footer ---------- */
 
 /* bookends the banner: a slim dark strip with the same scanlines and cover details */

@@ -5,6 +5,7 @@ import RichContent from "../components/RichContent"
 import PhotoBanner from "../components/PhotoBanner"
 import OutsideMosaic from "../components/OutsideMosaic"
 import { specRows } from "./Project"
+import { EXPERIENCE_PHOTOS } from "../data/photos"
 import { EXPERIENCE, GITHUB, LINKEDIN, MORE_EXPERIENCE, RESUME, type Experience } from "../data/site"
 import projects from "../data/projects.json"
 import { copyEmail, EMAIL } from "../lib/email"
@@ -113,6 +114,7 @@ function ProjectModal({ p, onClose }: { p: Project | null; onClose: () => void }
 // hover shows a role's details; click/tap (or Enter/Space) pins them open, for touch screens and keyboards
 function ExpRow({ e }: { e: Experience }) {
     const bullets = [e.description, ...(e.points ?? [])]
+    const photos = EXPERIENCE_PHOTOS[e.slug]
     const [open, setOpen] = useState(false)
     const toggle = () => setOpen((o) => !o)
     return (
@@ -137,6 +139,13 @@ function ExpRow({ e }: { e: Experience }) {
                         ))}
                     </ul>
                     {e.awards && <p className="sp-specs">{e.awards}</p>}
+                    {photos && (
+                        <div className="sp-exp-thumbs">
+                            {photos.map((ph) => (
+                                <img key={ph.src} src={ph.src} alt={ph.alt} loading="lazy" />
+                            ))}
+                        </div>
+                    )}
                 </div>
             </div>
         </article>
@@ -231,12 +240,32 @@ export default function Home() {
 
                     <section id="experience" ref={(el) => (refs.current.experience = el)} className="sp-section">
                         <h2 className="sp-section-title">Experience</h2>
-                        <div className="sp-exp-list">
-                            <ExpRow e={racerbot} />
-                            <ExpRow e={scouts} />
-                            {MORE_EXPERIENCE.map((e) => (
-                                <ExpRow key={e.slug} e={e} />
-                            ))}
+                        <div className="sp-exp-grid">
+                            <div className="sp-exp-list">
+                                <ExpRow e={racerbot} />
+                                <ExpRow e={scouts} />
+                                {MORE_EXPERIENCE.map((e) => (
+                                    <ExpRow key={e.slug} e={e} />
+                                ))}
+                            </div>
+                            <figure className="sp-exp-video">
+                                <video
+                                    src="/video/salvation-global-news.mp4"
+                                    poster="/video/salvation-global-news.webp"
+                                    muted
+                                    loop
+                                    playsInline
+                                    controls
+                                    autoPlay={!matchMedia("(prefers-reduced-motion: reduce)").matches}
+                                    aria-label="Global News interview at The Salvation Army"
+                                />
+                                <figcaption>
+                                    Spending Christmas morning serving meals to people in need with The Salvation Army.
+                                    <a href="https://globalnews.ca/video/12207050/global-news-hour-at-6-bc-december-25-2/" target="_blank" rel="noreferrer">
+                                        Global News · 3:04–3:14 <ArrowUpRight size={12} aria-hidden="true" />
+                                    </a>
+                                </figcaption>
+                            </figure>
                         </div>
                     </section>
 
