@@ -26,7 +26,6 @@ function ProjectRow({ p, onOpen, dup }: { p: Project; onOpen: () => void; dup?: 
     return (
         <article className={"sp-card" + (dup ? " sp-card-dup" : "")} {...(dup ? { "data-dup": "", "aria-hidden": true, inert: "" } : {})}>
             <button type="button" className="sp-card-head" aria-haspopup="dialog" onClick={onOpen}>
-                {p.passion && <span className="sp-ribbon">For fun</span>}
                 {p.cover && (
                     <span className="sp-card-media">
                         <img className="sp-card-banner" src={p.cover} style={{ objectPosition: p.coverPosition }} alt="" loading="lazy" />
@@ -50,7 +49,11 @@ function ProjectRow({ p, onOpen, dup }: { p: Project; onOpen: () => void; dup?: 
                             )}
                         </span>
                     </div>
-                    <p className="sp-card-summary">{p.blurb ?? p.summary}</p>
+                    <p className="sp-card-summary">
+                        {p.wip && <strong className="sp-wip">In progress · </strong>}
+                        {p.team && <strong className="sp-team">{p.team} · </strong>}
+                        {p.blurb ?? p.summary}
+                    </p>
                     <p className="sp-specs">{p.specs}</p>
                     {"live" in p && (
                         <a className="sp-live-btn" href={p.live} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>
@@ -81,7 +84,11 @@ function ProjectModal({ p, onClose }: { p: Project | null; onClose: () => void }
                     {p.cover && <img className="sp-modal-banner" src={p.cover} style={{ objectPosition: p.coverPosition }} alt="" />}
                     <div className="sp-modal-text">
                         <h2 className="sp-modal-title">{p.title}</h2>
-                        <p className="sp-modal-summary">{p.summary}</p>
+                        <p className="sp-modal-summary">
+                            {p.wip && <strong className="sp-wip">In progress · </strong>}
+                            {p.team && <strong className="sp-team">{p.team} · </strong>}
+                            {p.summary}
+                        </p>
                         <div className="sp-modal-links">
                             {p.github && (
                                 <a className="sp-link" href={p.github} target="_blank" rel="noopener noreferrer">

@@ -1,7 +1,7 @@
 import type { Photo } from "../components/Gallery"
 
 // Extra photos. To add one: put the file in public/photos/<folder>/ and add a line like
-//   { src: "/photos/projects/animu-setup.jpg", alt: "What's in the photo" },
+//   { src: "/photos/projects/my-project-setup.jpg", alt: "What's in the photo" },
 // to the matching list below. Until a list is full, the local preview (npm run dev) shows marked
 // "Photo spot" boxes where photos will go; the live site just leaves them out.
 
@@ -12,7 +12,6 @@ export const PROJECT_PHOTOS: Record<string, Photo[]> = {
     "digital-alarm-clock": [],
     "ai-posture-detection-system": [],
     "automatic-blueberry-sorter": [],
-    animu: [],
 }
 
 // projects whose photos are phone screenshots (shown tall, under "Screenshots")
