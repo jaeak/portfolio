@@ -2,3 +2,6 @@ node_modules
 dist
 *.local
 .claude/settings.local.json
+
+# 6.5 MB, rebuilt by art/gastown/extract.py
+art/gastown/pixels.json

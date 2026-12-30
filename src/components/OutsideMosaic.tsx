@@ -7,13 +7,9 @@ const ITEMS: Item[] = [
     { src: "/photos/outside/look-back-tv.webp", label: "Look Back", desc: "Inspired by Fujimoto's artistic blend of realism and anime.", position: "50% 28%" },
     { src: "/photos/outside/oryx-robot-tv.webp", label: "Oryx and Crake", desc: "An unsettling novel I'll never forget.", position: "50% 20%", shift: 8.5 },
     { src: "/photos/outside/flowers-tv.webp", label: "First Collection, Third Coast", desc: "An album on constant repeat.", position: "50% 40%" },
-    {
-        src: "/photos/outside/lain-poster-tv.webp",
-        label: "Serial Experiments Lain",
-        desc: "An anime that will always leave me disarrayed.",
-        position: "50% 35%",
-    },
-    { src: "/photos/outside/persona-4-tv.webp", label: "Persona", desc: "A franchise that I always return to.", position: "50% 40%" },
+    // shift: Ichigo sits on the right edge of the art, so the narrow strip slides over to keep his face in view
+    { src: "/photos/outside/bleach-tv.webp", label: "Bleach", desc: "The best piece of media ever created.", position: "50% 20%", shift: -9 },
+    { src: "/photos/outside/tech-tv.webp", label: "Tech", desc: "Modding and taking apart old tech & consoles.", position: "40% 50%" },
 ]
 
 export default function OutsideMosaic() {

@@ -3,9 +3,21 @@ import { Moon, Sun } from "lucide-react"
 import { nightness, sunElevation } from "../lib/sun"
 
 const CW = 6,
-    CH = 9, // ascii cell size (px)
-    R = 80, // ascii reveal radius (px)
-    RAMP = ".,:;-=+*#%@"
+    CH = 9 // reveal grid cell (px); the reveal radius is half the banner height
+// hidden figure that only exists in the revealed world: right side of the banner, behind the walker
+const GHOST = { src: "/sprites/menos.png", cx: 0.78, top: 0.02, height: 0.84 } // fractions of the banner
+// a second one standing in the street, placed on the art's own 160 x 63 grid (squares of 12.52 image px, first column starts at -4.17)
+const HOLLOW = { src: "/sprites/hollow.png", col: 53, foot: 55, rows: 38 } // left column, row his feet stand on, height (all in squares)
+// the Garganta: a rift torn in the sky over the left; the image spans the whole 160 x 63 grid (at 2 px per square), transparent except the rift
+const RIFT = "/sprites/garganta.png"
+const SQ = 12.52,
+    SQ0 = -4.17
+// blue "other world" grade: brightness 0..1 -> navy, blue, pale cyan
+const SHADES = [
+    [6, 14, 40],
+    [30, 90, 200],
+    [190, 235, 255],
+]
 const SPEED = 42 // walking speed, px per second
 // walkers, left to right. w/h = one frame at source resolution, 12 frames per strip
 const CREW = [{ sprite: "kou-winter", w: 163, h: 221 }]
@@ -14,19 +26,31 @@ const clock = new Intl.DateTimeFormat("en-US", { timeZone: "America/Vancouver", 
 // Vancouver right now: local time + how far into night it is (0 day .. 1 night)
 const vancouver = (d = new Date()) => ({ time: clock.format(d), night: nightness(sunElevation(d, 49.28, -123.12)) })
 
-type Ascii = { w: number; h: number; cols: number; rows: number; px: Uint8ClampedArray; heat: Float32Array }
+type Eye = { w: number; h: number; cols: number; rows: number; world: HTMLCanvasElement; mask: HTMLCanvasElement; heat: Float32Array }
 
-// Street banner: broken-90s-TV look (smear, rolling band, static), a walker crossing in the snow, ascii reveal follows the cursor, tint follows Vancouver's sky
+// Street banner: broken-90s-TV look (smear, rolling band, static), a walker crossing in the snow, a blue hidden world follows the cursor, tint follows Vancouver's sky
 export default function PhotoBanner({ children }: { children?: React.ReactNode }) {
     const fig = useRef<HTMLElement>(null)
     const walkers = useRef<(HTMLSpanElement | null)[]>([])
     const snow = useRef<HTMLCanvasElement>(null)
     const img = useRef<HTMLImageElement>(null)
     const canvas = useRef<HTMLCanvasElement>(null)
-    const ascii = useRef<Ascii | null>(null)
+    const eye = useRef<Eye | null>(null)
     const araf = useRef(0)
+    const ghost = useRef<HTMLImageElement | null>(null)
+    const hollow = useRef<HTMLImageElement | null>(null)
+    const rift = useRef<HTMLImageElement | null>(null)
     const still = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
     const [now, setNow] = useState(vancouver)
+
+    useEffect(() => {
+        ghost.current = new Image()
+        ghost.current.src = GHOST.src
+        hollow.current = new Image()
+        hollow.current.src = HOLLOW.src
+        rift.current = new Image()
+        rift.current.src = RIFT
+    }, [])
 
     // the photo follows Vancouver's sky: darker and bluer after sunset
     useEffect(() => {
@@ -104,78 +128,113 @@ export default function PhotoBanner({ children }: { children?: React.ReactNode }
         return { x: e.clientX - b.left, y: e.clientY - b.top }
     }
 
-    // sample the photo once per banner size, framed like the css (cover, 50% 86%, scale 1.04)
+    // build the hidden world once per banner size: the photo framed like the css (cover, 50% 86%, scale 1.04) plus the figure, graded blue
     function grid() {
         const f = fig.current!,
             im = img.current!,
             c = canvas.current!
         const w = f.clientWidth,
             h = f.clientHeight
-        if (ascii.current?.w === w && ascii.current.h === h) return ascii.current
-        if (!im.naturalWidth) return null
+        if (eye.current?.w === w && eye.current.h === h) return eye.current
+        const gh = ghost.current,
+            ho = hollow.current,
+            rf = rift.current
+        if (!im.naturalWidth || !gh?.complete || !gh.naturalWidth || !ho?.complete || !ho.naturalWidth || !rf?.complete || !rf.naturalWidth) return null
         const dpr = devicePixelRatio || 1
-        c.width = w * dpr
-        c.height = h * dpr
-        c.getContext("2d")!.setTransform(dpr, 0, 0, dpr, 0, 0)
-        const cols = Math.ceil(w / CW),
-            rows = Math.ceil(h / CH)
-        const o = document.createElement("canvas")
-        o.width = cols
-        o.height = rows
-        const octx = o.getContext("2d", { willReadFrequently: true })!
+        const W = Math.round(w * dpr),
+            H = Math.round(h * dpr)
+        c.width = W
+        c.height = H
+        const world = document.createElement("canvas")
+        world.width = W
+        world.height = H
+        const wctx = world.getContext("2d", { willReadFrequently: true })!
+        wctx.imageSmoothingEnabled = false // pixel art stays square
+        wctx.scale(dpr, dpr)
         const s = Math.max(w / im.naturalWidth, h / im.naturalHeight)
         const dw = im.naturalWidth * s,
             dh = im.naturalHeight * s
-        octx.scale(cols / w, rows / h)
-        octx.translate(w / 2, h / 2)
-        octx.scale(1.04, 1.04)
-        octx.drawImage(im, (w - dw) * 0.5 - w / 2, (h - dh) * 0.86 - h / 2, dw, dh)
-        const px = octx.getImageData(0, 0, cols, rows).data
-        // high-contrast copy: stretch the 5th-95th percentile of brightness to full range, then an s-curve
-        const lum = Array.from({ length: cols * rows }, (_, i) => (px[i * 4] + px[i * 4 + 1] + px[i * 4 + 2]) / 3).sort((a, b) => a - b)
-        const lo = lum[Math.floor(lum.length * 0.05)],
-            hi = Math.max(lo + 1, lum[Math.floor(lum.length * 0.95)])
-        for (let i = 0; i < px.length; i += 4)
-            for (let k = 0; k < 3; k++) {
-                const v = Math.min(1, Math.max(0, (px[i + k] - lo) / (hi - lo)))
-                const s = v * v * (3 - 2 * v)
-                px[i + k] = s * s * (3 - 2 * s) * 255
-            }
-        ascii.current = { w, h, cols, rows, px, heat: new Float32Array(cols * rows) }
-        return ascii.current
+        wctx.translate(w / 2, h / 2)
+        wctx.scale(1.04, 1.04)
+        const ix = (w - dw) * 0.5 - w / 2,
+            iy = (h - dh) * 0.86 - h / 2
+        wctx.drawImage(im, ix, iy, dw, dh)
+        wctx.drawImage(rf, ix + SQ0 * s, iy, 160 * SQ * s, 63 * SQ * s)
+        // the hollow, square for square on the street's grid; a soft shadow under his feet so he stands on it
+        const q = SQ * s,
+            hh = HOLLOW.rows * q,
+            hw = (hh * ho.naturalWidth) / ho.naturalHeight,
+            hx = ix + (SQ0 + HOLLOW.col * SQ) * s,
+            hy = iy + HOLLOW.foot * q - hh
+        const sh = wctx.createRadialGradient(0, 0, 0, 0, 0, 1)
+        sh.addColorStop(0, "rgba(0,0,0,0.55)")
+        sh.addColorStop(1, "rgba(0,0,0,0)")
+        wctx.save()
+        wctx.translate(hx + hw / 2, hy + hh)
+        wctx.scale(hw / 1.6, q * 2)
+        wctx.fillStyle = sh
+        wctx.fillRect(-1, -1, 2, 2)
+        wctx.restore()
+        wctx.drawImage(ho, hx, hy, hw, hh)
+        wctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+        const gs = (h * GHOST.height) / gh.naturalHeight
+        wctx.drawImage(gh, w * GHOST.cx - (gh.naturalWidth * gs) / 2, h * GHOST.top, gh.naturalWidth * gs, gh.naturalHeight * gs)
+        const d = wctx.getImageData(0, 0, W, H)
+        const px = d.data
+        // stretch the 5th-95th percentile of brightness to full range, then map it onto the blue shades; red stays red (the eyes)
+        const lum = new Float32Array(W * H)
+        for (let i = 0; i < lum.length; i++) lum[i] = (px[i * 4] + px[i * 4 + 1] + px[i * 4 + 2]) / 3
+        const sorted = lum.slice().sort()
+        const lo = sorted[Math.floor(sorted.length * 0.05)],
+            hi = Math.max(lo + 1, sorted[Math.floor(sorted.length * 0.95)])
+        for (let i = 0; i < lum.length; i++) {
+            const j = i * 4
+            if (px[j] > 120 && px[j] > px[j + 2] + 60) continue
+            const v = Math.min(1, Math.max(0, (lum[i] - lo) / (hi - lo)))
+            const t = v * v * (3 - 2 * v) * 2,
+                k = Math.min(1, Math.floor(t)),
+                u = t - k
+            for (let ch = 0; ch < 3; ch++) px[j + ch] = SHADES[k][ch] + (SHADES[k + 1][ch] - SHADES[k][ch]) * u
+        }
+        wctx.putImageData(d, 0, 0)
+        const cols = Math.ceil(w / CW),
+            rows = Math.ceil(h / CH)
+        const mask = document.createElement("canvas")
+        mask.width = cols
+        mask.height = rows
+        eye.current = { w, h, cols, rows, world, mask, heat: new Float32Array(cols * rows) }
+        return eye.current
     }
 
-    // fade the revealed cells back to the photo; loop stops once everything has cooled
+    // soft mask from the heat grid, scaled up smooth, then the world drawn only where the mask is; loop stops once everything has cooled
     function draw() {
-        const g = ascii.current!,
-            ctx = canvas.current!.getContext("2d")!
-        ctx.clearRect(0, 0, g.w, g.h)
-        ctx.font = `${CH}px ui-monospace, Consolas, monospace`
-        ctx.textBaseline = "top"
+        const g = eye.current!,
+            c = canvas.current!,
+            ctx = c.getContext("2d")!
+        const mctx = g.mask.getContext("2d")!
+        const m = mctx.createImageData(g.cols, g.rows)
         let live = false
         for (let i = 0; i < g.heat.length; i++) {
             const t = g.heat[i]
             if (t < 0.02) continue
             live = true
             g.heat[i] = t * 0.95
-            const x = (i % g.cols) * CW,
-                y = Math.floor(i / g.cols) * CH
-            const r = g.px[i * 4],
-                gg = g.px[i * 4 + 1],
-                b = g.px[i * 4 + 2]
-            // cell shows a dim copy of the photo, the glyph a bright one, so the street still reads in ascii
-            const a = Math.min(1, t * 1.5)
-            ctx.fillStyle = `rgba(${r * 0.3},${gg * 0.3},${b * 0.3},${a})`
-            ctx.fillRect(x, y, CW, CH)
-            ctx.fillStyle = `rgba(${r},${gg},${b},${a})`
-            ctx.fillText(RAMP[Math.min(RAMP.length - 1, Math.floor(((r + gg + b) / 765) * RAMP.length))], x, y)
+            m.data[i * 4 + 3] = Math.min(1, t * 1.5) * 255
         }
+        mctx.putImageData(m, 0, 0)
+        ctx.globalCompositeOperation = "copy"
+        ctx.imageSmoothingEnabled = true
+        ctx.drawImage(g.mask, 0, 0, c.width, c.height)
+        ctx.globalCompositeOperation = "source-in"
+        ctx.drawImage(g.world, 0, 0)
+        ctx.globalCompositeOperation = "source-over"
         araf.current = live ? requestAnimationFrame(draw) : 0
     }
 
     function reveal(x: number, y: number) {
         const g = grid()
         if (!g) return
+        const R = g.h / 2
         const c0 = Math.max(0, Math.floor((x - R) / CW)),
             c1 = Math.min(g.cols - 1, Math.floor((x + R) / CW))
         const r0 = Math.max(0, Math.floor((y - R) / CH)),
@@ -212,7 +271,7 @@ export default function PhotoBanner({ children }: { children?: React.ReactNode }
                     <feBlend in="rg" in2="b2" mode="screen" />
                 </filter>
             </svg>
-            <img ref={img} src="/photos/abbey-road.webp" alt="" />
+            <img ref={img} src="/photos/gastown-pixel.png" alt="" />
             <div className="sp-dusk" aria-hidden="true" />
             <canvas className="sp-ascii" ref={canvas} aria-hidden="true" />
             <div className="sp-band" aria-hidden="true">
