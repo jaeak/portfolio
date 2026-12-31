@@ -252,8 +252,22 @@ export default function PhotoBanner({ children }: { children?: React.ReactNode }
         reveal(x, y)
     }
 
+    // touch: press shows the world, keep the finger down and glide it around like the cursor
+    function press(e: React.PointerEvent) {
+        if (e.pointerType === "mouse" || (e.target as Element).closest("a, button")) return // capturing would steal the tap from the contact links
+        move(e)
+        e.currentTarget.setPointerCapture(e.pointerId)
+    }
+
     return (
-        <figure className="sp-banner" ref={fig} aria-hidden="true" onPointerMove={move} style={{ "--night": now.night } as React.CSSProperties}>
+        <figure
+            className="sp-banner"
+            ref={fig}
+            aria-hidden="true"
+            onPointerDown={press}
+            onPointerMove={move}
+            style={{ "--night": now.night } as React.CSSProperties}
+        >
             <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
                 {/* horizontal-only smear (G pinned to 0.5) + red/blue channels pulled apart */}
                 <filter id="sp-glitch" x="-3%" y="0" width="106%" height="100%" colorInterpolationFilters="sRGB">

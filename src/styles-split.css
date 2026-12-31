@@ -160,6 +160,10 @@
     margin: 8px auto 0;
     overflow: hidden;
     background: #111;
+    touch-action: none; /* a finger on the banner drives the reveal instead of scrolling (the browser would cancel the drag mid-way) */
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
 }
 
 .sp-banner > img {
